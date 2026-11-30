@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T21:33:46.747Z",
+ "generated": "2026-11-30T11:31:04.672Z",
  "classes": [
   {
    "id": "ODcxNTkwNTk0NjI5",
@@ -149,6 +149,14 @@
   },
   {
    "id": "c1",
+   "cls": "AP CSP",
+   "title": "Deltamath setting variable values",
+   "due": "2026-12-02T08:30",
+   "status": "assigned",
+   "kind": "worksheet"
+  },
+  {
+   "id": "c2",
    "cls": "Algebra II",
    "title": "Ch. 3 Quiz #2",
    "due": "2026-12-04T23:59",
@@ -156,7 +164,7 @@
    "kind": "test"
   },
   {
-   "id": "c2",
+   "id": "c3",
    "cls": "English 10",
    "title": "Cycle 9 Membean",
    "due": "2026-12-07T23:59",
@@ -164,7 +172,7 @@
    "kind": "drill"
   },
   {
-   "id": "c3",
+   "id": "c4",
    "cls": "US History",
    "title": "Unit 5 Quiz",
    "due": "2026-12-11T23:59",
@@ -172,7 +180,7 @@
    "kind": "test"
   },
   {
-   "id": "c4",
+   "id": "c5",
    "cls": "Algebra II",
    "title": "Ch. 3 Test",
    "due": "2026-12-11T23:59",
@@ -180,7 +188,7 @@
    "kind": "test"
   },
   {
-   "id": "c5",
+   "id": "c6",
    "cls": "English 10",
    "title": "TEWWG Diction Scavenger Hunt",
    "due": "2026-12-11T23:59",
@@ -188,7 +196,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c6",
+   "id": "c7",
    "cls": "US History",
    "title": "Semester 1 Final",
    "due": "2026-12-18T23:59",
@@ -196,7 +204,7 @@
    "kind": "test"
   },
   {
-   "id": "c7",
+   "id": "c8",
    "cls": "English 10",
    "title": "Membean and Grammar Flip",
    "due": "2028-08-02T23:59",
@@ -204,7 +212,7 @@
    "kind": "drill"
   },
   {
-   "id": "c8",
+   "id": "c9",
    "cls": "Spanish II",
    "title": "Welcome Survey",
    "due": null,
@@ -212,7 +220,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c9",
+   "id": "c10",
    "cls": "English 10",
    "title": "Read, highlight, and annotate the assigned paragraphs in the essays by Emerson and Thoreau",
    "due": null,
@@ -220,7 +228,7 @@
    "kind": "reading"
   },
   {
-   "id": "c10",
+   "id": "c11",
    "cls": "Algebra II",
    "title": "Match My Parabola",
    "due": null,
@@ -228,7 +236,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c11",
+   "id": "c12",
    "cls": "English 10",
    "title": "Harlem Renaissance Escape Room",
    "due": null,
@@ -965,7 +973,7 @@
    "bucket": "lowscore"
   }
  ],
- "psGenerated": "2026-11-29T21:33:46.747Z",
+ "psGenerated": "2026-11-30T11:31:04.672Z",
  "trainers": [
   {
    "cls": "Spanish II",
