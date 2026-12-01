@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T11:31:07.084Z",
+ "generated": "2026-12-01T21:31:21.307Z",
  "classes": [
   {
    "id": "ODcxNTkwNTk0NjI5",
@@ -142,10 +142,10 @@
   {
    "id": "c0",
    "cls": "English 10",
-   "title": "Read + Annotate TEWWG Ch. 15-18",
-   "due": "2026-12-01T12:45",
+   "title": "Membean Quiz 2",
+   "due": "2026-12-02T08:30",
    "status": "assigned",
-   "kind": "reading"
+   "kind": "test"
   },
   {
    "id": "c1",
@@ -173,6 +173,30 @@
   },
   {
    "id": "c4",
+   "cls": "Spanish II",
+   "title": "LingCo Unidad 2 (La vivienda): Práctica del pretérito",
+   "due": "2026-12-03T12:00",
+   "status": "assigned",
+   "kind": "worksheet"
+  },
+  {
+   "id": "c5",
+   "cls": "English 10",
+   "title": "Read + Annotate TEWWG Ch. 19",
+   "due": "2026-12-03T13:45",
+   "status": "assigned",
+   "kind": "reading"
+  },
+  {
+   "id": "c6",
+   "cls": "Algebra II",
+   "title": "3.3.1 CYU",
+   "due": "2026-12-04T23:59",
+   "status": "assigned",
+   "kind": "cyu"
+  },
+  {
+   "id": "c7",
    "cls": "Algebra II",
    "title": "Ch. 3 Quiz #2",
    "due": "2026-12-04T23:59",
@@ -180,7 +204,15 @@
    "kind": "test"
   },
   {
-   "id": "c5",
+   "id": "c8",
+   "cls": "English 10",
+   "title": "Cycle 9 GrammarFlip (2.07 + 2.08)",
+   "due": "2026-12-07T23:59",
+   "status": "assigned",
+   "kind": "drill"
+  },
+  {
+   "id": "c9",
    "cls": "English 10",
    "title": "Cycle 9 Membean",
    "due": "2026-12-07T23:59",
@@ -188,7 +220,7 @@
    "kind": "drill"
   },
   {
-   "id": "c6",
+   "id": "c10",
    "cls": "US History",
    "title": "Unit 5 Quiz",
    "due": "2026-12-11T23:59",
@@ -196,7 +228,7 @@
    "kind": "test"
   },
   {
-   "id": "c7",
+   "id": "c11",
    "cls": "Algebra II",
    "title": "Ch. 3 Test",
    "due": "2026-12-11T23:59",
@@ -204,7 +236,7 @@
    "kind": "test"
   },
   {
-   "id": "c8",
+   "id": "c12",
    "cls": "English 10",
    "title": "TEWWG Diction Scavenger Hunt",
    "due": "2026-12-11T23:59",
@@ -212,7 +244,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c9",
+   "id": "c13",
    "cls": "US History",
    "title": "Semester 1 Final",
    "due": "2026-12-18T23:59",
@@ -220,7 +252,7 @@
    "kind": "test"
   },
   {
-   "id": "c10",
+   "id": "c14",
    "cls": "English 10",
    "title": "Membean and Grammar Flip",
    "due": "2028-08-02T23:59",
@@ -228,7 +260,7 @@
    "kind": "drill"
   },
   {
-   "id": "c11",
+   "id": "c15",
    "cls": "Spanish II",
    "title": "Welcome Survey",
    "due": null,
@@ -236,7 +268,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c12",
+   "id": "c16",
    "cls": "English 10",
    "title": "Read, highlight, and annotate the assigned paragraphs in the essays by Emerson and Thoreau",
    "due": null,
@@ -244,7 +276,7 @@
    "kind": "reading"
   },
   {
-   "id": "c13",
+   "id": "c17",
    "cls": "Algebra II",
    "title": "Match My Parabola",
    "due": null,
@@ -252,7 +284,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c14",
+   "id": "c18",
    "cls": "English 10",
    "title": "Harlem Renaissance Escape Room",
    "due": null,
@@ -305,8 +337,8 @@
   },
   {
    "cls": "English 10",
-   "letter": "B-",
-   "pct": 82.4,
+   "letter": "B",
+   "pct": 82.9,
    "frn": "00450937",
    "scale": "percent"
   }
@@ -989,7 +1021,7 @@
    "bucket": "lowscore"
   }
  ],
- "psGenerated": "2026-12-01T11:31:07.084Z",
+ "psGenerated": "2026-12-01T21:31:21.307Z",
  "trainers": [
   {
    "cls": "Spanish II",
