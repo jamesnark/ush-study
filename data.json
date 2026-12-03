@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T11:48:13.113Z",
+ "generated": "2026-12-03T21:43:12.126Z",
  "classes": [
   {
    "id": "ODcxNTkwNTk0NjI5",
@@ -141,30 +141,6 @@
  "assignments": [
   {
    "id": "c0",
-   "cls": "AP CSP",
-   "title": "Deltamath - repeat until loops",
-   "due": "2026-12-03T08:30",
-   "status": "assigned",
-   "kind": "worksheet"
-  },
-  {
-   "id": "c1",
-   "cls": "Spanish II",
-   "title": "LingCo Unidad 2 (La vivienda): Práctica del pretérito",
-   "due": "2026-12-03T12:00",
-   "status": "assigned",
-   "kind": "worksheet"
-  },
-  {
-   "id": "c2",
-   "cls": "English 10",
-   "title": "Read + Annotate TEWWG Ch. 19",
-   "due": "2026-12-03T13:45",
-   "status": "assigned",
-   "kind": "reading"
-  },
-  {
-   "id": "c3",
    "cls": "US History",
    "title": "Reconstruction Amendments",
    "due": "2026-12-03T23:59",
@@ -172,7 +148,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c4",
+   "id": "c1",
    "cls": "Chemistry",
    "title": "Differences in Ionic and Molecular Compounds Lab",
    "due": "2026-12-03T23:59",
@@ -180,7 +156,15 @@
    "kind": "lab"
   },
   {
-   "id": "c5",
+   "id": "c2",
+   "cls": "AP CSP",
+   "title": "CB quiz - mathematical expressions",
+   "due": "2026-12-03T23:59",
+   "status": "assigned",
+   "kind": "test"
+  },
+  {
+   "id": "c3",
    "cls": "Algebra II",
    "title": "Ch. 3 Quiz #2",
    "due": "2026-12-04T23:59",
@@ -188,12 +172,28 @@
    "kind": "test"
   },
   {
-   "id": "c6",
+   "id": "c4",
    "cls": "Algebra II",
    "title": "3.3.1 CYU",
    "due": "2026-12-04T23:59",
    "status": "assigned",
    "kind": "cyu"
+  },
+  {
+   "id": "c5",
+   "cls": "AP CSP",
+   "title": "Deltamath - repeat until loops",
+   "due": "2026-12-07T23:59",
+   "status": "assigned",
+   "kind": "worksheet"
+  },
+  {
+   "id": "c6",
+   "cls": "English 10",
+   "title": "Read + Annotate TEWWG Ch. 20",
+   "due": "2026-12-07T23:59",
+   "status": "assigned",
+   "kind": "reading"
   },
   {
    "id": "c7",
@@ -221,6 +221,14 @@
   },
   {
    "id": "c10",
+   "cls": "English 10",
+   "title": "TEWWG Ch. 15-20 Quiz",
+   "due": "2026-12-10T23:59",
+   "status": "assigned",
+   "kind": "test"
+  },
+  {
+   "id": "c11",
    "cls": "US History",
    "title": "Unit 5 Quiz",
    "due": "2026-12-11T23:59",
@@ -228,7 +236,7 @@
    "kind": "test"
   },
   {
-   "id": "c11",
+   "id": "c12",
    "cls": "Algebra II",
    "title": "Ch. 3 Test",
    "due": "2026-12-11T23:59",
@@ -236,7 +244,7 @@
    "kind": "test"
   },
   {
-   "id": "c12",
+   "id": "c13",
    "cls": "English 10",
    "title": "TEWWG Diction Scavenger Hunt",
    "due": "2026-12-11T23:59",
@@ -244,7 +252,15 @@
    "kind": "worksheet"
   },
   {
-   "id": "c13",
+   "id": "c14",
+   "cls": "English 10",
+   "title": "TEWWG UNIT END (no late work accepted after this point)",
+   "due": "2026-12-11T23:59",
+   "status": "assigned",
+   "kind": "worksheet"
+  },
+  {
+   "id": "c15",
    "cls": "US History",
    "title": "Semester 1 Final",
    "due": "2026-12-18T23:59",
@@ -252,7 +268,7 @@
    "kind": "test"
   },
   {
-   "id": "c14",
+   "id": "c16",
    "cls": "English 10",
    "title": "Membean and Grammar Flip",
    "due": "2028-08-02T23:59",
@@ -260,7 +276,7 @@
    "kind": "drill"
   },
   {
-   "id": "c15",
+   "id": "c17",
    "cls": "Spanish II",
    "title": "Welcome Survey",
    "due": null,
@@ -268,7 +284,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c16",
+   "id": "c18",
    "cls": "English 10",
    "title": "Read, highlight, and annotate the assigned paragraphs in the essays by Emerson and Thoreau",
    "due": null,
@@ -276,7 +292,7 @@
    "kind": "reading"
   },
   {
-   "id": "c17",
+   "id": "c19",
    "cls": "Algebra II",
    "title": "Match My Parabola",
    "due": null,
@@ -284,7 +300,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c18",
+   "id": "c20",
    "cls": "English 10",
    "title": "Harlem Renaissance Escape Room",
    "due": null,
