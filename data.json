@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T12:27:57.385Z",
+ "generated": "2026-12-07T21:31:51.885Z",
  "classes": [
   {
    "id": "ODcxNTkwNTk0NjI5",
@@ -141,22 +141,6 @@
  "assignments": [
   {
    "id": "c0",
-   "cls": "AP CSP",
-   "title": "Deltamath - repeat until loops",
-   "due": "2026-12-07T08:30",
-   "status": "assigned",
-   "kind": "worksheet"
-  },
-  {
-   "id": "c1",
-   "cls": "English 10",
-   "title": "Read + Annotate TEWWG Ch. 20",
-   "due": "2026-12-07T13:45",
-   "status": "assigned",
-   "kind": "reading"
-  },
-  {
-   "id": "c2",
    "cls": "English 10",
    "title": "Cycle 9 Membean",
    "due": "2026-12-07T23:59",
@@ -164,7 +148,7 @@
    "kind": "drill"
   },
   {
-   "id": "c3",
+   "id": "c1",
    "cls": "English 10",
    "title": "Cycle 9 GrammarFlip (2.07 + 2.08)",
    "due": "2026-12-07T23:59",
@@ -172,7 +156,7 @@
    "kind": "drill"
   },
   {
-   "id": "c4",
+   "id": "c2",
    "cls": "AP CSP",
    "title": "deltmath - more loops",
    "due": "2026-12-07T23:59",
@@ -180,15 +164,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c5",
-   "cls": "US History",
-   "title": "A Sharecropper's Contract",
-   "due": "2026-12-07T23:59",
-   "status": "assigned",
-   "kind": "worksheet"
-  },
-  {
-   "id": "c6",
+   "id": "c3",
    "cls": "Religion",
    "title": "Adventures in Jerusalem",
    "due": "2026-12-07T23:59",
@@ -196,7 +172,15 @@
    "kind": "worksheet"
   },
   {
-   "id": "c7",
+   "id": "c4",
+   "cls": "AP CSP",
+   "title": "deltmath - procedures and parameters",
+   "due": "2026-12-08T08:30",
+   "status": "assigned",
+   "kind": "worksheet"
+  },
+  {
+   "id": "c5",
    "cls": "English 10",
    "title": "Final Exam In-Class Essay",
    "due": "2026-12-08T23:59",
@@ -204,7 +188,7 @@
    "kind": "test"
   },
   {
-   "id": "c8",
+   "id": "c6",
    "cls": "English 10",
    "title": "TEWWG Ch. 15-20 Quiz",
    "due": "2026-12-10T23:59",
@@ -212,7 +196,7 @@
    "kind": "test"
   },
   {
-   "id": "c9",
+   "id": "c7",
    "cls": "US History",
    "title": "Unit 5 Quiz",
    "due": "2026-12-11T15:20",
@@ -220,7 +204,7 @@
    "kind": "test"
   },
   {
-   "id": "c10",
+   "id": "c8",
    "cls": "Algebra II",
    "title": "Ch. 3 Test",
    "due": "2026-12-11T23:59",
@@ -228,7 +212,7 @@
    "kind": "test"
   },
   {
-   "id": "c11",
+   "id": "c9",
    "cls": "English 10",
    "title": "TEWWG Diction Scavenger Hunt",
    "due": "2026-12-11T23:59",
@@ -236,7 +220,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c12",
+   "id": "c10",
    "cls": "English 10",
    "title": "TEWWG UNIT END (no late work accepted after this point)",
    "due": "2026-12-11T23:59",
@@ -244,7 +228,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c13",
+   "id": "c11",
    "cls": "US History",
    "title": "Semester 1 Final",
    "due": "2026-12-18T23:59",
@@ -252,7 +236,7 @@
    "kind": "test"
   },
   {
-   "id": "c14",
+   "id": "c12",
    "cls": "English 10",
    "title": "Membean and Grammar Flip",
    "due": "2028-08-02T23:59",
@@ -260,7 +244,7 @@
    "kind": "drill"
   },
   {
-   "id": "c15",
+   "id": "c13",
    "cls": "Spanish II",
    "title": "Welcome Survey",
    "due": null,
@@ -268,7 +252,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c16",
+   "id": "c14",
    "cls": "English 10",
    "title": "Read, highlight, and annotate the assigned paragraphs in the essays by Emerson and Thoreau",
    "due": null,
@@ -276,7 +260,7 @@
    "kind": "reading"
   },
   {
-   "id": "c17",
+   "id": "c15",
    "cls": "Algebra II",
    "title": "Match My Parabola",
    "due": null,
@@ -284,7 +268,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c18",
+   "id": "c16",
    "cls": "English 10",
    "title": "Harlem Renaissance Escape Room",
    "due": null,
@@ -310,7 +294,7 @@
   {
    "cls": "US History",
    "letter": "A",
-   "pct": 95.8,
+   "pct": 96,
    "frn": "00447214",
    "scale": "percent"
   },
@@ -919,6 +903,19 @@
   {
    "id": "p44",
    "cls": "Algebra II",
+   "title": "Ch. 3 Quiz #2",
+   "cat": "Standards",
+   "due": "2026-12-07",
+   "score": null,
+   "possible": 10,
+   "pct": null,
+   "flag": false,
+   "late": false,
+   "bucket": "ungraded"
+  },
+  {
+   "id": "p45",
+   "cls": "Algebra II",
    "title": "Ch. 3 Quiz #1",
    "cat": "Standards",
    "due": "2026-12-04",
@@ -930,7 +927,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p45",
+   "id": "p46",
    "cls": "Algebra II",
    "title": "Ch. 2 Test",
    "cat": "Standards",
@@ -943,7 +940,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p46",
+   "id": "p47",
    "cls": "Algebra II",
    "title": "Ch. 2 Quiz #1",
    "cat": "Standards",
@@ -956,7 +953,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p47",
+   "id": "p48",
    "cls": "Algebra II",
    "title": "Ch. 1 Test",
    "cat": "Standards",
@@ -969,7 +966,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p48",
+   "id": "p49",
    "cls": "Algebra II",
    "title": "Ch. 1 Quiz",
    "cat": "Standards",
@@ -982,7 +979,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p49",
+   "id": "p50",
    "cls": "Religion",
    "title": "Beatitudes Video Questions",
    "cat": "Classwork",
@@ -995,7 +992,7 @@
    "bucket": "zero"
   },
   {
-   "id": "p50",
+   "id": "p51",
    "cls": "English 10",
    "title": "TEWWG Characterization Worksheet",
    "cat": "Formative",
@@ -1008,7 +1005,7 @@
    "bucket": "flagpartial"
   },
   {
-   "id": "p51",
+   "id": "p52",
    "cls": "English 10",
    "title": "TGG Ch. 4-6 Quiz",
    "cat": "Summative",
@@ -1021,7 +1018,7 @@
    "bucket": "lowscore"
   },
   {
-   "id": "p52",
+   "id": "p53",
    "cls": "English 10",
    "title": "GG Ch.1 annotations",
    "cat": "Formative",
@@ -1034,7 +1031,7 @@
    "bucket": "lowscore"
   },
   {
-   "id": "p53",
+   "id": "p54",
    "cls": "English 10",
    "title": "Book Check--GG",
    "cat": "Formative",
@@ -1047,7 +1044,7 @@
    "bucket": "zero"
   },
   {
-   "id": "p54",
+   "id": "p55",
    "cls": "English 10",
    "title": "SR Annotations",
    "cat": "Formative",
@@ -1060,7 +1057,7 @@
    "bucket": "lowscore"
   }
  ],
- "psGenerated": "2026-12-07T12:27:57.385Z",
+ "psGenerated": "2026-12-07T21:31:51.885Z",
  "trainers": [
   {
    "cls": "Spanish II",
