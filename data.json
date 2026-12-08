@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T21:31:51.885Z",
+ "generated": "2026-12-08T12:11:10.519Z",
  "classes": [
   {
    "id": "ODcxNTkwNTk0NjI5",
@@ -141,38 +141,6 @@
  "assignments": [
   {
    "id": "c0",
-   "cls": "English 10",
-   "title": "Cycle 9 Membean",
-   "due": "2026-12-07T23:59",
-   "status": "assigned",
-   "kind": "drill"
-  },
-  {
-   "id": "c1",
-   "cls": "English 10",
-   "title": "Cycle 9 GrammarFlip (2.07 + 2.08)",
-   "due": "2026-12-07T23:59",
-   "status": "assigned",
-   "kind": "drill"
-  },
-  {
-   "id": "c2",
-   "cls": "AP CSP",
-   "title": "deltmath - more loops",
-   "due": "2026-12-07T23:59",
-   "status": "assigned",
-   "kind": "worksheet"
-  },
-  {
-   "id": "c3",
-   "cls": "Religion",
-   "title": "Adventures in Jerusalem",
-   "due": "2026-12-07T23:59",
-   "status": "assigned",
-   "kind": "worksheet"
-  },
-  {
-   "id": "c4",
    "cls": "AP CSP",
    "title": "deltmath - procedures and parameters",
    "due": "2026-12-08T08:30",
@@ -180,7 +148,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c5",
+   "id": "c1",
    "cls": "English 10",
    "title": "Final Exam In-Class Essay",
    "due": "2026-12-08T23:59",
@@ -188,7 +156,7 @@
    "kind": "test"
   },
   {
-   "id": "c6",
+   "id": "c2",
    "cls": "English 10",
    "title": "TEWWG Ch. 15-20 Quiz",
    "due": "2026-12-10T23:59",
@@ -196,7 +164,7 @@
    "kind": "test"
   },
   {
-   "id": "c7",
+   "id": "c3",
    "cls": "US History",
    "title": "Unit 5 Quiz",
    "due": "2026-12-11T15:20",
@@ -204,7 +172,7 @@
    "kind": "test"
   },
   {
-   "id": "c8",
+   "id": "c4",
    "cls": "Algebra II",
    "title": "Ch. 3 Test",
    "due": "2026-12-11T23:59",
@@ -212,7 +180,7 @@
    "kind": "test"
   },
   {
-   "id": "c9",
+   "id": "c5",
    "cls": "English 10",
    "title": "TEWWG Diction Scavenger Hunt",
    "due": "2026-12-11T23:59",
@@ -220,7 +188,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c10",
+   "id": "c6",
    "cls": "English 10",
    "title": "TEWWG UNIT END (no late work accepted after this point)",
    "due": "2026-12-11T23:59",
@@ -228,7 +196,23 @@
    "kind": "worksheet"
   },
   {
-   "id": "c11",
+   "id": "c7",
+   "cls": "AP CSP",
+   "title": "deltamath - robot problems",
+   "due": "2026-12-11T23:59",
+   "status": "assigned",
+   "kind": "worksheet"
+  },
+  {
+   "id": "c8",
+   "cls": "English 10",
+   "title": "Extra Credit Membean Cycle",
+   "due": "2026-12-13T23:59",
+   "status": "assigned",
+   "kind": "drill"
+  },
+  {
+   "id": "c9",
    "cls": "US History",
    "title": "Semester 1 Final",
    "due": "2026-12-18T23:59",
@@ -236,7 +220,7 @@
    "kind": "test"
   },
   {
-   "id": "c12",
+   "id": "c10",
    "cls": "English 10",
    "title": "Membean and Grammar Flip",
    "due": "2028-08-02T23:59",
@@ -244,7 +228,7 @@
    "kind": "drill"
   },
   {
-   "id": "c13",
+   "id": "c11",
    "cls": "Spanish II",
    "title": "Welcome Survey",
    "due": null,
@@ -252,7 +236,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c14",
+   "id": "c12",
    "cls": "English 10",
    "title": "Read, highlight, and annotate the assigned paragraphs in the essays by Emerson and Thoreau",
    "due": null,
@@ -260,7 +244,7 @@
    "kind": "reading"
   },
   {
-   "id": "c15",
+   "id": "c13",
    "cls": "Algebra II",
    "title": "Match My Parabola",
    "due": null,
@@ -268,7 +252,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c16",
+   "id": "c14",
    "cls": "English 10",
    "title": "Harlem Renaissance Escape Room",
    "due": null,
@@ -1057,7 +1041,7 @@
    "bucket": "lowscore"
   }
  ],
- "psGenerated": "2026-12-07T21:31:51.885Z",
+ "psGenerated": "2026-12-08T12:11:10.519Z",
  "trainers": [
   {
    "cls": "Spanish II",
