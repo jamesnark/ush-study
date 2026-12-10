@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T11:31:54.708Z",
+ "generated": "2026-12-10T21:38:51.776Z",
  "classes": [
   {
    "id": "ODcxNTkwNTk0NjI5",
@@ -141,14 +141,6 @@
  "assignments": [
   {
    "id": "c0",
-   "cls": "English 10",
-   "title": "TEWWG Ch. 15-20 Quiz",
-   "due": "2026-12-10T23:59",
-   "status": "assigned",
-   "kind": "test"
-  },
-  {
-   "id": "c1",
    "cls": "Chemistry",
    "title": "Matchmaker Game and Naming Ionic Compounds 4",
    "due": "2026-12-10T23:59",
@@ -156,7 +148,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c2",
+   "id": "c1",
    "cls": "US History",
    "title": "Unit 5 Quiz",
    "due": "2026-12-11T15:20",
@@ -164,7 +156,7 @@
    "kind": "test"
   },
   {
-   "id": "c3",
+   "id": "c2",
    "cls": "Algebra II",
    "title": "Ch. 3 Closure CYU",
    "due": "2026-12-11T23:59",
@@ -172,9 +164,17 @@
    "kind": "cyu"
   },
   {
-   "id": "c4",
+   "id": "c3",
    "cls": "US History",
    "title": "Unit 5 Study Guide",
+   "due": "2026-12-11T23:59",
+   "status": "assigned",
+   "kind": "worksheet"
+  },
+  {
+   "id": "c4",
+   "cls": "US History",
+   "title": "Overall Participation",
    "due": "2026-12-11T23:59",
    "status": "assigned",
    "kind": "worksheet"
@@ -280,21 +280,21 @@
   {
    "cls": "Chemistry",
    "letter": "C+",
-   "pct": 78.8,
+   "pct": 79,
    "frn": "00450938",
    "scale": "percent"
   },
   {
    "cls": "Spanish II",
    "letter": "B-",
-   "pct": 80.5,
+   "pct": 80.7,
    "frn": "00447215",
    "scale": "percent"
   },
   {
    "cls": "US History",
    "letter": "A",
-   "pct": 96,
+   "pct": 94.1,
    "frn": "00447214",
    "scale": "percent"
   },
@@ -435,11 +435,11 @@
   {
    "id": "p8",
    "cls": "US History",
-   "title": "Civil War Research Essay",
-   "cat": "Summative",
-   "due": "2026-11-24",
+   "title": "Semester 1 Final Exam",
+   "cat": "Semester Exam",
+   "due": "2026-12-18",
    "score": null,
-   "possible": 60,
+   "possible": 100,
    "pct": null,
    "flag": false,
    "late": false,
@@ -448,18 +448,44 @@
   {
    "id": "p9",
    "cls": "US History",
-   "title": "Gettysburg Address Analysis",
-   "cat": "Formative",
-   "due": "2026-11-17",
-   "score": 0,
-   "possible": 10,
-   "pct": 0,
-   "flag": true,
+   "title": "Unit 5 Quiz",
+   "cat": "Summative",
+   "due": "2026-12-11",
+   "score": null,
+   "possible": 20,
+   "pct": null,
+   "flag": false,
    "late": false,
-   "bucket": "zero"
+   "bucket": "ungraded"
   },
   {
    "id": "p10",
+   "cls": "US History",
+   "title": "Unit 5 Study Guide",
+   "cat": "Participation",
+   "due": "2026-12-11",
+   "score": null,
+   "possible": 10,
+   "pct": null,
+   "flag": false,
+   "late": false,
+   "bucket": "ungraded"
+  },
+  {
+   "id": "p11",
+   "cls": "US History",
+   "title": "Gettysburg Address Analysis",
+   "cat": "Formative",
+   "due": "2026-11-17",
+   "score": 4,
+   "possible": 10,
+   "pct": 40,
+   "flag": false,
+   "late": true,
+   "bucket": "lowscore"
+  },
+  {
+   "id": "p12",
    "cls": "US History",
    "title": "50 States Pre-Test",
    "cat": "Participation",
@@ -472,7 +498,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p11",
+   "id": "p13",
    "cls": "US History",
    "title": "Museum of Me",
    "cat": "Participation",
@@ -485,7 +511,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p12",
+   "id": "p14",
    "cls": "AP CSP",
    "title": "Deltamath setting variable values",
    "cat": "Homework",
@@ -498,7 +524,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p13",
+   "id": "p15",
    "cls": "AP CSP",
    "title": "functions practice",
    "cat": "Homework",
@@ -511,7 +537,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p14",
+   "id": "p16",
    "cls": "AP CSP",
    "title": "functions explore and investigate",
    "cat": "Homework",
@@ -524,7 +550,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p15",
+   "id": "p17",
    "cls": "AP CSP",
    "title": "Conditionals make",
    "cat": "Homework",
@@ -537,7 +563,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p16",
+   "id": "p18",
    "cls": "AP CSP",
    "title": "Conditionals practice",
    "cat": "Homework",
@@ -550,7 +576,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p17",
+   "id": "p19",
    "cls": "AP CSP",
    "title": "Conditionals explore and investigate",
    "cat": "Homework",
@@ -563,7 +589,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p18",
+   "id": "p20",
    "cls": "AP CSP",
    "title": "variables make",
    "cat": "Homework",
@@ -576,7 +602,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p19",
+   "id": "p21",
    "cls": "AP CSP",
    "title": "variables practice",
    "cat": "Homework",
@@ -589,7 +615,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p20",
+   "id": "p22",
    "cls": "AP CSP",
    "title": "v, c and f.  bubbles 1 and 2",
    "cat": "Homework",
@@ -602,7 +628,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p21",
+   "id": "p23",
    "cls": "AP CSP",
    "title": "lesson 6 - debugging",
    "cat": "Homework",
@@ -615,7 +641,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p22",
+   "id": "p24",
    "cls": "AP CSP",
    "title": "lesson 5 - intro to programming",
    "cat": "Homework",
@@ -628,7 +654,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p23",
+   "id": "p25",
    "cls": "AP CSP",
    "title": "lesson 3 - build your screens",
    "cat": "Homework",
@@ -641,7 +667,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p24",
+   "id": "p26",
    "cls": "AP CSP",
    "title": "built screens in lesson 3 ",
    "cat": "Homework",
@@ -654,7 +680,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p25",
+   "id": "p27",
    "cls": "AP CSP",
    "title": "completed app design packet with partner",
    "cat": "Homework",
@@ -667,7 +693,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p26",
+   "id": "p28",
    "cls": "AP CSP",
    "title": "intro to design mode ",
    "cat": "Homework",
@@ -680,7 +706,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p27",
+   "id": "p29",
    "cls": "AP CSP",
    "title": "Unit 3 - lesson 1 bubbles  intro to App design",
    "cat": "Homework",
@@ -693,7 +719,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p28",
+   "id": "p30",
    "cls": "AP CSP",
    "title": "Khan - The Internet",
    "cat": "Homework",
@@ -706,7 +732,7 @@
    "bucket": "zero"
   },
   {
-   "id": "p29",
+   "id": "p31",
    "cls": "AP CSP",
    "title": "Internet dilemmas",
    "cat": "Homework",
@@ -719,7 +745,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p30",
+   "id": "p32",
    "cls": "AP CSP",
    "title": "Video and Video notes",
    "cat": "Homework",
@@ -732,7 +758,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p31",
+   "id": "p33",
    "cls": "AP CSP",
    "title": "packets activity guide",
    "cat": "Homework",
@@ -745,7 +771,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p32",
+   "id": "p34",
    "cls": "AP CSP",
    "title": "code.org lesson 4 (routers) last 2 bubbles done",
    "cat": "Homework",
@@ -758,7 +784,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p33",
+   "id": "p35",
    "cls": "AP CSP",
    "title": "code.org lesson 3 bubbles - addressing",
    "cat": "Homework",
@@ -771,7 +797,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p34",
+   "id": "p36",
    "cls": "AP CSP",
    "title": " understanding question on building a network",
    "cat": "Homework",
@@ -784,7 +810,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p35",
+   "id": "p37",
    "cls": "AP CSP",
    "title": "Khan - lossy compression",
    "cat": "Homework",
@@ -797,7 +823,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p36",
+   "id": "p38",
    "cls": "AP CSP",
    "title": "Digital actors - with article annotated in Kami",
    "cat": "Homework",
@@ -810,7 +836,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p37",
+   "id": "p39",
    "cls": "AP CSP",
    "title": "Khan - lossless",
    "cat": "Homework",
@@ -823,7 +849,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p38",
+   "id": "p40",
    "cls": "AP CSP",
    "title": "lossy compression in code.org",
    "cat": "Homework",
@@ -836,7 +862,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p39",
+   "id": "p41",
    "cls": "AP CSP",
    "title": "CB quiz - data compression quiz",
    "cat": "Homework",
@@ -849,7 +875,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p40",
+   "id": "p42",
    "cls": "AP CSP",
    "title": "lossless compression",
    "cat": "Homework",
@@ -862,7 +888,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p41",
+   "id": "p43",
    "cls": "AP CSP",
    "title": "code.org color images",
    "cat": "Homework",
@@ -875,7 +901,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p42",
+   "id": "p44",
    "cls": "AP CSP",
    "title": "2.2 daily video 1",
    "cat": "Homework",
@@ -888,7 +914,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p43",
+   "id": "p45",
    "cls": "AP CSP",
    "title": "code.org-  1.5 overflow and rounding bubbles done",
    "cat": "Homework",
@@ -901,7 +927,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p44",
+   "id": "p46",
    "cls": "AP CSP",
    "title": "binary worksheet ",
    "cat": "Homework",
@@ -914,7 +940,20 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p45",
+   "id": "p47",
+   "cls": "Algebra II",
+   "title": "Ch. 3 Test",
+   "cat": "Standards",
+   "due": "2026-12-10",
+   "score": null,
+   "possible": 10,
+   "pct": null,
+   "flag": false,
+   "late": false,
+   "bucket": "ungraded"
+  },
+  {
+   "id": "p48",
    "cls": "Algebra II",
    "title": "Ch. 3 Quiz #2",
    "cat": "Standards",
@@ -927,7 +966,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p46",
+   "id": "p49",
    "cls": "Algebra II",
    "title": "Ch. 3 Quiz #1",
    "cat": "Standards",
@@ -940,7 +979,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p47",
+   "id": "p50",
    "cls": "Algebra II",
    "title": "Ch. 2 Test",
    "cat": "Standards",
@@ -953,7 +992,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p48",
+   "id": "p51",
    "cls": "Algebra II",
    "title": "Ch. 2 Quiz #1",
    "cat": "Standards",
@@ -966,7 +1005,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p49",
+   "id": "p52",
    "cls": "Algebra II",
    "title": "Ch. 1 Test",
    "cat": "Standards",
@@ -979,7 +1018,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p50",
+   "id": "p53",
    "cls": "Algebra II",
    "title": "Ch. 1 Quiz",
    "cat": "Standards",
@@ -992,7 +1031,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p51",
+   "id": "p54",
    "cls": "Religion",
    "title": "Beatitudes Video Questions",
    "cat": "Classwork",
@@ -1005,7 +1044,7 @@
    "bucket": "zero"
   },
   {
-   "id": "p52",
+   "id": "p55",
    "cls": "English 10",
    "title": "Cycle 9 Membean",
    "cat": "Membean/GrammarFlip",
@@ -1018,20 +1057,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p53",
-   "cls": "English 10",
-   "title": "TEWWG Characterization Worksheet",
-   "cat": "Formative",
-   "due": "2026-11-23",
-   "score": 3.5,
-   "possible": 5,
-   "pct": 70,
-   "flag": true,
-   "late": false,
-   "bucket": "flagpartial"
-  },
-  {
-   "id": "p54",
+   "id": "p56",
    "cls": "English 10",
    "title": "TGG Ch. 4-6 Quiz",
    "cat": "Summative",
@@ -1044,7 +1070,7 @@
    "bucket": "lowscore"
   },
   {
-   "id": "p55",
+   "id": "p57",
    "cls": "English 10",
    "title": "GG Ch.1 annotations",
    "cat": "Formative",
@@ -1057,7 +1083,7 @@
    "bucket": "lowscore"
   },
   {
-   "id": "p56",
+   "id": "p58",
    "cls": "English 10",
    "title": "Book Check--GG",
    "cat": "Formative",
@@ -1070,7 +1096,7 @@
    "bucket": "zero"
   },
   {
-   "id": "p57",
+   "id": "p59",
    "cls": "English 10",
    "title": "SR Annotations",
    "cat": "Formative",
@@ -1083,7 +1109,7 @@
    "bucket": "lowscore"
   }
  ],
- "psGenerated": "2026-12-10T11:31:54.708Z",
+ "psGenerated": "2026-12-10T21:38:51.776Z",
  "trainers": [
   {
    "cls": "Spanish II",
