@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Chemistry - Unit 5 Compounds</title>
+<link rel="stylesheet" href="trainer.css?v=1">
+<style>:root{--accent:#4dd0e1;--accent-ink:#062a30}
+.bat{list-style:none;padding:0;margin:6px 0 0}
+.bat li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.bat li b{color:var(--accent)}
+.bat .q{color:var(--dim,#9aa3b2);font-size:12.5px}
+.fbar{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fchip{background:var(--panel2);border:1px solid var(--line);color:inherit;border-radius:999px;padding:6px 11px;font-size:13px;cursor:pointer}
+.fchip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.fcount{font-size:12.5px;opacity:.8;margin-top:8px}
+.flag{background:rgba(255,209,102,.12);border-left:3px solid #ffd166;padding:8px 11px;border-radius:6px;font-size:13.5px;margin-top:8px}
+.key{list-style:none;padding:0;margin:0}
+.key li{padding:10px 0;border-bottom:1px solid var(--line)}
+.key .n{display:inline-block;min-width:34px;font-weight:700;color:var(--accent)}
+.key .qq{color:var(--dim,#9aa3b2);font-size:13px}
+.key .aa{margin-top:4px}
+.figrow{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin-top:6px}
+.figrow figure{margin:0;text-align:center;font-size:12.5px}
+svg.lew text{fill:currentColor;font:700 22px -apple-system,sans-serif;text-anchor:middle;dominant-baseline:central}
+svg.lew circle{fill:currentColor}
+.opt svg.lew{vertical-align:middle}
+.ion sup{font-size:.7em}
+table.ions td,table.ions th{padding:5px 8px}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="index.html">&larr; Study Hub</a>
+  <h1>Chemistry &middot; Unit 5: Compounds</h1>
+  <div class="sub">Mr. Rott &middot; Period 1 &middot; Unit 5 Exam Fri Dec 11 &middot; built from the Unit 5 part of the Semester 1 Final Review (#74, Bonding #79-88) &middot; no Unit 5 BAT sheet was posted</div>
+  <nav>
+    <button class="on" data-v="fc">Flashcards</button>
+    <button data-v="qz">Practice Test</button>
+    <button data-v="key">Review Answers</button>
+    <button data-v="ref">Reference</button>
+  </nav>
+</header>
+<main>
+<section class="view on" id="fc"><div id="fcHost"></div></section>
+<section class="view" id="qz"><div class="card" id="focusCard"></div><div id="qzHost"></div></section>
+<section class="view" id="key"></section>
+<section class="view" id="ref"></section>
+</main>
+<script src="flash.js?v=8"></script>
+<script>
+const $=id=>document.getElementById(id);
+function shuf(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=b[i];b[i]=b[j];b[j]=t}return b}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+function gcd(a,b){return b?gcd(b,a%b):a}
+const ROM=["","I","II","III","IV","V","VI","VII"];
+
+/* ---------- elements: [symbol, name, group] ---------- */
+const ELS=[
+["Li","lithium",1],["Na","sodium",1],["K","potassium",1],["Rb","rubidium",1],["Cs","cesium",1],
+["Be","beryllium",2],["Mg","magnesium",2],["Ca","calcium",2],["Sr","strontium",2],["Ba","barium",2],
+["Al","aluminum",13],["C","carbon",14],["Si","silicon",14],
+["N","nitrogen",15],["P","phosphorus",15],["O","oxygen",16],["S","sulfur",16],["Se","selenium",16],
+["F","fluorine",17],["Cl","chlorine",17],["Br","bromine",17],["I","iodine",17],
+["He","helium",18],["Ne","neon",18],["Ar","argon",18],["Kr","krypton",18]];
+const BYS={};ELS.forEach(e=>{BYS[e[0]]=e});
+function val(e){return e[0]==="He"?2:(e[2]<=2?e[2]:e[2]-10)}
+function chgOf(e){const g=e[2];return g<=2?g:g===13?3:g===15?-3:g===16?-2:g===17?-1:0}
+function chStr(c){const n=Math.abs(c);return (n===1?"":n)+(c>0?"+":"\u2212")}
+function fmtF(s){return s.replace(/(\d+)/g,'<sub>$1</sub>')}
+function ionH(f,c){return '<span class="ion">'+fmtF(f)+'<sup>'+chStr(c)+'</sup></span>'}
+
+/* ---------- ions ---------- */
+const FIXED=[["Li","lithium",1],["Na","sodium",1],["K","potassium",1],["Rb","rubidium",1],["Cs","cesium",1],["Ag","silver",1],
+ ["Be","beryllium",2],["Mg","magnesium",2],["Ca","calcium",2],["Sr","strontium",2],["Ba","barium",2],["Zn","zinc",2],["Al","aluminum",3]]
+ .map(x=>({f:x[0],n:x[1],c:x[2],poly:false,multi:false}));
+const NH4={f:"NH4",n:"ammonium",c:1,poly:true,multi:false};
+const MULTI_DEF=[["Fe","iron",[2,3]],["Cu","copper",[1,2]],["Pb","lead",[2,4]],["Sn","tin",[2,4]],["Co","cobalt",[2,3]],["Cr","chromium",[2,3]],["Au","gold",[1,3]]];
+const MULTI=[];MULTI_DEF.forEach(m=>m[2].forEach(c=>MULTI.push({f:m[0],n:m[1],c:c,poly:false,multi:true,all:m[2]})));
+const MONO=[["F","fluoride",-1,["fluorine","fluorate","fluorite"]],["Cl","chloride",-1,["chlorine","chlorate","chlorite"]],
+ ["Br","bromide",-1,["bromine","bromate","bromite"]],["I","iodide",-1,["iodine","iodate","iodite"]],
+ ["O","oxide",-2,["oxygen","hydroxide","peroxide"]],["Se","selenide",-2,["selenium","selenate","selenite"]],["S","sulfide",-2,["sulfur","sulfate","sulfite"]],
+ ["N","nitride",-3,["nitrogen","nitrate","nitrite"]],["P","phosphide",-3,["phosphorus","phosphate","phosphite"]]]
+ .map(x=>({f:x[0],n:x[1],c:x[2],poly:false,alt:x[3]}));
+const POLY=[["OH","hydroxide",-1,["oxide","hydride","peroxide"]],["NO3","nitrate",-1,["nitrite","nitride"]],["NO2","nitrite",-1,["nitrate","nitride"]],
+ ["CN","cyanide",-1,["cyanate","carbonitride"]],["C2H3O2","acetate",-1,["acetide","carbonate"]],["ClO3","chlorate",-1,["chlorite","chloride","perchlorate"]],
+ ["ClO2","chlorite",-1,["chlorate","chloride"]],["HCO3","hydrogen carbonate",-1,["carbonate","hydroxide"]],["MnO4","permanganate",-1,["manganate","manganese"]],
+ ["SO4","sulfate",-2,["sulfite","sulfide"]],["SO3","sulfite",-2,["sulfate","sulfide"]],["CO3","carbonate",-2,["carbonite","carbide"]],
+ ["CrO4","chromate",-2,["dichromate","chromite"]],["PO4","phosphate",-3,["phosphite","phosphide"]]]
+ .map(x=>({f:x[0],n:x[1],c:x[2],poly:true,alt:x[3]}));
+
+function sub(n){return n>1?'<sub>'+n+'</sub>':''}
+function part(ion,n,paren){return (ion.poly&&n>1&&paren!==false)?'('+fmtF(ion.f)+')'+sub(n):fmtF(ion.f)+sub(n)}
+function counts(cat,an){const c=cat.c,a=-an.c,g=gcd(c,a);return [a/g,c/g]}
+function formula(cat,an){const k=counts(cat,an);return part(cat,k[0])+part(an,k[1])}
+function cname(cat){return cat.n+(cat.multi?' ('+ROM[cat.c]+')':'')}
+function cpdName(cat,an){return cname(cat)+' '+an.n}
+function formulaWrongs(cat,an){const k=counts(cat,an),c=cat.c,a=-an.c,out=[];
+  const add=(x,y,p)=>{const s=part(cat,x,p)+part(an,y,p);out.push(s)};
+  add(a,c);add(k[1],k[0]);add(1,1);if(an.poly&&k[1]>1)add(k[0],k[1],false);if(cat.poly&&k[0]>1)add(k[0],k[1],false);
+  add(k[0]+1,k[1]);add(k[0],k[1]+1);add(c,a);const n0=out.length;[[2,1],[1,2],[3,1],[1,3],[2,3],[3,2],[2,2]].forEach(v=>add(v[0],v[1]));
+  const corr=formula(cat,an),ok=x=>x!==corr;return shuf(out.slice(0,n0).filter(ok)).concat(shuf(out.slice(n0).filter(ok)));}
+function nameWrongs(cat,an){const num=[],ani=[];
+  if(cat.multi){cat.all.filter(x=>x!==cat.c).forEach(x=>num.push(cat.n+' ('+ROM[x]+') '+an.n));
+    const k=counts(cat,an);[k[1],k[0]].forEach(x=>{if(x!==cat.c&&x>=1&&x<=6)num.push(cat.n+' ('+ROM[x]+') '+an.n)});
+    num.push(cat.n+' '+an.n);}
+  else{num.push(cat.n+' ('+ROM[cat.c]+') '+an.n);const k=counts(cat,an);
+    const pre=["","","di","tri","tetra"];if(k[1]>1&&!an.poly)num.push(cat.n+' '+pre[k[1]]+an.n);}
+  (an.alt||[]).forEach(x=>ani.push(cname(cat)+' '+x));
+  const a=shuf(num),b=shuf(ani);const first=[];if(a.length)first.push(a.shift());if(b.length)first.push(b.shift());
+  return first.concat(shuf(a.concat(b)));}
+
+/* ---------- drawings ---------- */
+function lewisSVG(sym,n){const per=[0,0,0,0];for(let i=0;i<n;i++)per[i%4]++;
+  const c=37,d=19,g=5.5;let s='<svg class="lew" viewBox="0 0 74 74" width="66" height="66" role="img" aria-label="Lewis dot structure">';
+  s+='<text x="'+c+'" y="'+(c+1)+'">'+sym+'</text>';const pos=[[0,-1],[1,0],[0,1],[-1,0]];
+  per.forEach(function(k,i){const p=pos[i],cx=c+p[0]*d,cy=c+p[1]*d;
+    if(k===1)s+='<circle cx="'+cx+'" cy="'+cy+'" r="3"/>';
+    if(k===2){if(p[0]===0)s+='<circle cx="'+(cx-g)+'" cy="'+cy+'" r="3"/><circle cx="'+(cx+g)+'" cy="'+cy+'" r="3"/>';
+      else s+='<circle cx="'+cx+'" cy="'+(cy-g)+'" r="3"/><circle cx="'+cx+'" cy="'+(cy+g)+'" r="3"/>'}});
+  return s+'</svg>';}
+function lewisOf(sym){return lewisSVG(sym,val(BYS[sym]))}
+
+/* ---------- flashcards ---------- */
+const T=[
+{s:"#74 Ions",cat:"ion",t:"Cation vs. anion (#74)",a:["Cation = ?","Anion = ?","Which elements form each?"],h:"Ca+ion: the t looks like a plus.",
+ d:"<b>Cation</b> = <b>positive</b> ion, made when an atom <b>loses</b> electrons. <b>Metals</b> form cations (groups 1, 2, 13 and the transition metals).<br><b>Anion</b> = <b>negative</b> ion, made when an atom <b>gains</b> electrons. <b>Nonmetals</b> form anions (groups 15, 16, 17).<br>Noble gases (group 18) don\u2019t form ions: their outer shell is already full."},
+{s:"#74 Ions",cat:"ion",t:"Main-group ion charges",a:["Group 1","Group 2","Group 13","Group 15","Group 16","Group 17","Group 18"],h:"Lose or gain until you hit 8.",
+ d:"Group 1 <b>1+</b> &middot; Group 2 <b>2+</b> &middot; Group 13 <b>3+</b> &middot; Group 14 usually doesn\u2019t form simple ions &middot; Group 15 <b>3\u2212</b> &middot; Group 16 <b>2\u2212</b> &middot; Group 17 <b>1\u2212</b> &middot; Group 18 <b>none</b>"},
+{s:"#74 Ions",cat:"ion",t:"Octet rule",a:["What it says","Why Na loses 1, Cl gains 1"],h:"Everyone wants a noble-gas shell.",
+ d:"Atoms gain, lose, or share electrons to get <b>8 valence electrons</b> (a full outer shell like a noble gas).<br>Na has 1 valence electron, so losing 1 is easiest \u2192 <b>Na\u207a</b>. Cl has 7, so gaining 1 is easiest \u2192 <b>Cl\u207b</b>."},
+{s:"#79 Lewis dots",cat:"lew",t:"Valence electrons and Lewis dots: Al, Ca, Br (#79)",a:["Al","Ca","Br"],h:"Group number (13\u21923, 17\u21927).",
+ d:'<div class="figrow"><figure>'+lewisOf("Al")+'<figcaption>Al: <b>3</b></figcaption></figure><figure>'+lewisOf("Ca")+'<figcaption>Ca: <b>2</b></figcaption></figure><figure>'+lewisOf("Br")+'<figcaption>Br: <b>7</b></figcaption></figure></div>One dot per side first, then pair up.'},
+{s:"#80-81 Ionic bonds",cat:"ib",t:"How an ionic bond forms (#80)",a:["What happens to electrons","What holds it together"],h:"Transfer, then attraction.",
+ d:"A <b>metal transfers (gives) its valence electrons to a nonmetal</b>. The metal becomes a cation and the nonmetal becomes an anion. The <b>electrostatic attraction between the oppositely charged ions</b> is the ionic bond. Both end up with full outer shells (octets)."},
+{s:"#80-81 Ionic bonds",cat:"ib",t:"Properties of ionic compounds (#81)",a:["Melting/boiling point","State at room temp","Conductivity","Structure"],h:"Think table salt.",
+ d:"<b>High melting and boiling points</b> &middot; <b>hard, brittle crystalline solids</b> at room temperature &middot; <b>conduct electricity when melted or dissolved in water</b> (not as a solid) &middot; ions arranged in a <b>crystal lattice</b> &middot; many <b>dissolve in water</b>."},
+{s:"#82 Formulas",cat:"form",t:"Writing a formula (crisscross)",a:["Step 1","Step 2","Step 3","Example: Al + S"],h:"Charges become subscripts.",
+ d:"1. Write each ion with its charge (cation first).<br>2. <b>Crisscross</b> the numbers of the charges into subscripts.<br>3. <b>Reduce</b> to lowest ratio, drop 1s. Total charge must be <b>zero</b>.<br>Al\u00b3\u207a + S\u00b2\u207b \u2192 <b>Al\u2082S\u2083</b> (6+ and 6\u2212)."},
+{s:"#82 Formulas",cat:"form",t:"Review #82 answers",a:["a. lithium + phosphorus","b. aluminum + sulfur","c. calcium + chlorine","d. sodium + nitrogen"],h:"Find each charge from the group first.",
+ d:"a. <b>Li<sub>3</sub>P</b> &middot; b. <b>Al<sub>2</sub>S<sub>3</sub></b> &middot; c. <b>CaCl<sub>2</sub></b> &middot; d. <b>Na<sub>3</sub>N</b>"},
+{s:"#82 Formulas",cat:"form",t:"Parentheses rule",a:["When do you need ( )?","Example"],h:"Only for more than one polyatomic ion.",
+ d:"Use parentheses <b>only when you need more than one of a polyatomic ion</b>: Ca(NO<sub>3</sub>)<sub>2</sub>, Pb(SO<sub>4</sub>)<sub>2</sub>, (NH<sub>4</sub>)<sub>2</sub>CO<sub>3</sub>.<br>Just one? No parentheses: NaNO<sub>3</sub>, CaSO<sub>4</sub>."},
+{s:"#83 Naming",cat:"name",t:"Naming ionic compounds",a:["Cation name","Anion name","When a Roman numeral?","Prefixes?"],h:"Metal name + anion name.",
+ d:"<b>Cation</b>: the metal\u2019s name (or ammonium). <b>Anion</b>: element root + <b>-ide</b> (chloride, oxide), or the polyatomic ion\u2019s name (sulfate, nitrate).<br><b>Roman numeral</b> only if the metal can have more than one charge (iron, copper, lead, tin, cobalt, chromium, gold). It shows the metal\u2019s <b>charge</b>.<br><b>No prefixes</b> (di-, tri-) in ionic names. Those are for molecular compounds."},
+{s:"#83 Naming",cat:"name",t:"Review #83 answers",a:["a. MgCl\u2082","b. NaF","c. Al\u2082S\u2083","d. Pb(SO\u2084)\u2082","e. Zn\u2083N\u2082"],h:"Only one of these gets a Roman numeral.",
+ d:"a. <b>magnesium chloride</b> &middot; b. <b>sodium fluoride</b> &middot; c. <b>aluminum sulfide</b> &middot; d. <b>lead (IV) sulfate</b> &middot; e. <b>zinc nitride</b>"},
+{s:"#83 Naming",cat:"name",t:"Finding the Roman numeral",a:["Method","Example: Pb(SO\u2084)\u2082","Example: Fe\u2082O\u2083"],h:"Work backward from the anion.",
+ d:"Total negative charge \u00f7 number of metal atoms = metal\u2019s charge.<br>Pb(SO<sub>4</sub>)<sub>2</sub>: 2 \u00d7 (2\u2212) = 4\u2212 \u2192 one Pb is <b>4+</b> \u2192 <b>lead (IV) sulfate</b>.<br>Fe<sub>2</sub>O<sub>3</sub>: 3 \u00d7 (2\u2212) = 6\u2212, split over 2 Fe \u2192 <b>3+</b> \u2192 <b>iron (III) oxide</b>.<br>Don\u2019t just copy the subscript!"},
+{s:"Ions",cat:"poly",t:"Polyatomic ions with 1\u2212",a:["hydroxide","nitrate / nitrite","cyanide","acetate","chlorate / chlorite","hydrogen carbonate","permanganate"],h:"-ate has one more O than -ite.",
+ d:"hydroxide <b>OH\u207b</b> &middot; nitrate <b>NO\u2083\u207b</b> &middot; nitrite <b>NO\u2082\u207b</b> &middot; cyanide <b>CN\u207b</b> &middot; acetate <b>C\u2082H\u2083O\u2082\u207b</b> &middot; chlorate <b>ClO\u2083\u207b</b> &middot; chlorite <b>ClO\u2082\u207b</b> &middot; hydrogen carbonate (bicarbonate) <b>HCO\u2083\u207b</b> &middot; permanganate <b>MnO\u2084\u207b</b>"},
+{s:"Ions",cat:"poly",t:"Polyatomic ions with 2\u2212, 3\u2212, and 1+",a:["sulfate / sulfite","carbonate","chromate","phosphate","ammonium"],h:"Ammonium is the only positive one.",
+ d:"sulfate <b>SO\u2084\u00b2\u207b</b> &middot; sulfite <b>SO\u2083\u00b2\u207b</b> &middot; carbonate <b>CO\u2083\u00b2\u207b</b> &middot; chromate <b>CrO\u2084\u00b2\u207b</b> &middot; peroxide <b>O\u2082\u00b2\u207b</b> &middot; phosphate <b>PO\u2084\u00b3\u207b</b> &middot; ammonium <b>NH\u2084\u207a</b> (a cation)"},
+{s:"Ions",cat:"poly",t:"Metals that need a Roman numeral",a:["iron","copper","lead","tin","cobalt","chromium","Which DON\u2019T?"],h:"Most transition metals, plus Pb and Sn.",
+ d:"Fe\u00b2\u207a/Fe\u00b3\u207a &middot; Cu\u207a/Cu\u00b2\u207a &middot; Pb\u00b2\u207a/Pb\u2074\u207a &middot; Sn\u00b2\u207a/Sn\u2074\u207a &middot; Co\u00b2\u207a/Co\u00b3\u207a &middot; Cr\u00b2\u207a/Cr\u00b3\u207a &middot; Au\u207a/Au\u00b3\u207a<br><b>No numeral:</b> groups 1 and 2, aluminum (3+), <b>zinc (Zn\u00b2\u207a)</b>, <b>silver (Ag\u207a)</b>, cadmium (Cd\u00b2\u207a)."},
+{s:"#84-88 (ask Rott)",cat:"other",t:"Metallic bonds (#84-86)",a:["How electrons behave","Why metals conduct","Why high melting points"],h:"Sea of electrons.",
+ d:"Valence electrons are <b>delocalized</b>: they move freely in a <b>\u201csea of electrons\u201d</b> around metal cations.<br>Metals <b>conduct</b> because those electrons are free to move and carry charge.<br><b>High melting points</b>: the attraction between the cations and the electron sea is strong and takes a lot of energy to break.<div class=\"flag\">The review says to ask your teacher if #84-88 are on the final. They may not be on today\u2019s exam.</div>"},
+{s:"#84-88 (ask Rott)",cat:"other",t:"Covalent bonds and molecular compounds (#87-88)",a:["How a covalent bond forms","3 properties"],h:"Sharing, not transferring.",
+ d:"<b>Two nonmetals share pairs of electrons.</b><br>Covalent (molecular) compounds: <b>low melting and boiling points</b>, often <b>liquids or gases</b> at room temperature, <b>don\u2019t conduct electricity</b> (even when dissolved), usually <b>softer</b>. This is the contrast you saw in the Ionic vs. Molecular lab."}
+];
+const CARDS=T.map(x=>({s:x.s,t:x.t,h:x.h,d:x.d,a:x.a,cat:x.cat}));
+
+/* ---------- hand-written question bank: [id, question, answer, [wrong x3], why] ---------- */
+const BANK=[
+["cat-def","A cation is\u2026","A positive ion made when an atom loses electrons",["A negative ion made when an atom gains electrons","A positive ion made when an atom gains electrons","An atom with extra neutrons"],"Losing negative electrons leaves the atom positive."],
+["an-def","An anion is\u2026","A negative ion made when an atom gains electrons",["A positive ion made when an atom loses electrons","A negative ion made when an atom loses protons","An atom with fewer neutrons"],"Gaining negative electrons makes it negative."],
+["cat-who","Which elements tend to form cations?","Metals",["Nonmetals","Noble gases","Halogens"],"Metals have only 1-3 valence electrons, so losing them is easier."],
+["an-who","Which elements tend to form anions?","Nonmetals",["Metals","Noble gases","Alkali metals"],"Nonmetals are close to 8 valence electrons, so gaining is easier."],
+["cat-na","Why does sodium form Na\u207a?","It loses its 1 valence electron to get a full outer shell",["It gains 1 electron","It loses 1 proton","It gains 7 electrons"],"Losing 1 is way easier than gaining 7."],
+["an-cl","Why does chlorine form Cl\u207b?","It gains 1 electron to complete its octet",["It loses 7 electrons","It gains a proton","It loses 1 electron"],"7 valence electrons + 1 = 8."],
+["noble-ion","Why don\u2019t noble gases form ions?","Their outer shell is already full",["They have no electrons","They are metals","They only form 1+ ions"],"Already stable, nothing to gain or lose."],
+["octet","The octet rule says atoms tend to\u2026","Gain, lose, or share electrons to get 8 valence electrons",["Always lose 8 electrons","Have 8 protons","Form 8 bonds"],"8 in the outer shell = noble-gas stable."],
+["ion-def","An ion forms when an atom\u2026","Gains or loses electrons",["Gains or loses protons","Gains or loses neutrons","Splits in half"],"Charge changes come from electrons. Changing neutrons gives an isotope."],
+["ve-def","Valence electrons are\u2026","The electrons in the outermost energy level",["All the electrons in an atom","The electrons closest to the nucleus","The protons in the nucleus"],"Valence = outer shell. They\u2019re the ones that bond."],
+["lew-al","How many dots go around Al in its Lewis dot structure (#79a)?","3",["13","2","5"],"Aluminum is group 13 \u2192 3 valence electrons."],
+["lew-ca","How many dots go around Ca in its Lewis dot structure (#79b)?","2",["20","1","4"],"Calcium is group 2 \u2192 2 valence electrons."],
+["lew-br","How many dots go around Br in its Lewis dot structure (#79c)?","7",["35","1","8"],"Bromine is group 17 \u2192 7 valence electrons."],
+["lew-rule","When drawing Lewis dots you\u2026","Put one dot on each side before pairing any up",["Pair them all on top first","Always draw 8 dots","Draw one dot per energy level"],"One per side, then pair."],
+["lew-show","A Lewis dot structure shows\u2026","The element symbol and its valence electrons",["All of the atom\u2019s electrons","Its protons and neutrons","Its energy levels"],"Only the outer electrons."],
+["ib-form","How is an ionic bond formed (#80)?","A metal transfers electrons to a nonmetal and the opposite ions attract",["Two nonmetals share electron pairs","Metal atoms share a sea of electrons","Two atoms swap protons"],"Transfer, then electrostatic attraction."],
+["ib-force","What holds an ionic compound together?","Attraction between oppositely charged ions",["Shared pairs of electrons","A sea of free electrons","Neutrons between the ions"],"Cation (+) and anion (\u2212) attract."],
+["ib-who","Ionic bonds usually form between\u2026","A metal and a nonmetal",["Two nonmetals","Two metals","A noble gas and a metal"],"Metal gives, nonmetal takes."],
+["ib-net","The total charge of an ionic compound is\u2026","Zero",["Always positive","Always negative","The cation\u2019s charge"],"That\u2019s why you crisscross: the charges have to cancel."],
+["ip-mp","Ionic compounds have\u2026 (#81)","High melting and boiling points",["Low melting and boiling points","No melting point","Melting points below room temperature"],"Strong attractions between ions take a lot of energy to break."],
+["ip-cond","When do ionic compounds conduct electricity?","When melted or dissolved in water",["As solids","Never","Only when frozen"],"The ions have to be free to move. In a solid they\u2019re locked in place."],
+["ip-solid","At room temperature, ionic compounds are usually\u2026","Hard, brittle crystalline solids",["Liquids","Gases","Soft, bendable solids"],"Think table salt."],
+["ip-lattice","In a solid ionic compound, the ions are arranged in a\u2026","Crystal lattice (repeating pattern)",["Single molecule","Random clump","Sea of electrons"],"Repeating 3-D pattern of + and \u2212."],
+["ip-solid-cond","Solid NaCl does NOT conduct electricity because\u2026","Its ions can\u2019t move",["It has no ions","It has no electrons","It is a metal"],"Dissolve or melt it and the ions are free to move."],
+["xx-rule","To write an ionic formula you\u2026","Crisscross the charges into subscripts and reduce",["Add the charges together","Write the charges as superscripts","Use prefixes like di- and tri-"],"Al\u00b3\u207a + O\u00b2\u207b \u2192 Al\u2082O\u2083."],
+["xx-order","In an ionic formula and name, which comes first?","The cation (metal)",["The anion (nonmetal)","Whichever is bigger","Alphabetical order"],"Sodium chloride, NaCl."],
+["xx-paren","When do you need parentheses in a formula?","When there\u2019s more than one of a polyatomic ion",["Whenever there\u2019s a metal","Around every ion","Only for transition metals"],"Ca(NO\u2083)\u2082 but NaNO\u2083."],
+["k82a","Formula for the compound of lithium and phosphorus (#82a)?","Li<sub>3</sub>P",["LiP","LiP<sub>3</sub>","Li<sub>3</sub>P<sub>3</sub>"],"Li\u207a and P\u00b3\u207b: three Li\u207a cancel one 3\u2212."],
+["k82b","Formula for the compound of aluminum and sulfur (#82b)?","Al<sub>2</sub>S<sub>3</sub>",["AlS","Al<sub>3</sub>S<sub>2</sub>","Al<sub>2</sub>S"],"Al\u00b3\u207a and S\u00b2\u207b: 2 \u00d7 3+ = 6+, 3 \u00d7 2\u2212 = 6\u2212."],
+["k82c","Formula for the compound of calcium and chlorine (#82c)?","CaCl<sub>2</sub>",["CaCl","Ca<sub>2</sub>Cl","Ca<sub>2</sub>Cl<sub>2</sub>"],"Ca\u00b2\u207a needs two Cl\u207b."],
+["k82d","Formula for the compound of sodium and nitrogen (#82d)?","Na<sub>3</sub>N",["NaN","NaN<sub>3</sub>","Na<sub>3</sub>N<sub>3</sub>"],"Na\u207a and N\u00b3\u207b: three Na\u207a."],
+["k83a","Name MgCl<sub>2</sub> (#83a)","magnesium chloride",["magnesium dichloride","magnesium (II) chloride","magnesium chlorine"],"Group 2 metal, no numeral, no prefix."],
+["k83b","Name NaF (#83b)","sodium fluoride",["sodium fluorine","sodium (I) fluoride","sodium monofluoride"],"Fluorine \u2192 fluoride."],
+["k83c","Name Al<sub>2</sub>S<sub>3</sub> (#83c)","aluminum sulfide",["dialuminum trisulfide","aluminum (III) sulfide","aluminum sulfate"],"Al is always 3+, so no numeral. S alone \u2192 sulfide (sulfate is SO\u2084)."],
+["k83d","Name Pb(SO<sub>4</sub>)<sub>2</sub> (#83d)","lead (IV) sulfate",["lead (II) sulfate","lead sulfate","lead (IV) sulfide"],"Two sulfates = 4\u2212, so Pb is 4+."],
+["k83e","Name Zn<sub>3</sub>N<sub>2</sub> (#83e)","zinc nitride",["zinc (II) nitride","trizinc dinitride","zinc nitrate"],"Zinc is only ever 2+, so no numeral."],
+["nm-ide","A one-element anion\u2019s name ends in\u2026","-ide",["-ate","-ite","-ium"],"Chloride, oxide, nitride."],
+["nm-rom","When does a name need a Roman numeral?","When the metal can form more than one charge",["Always, for every metal","Only for group 1 metals","Whenever there\u2019s a polyatomic ion"],"Fe, Cu, Pb, Sn, Co, Cr, Au\u2026"],
+["nm-romwhat","The Roman numeral in a name tells you\u2026","The charge of the metal ion",["How many metal atoms there are","How many anions there are","The metal\u2019s period"],"Iron (III) = Fe\u00b3\u207a."],
+["nm-noprefix","Do ionic compound names use prefixes like di- and tri-?","No, prefixes are for molecular compounds",["Yes, always","Only for the anion","Only with transition metals"],"CaCl\u2082 is calcium chloride, not calcium dichloride."],
+["nm-zn","Which metal does NOT get a Roman numeral?","Zinc",["Iron","Copper","Lead"],"Zn\u00b2\u207a, Ag\u207a, and Cd\u00b2\u207a only have one charge."],
+["nm-ag","Silver\u2019s ion is always\u2026","Ag\u207a",["Ag\u00b2\u207a","Ag\u00b3\u207a","Ag\u207b"],"That\u2019s why it\u2019s just \u201csilver chloride.\u201d"],
+["nm-ateite","Compared with nitrate, nitrite has\u2026","One fewer oxygen",["One more oxygen","A different charge","No oxygen"],"NO\u2083\u207b vs NO\u2082\u207b. Same charge."],
+["nm-nh4","Which polyatomic ion is positive?","Ammonium, NH\u2084\u207a",["Nitrate, NO\u2083\u207b","Hydroxide, OH\u207b","Sulfate, SO\u2084\u00b2\u207b"],"It takes the cation spot: (NH\u2084)\u2082CO\u2083."],
+["mb-e","In a metallic bond, the valence electrons\u2026 (#84)","Move freely in a sea of electrons around metal cations",["Are transferred to a nonmetal","Are shared between two atoms only","Are locked in place"],"Delocalized electrons."],
+["mb-cond","Metals conduct electricity because\u2026 (#85)","Their electrons are free to move",["They have no electrons","Their protons move","They are shiny"],"Moving electrons carry the current."],
+["mb-mp","Most metals have high melting points because\u2026 (#86)","The cations and the electron sea attract strongly",["Metals have no bonds","Their electrons are locked in place","They are made of molecules"],"Strong attraction = lots of energy to melt."],
+["cb-form","How is a covalent bond formed? (#87)","Two nonmetals share pairs of electrons",["A metal gives electrons to a nonmetal","Metal cations share an electron sea","Two ions with opposite charges attract"],"Sharing, not transferring."],
+["cb-prop","Which is typical of covalent (molecular) compounds? (#88)","Low melting and boiling points",["Conduct electricity when dissolved","Hard brittle crystals","Very high melting points"],"Weak forces between molecules."],
+["cb-cond","Molecular compounds usually\u2026","Don\u2019t conduct electricity, even dissolved",["Conduct as solids","Conduct only when dissolved","Conduct like metals"],"No ions to carry charge."],
+["lab-tell","In the Ionic vs. Molecular lab, which result points to an ionic compound?","High melting point and conducts when dissolved",["Melts quickly and doesn\u2019t conduct","Has a strong smell","Floats on water"],"Ionic = high MP + conducts in solution."]
+];
+function bankQ(b){return {topic:b[0],q:b[1],choices:shuf([{label:b[2],right:true}].concat(b[3].map(w=>({label:w,right:false})))),why:b[4]}}
+function mcq(topic,q,ans,wrong,why,fig){const seen={};seen[String(ans)]=1;const w=[];wrong.forEach(x=>{x=String(x);if(!seen[x]&&w.length<3){seen[x]=1;w.push(x)}});
+  return {topic:topic,q:q,fig:fig,choices:shuf([{label:String(ans),right:true}].concat(w.map(x=>({label:x,right:false})))),why:why}}
+
+/* ---------- generated questions ---------- */
+const monoByF={};MONO.forEach(m=>{monoByF[m.f]=m});
+const fixedByF={};FIXED.forEach(m=>{fixedByF[m.f]=m});
+const METALS=ELS.filter(e=>[1,2,13].indexOf(e[2])>=0&&fixedByF[e[0]]), NONMET=ELS.filter(e=>[15,16,17].indexOf(e[2])>=0&&monoByF[e[0]]);
+function plain(h){return h.replace(/<[^>]+>/g,'')}
+function why(cat,an){const k=counts(cat,an);
+  return ionH(cat.f,cat.c)+' and '+ionH(an.f,an.c)+': '+k[0]+' \u00d7 '+chStr(cat.c)+' and '+k[1]+' \u00d7 '+chStr(an.c)+' cancel to zero \u2192 <b>'+formula(cat,an)+'</b>, '+cpdName(cat,an)+'.'
+   +(cat.multi?' The Roman numeral is the metal\u2019s charge ('+cat.c+'+), not a subscript.':'')+(an.poly&&k[1]>1?' More than one '+an.n+', so it goes in parentheses.':'');}
+function qElems(){const m=pick(METALS),n=pick(NONMET),cat=fixedByF[m[0]],an=monoByF[n[0]];
+  return mcq("Formula: "+m[0]+"+"+n[0],"Write the formula for the compound formed from <b>"+m[1]+"</b> and <b>"+n[1]+"</b>.",formula(cat,an),formulaWrongs(cat,an),why(cat,an));}
+function pair(kind){let cat,an;
+  if(kind==="main"){cat=pick(FIXED);an=pick(MONO)}
+  else if(kind==="multi"){cat=pick(MULTI);an=Math.random()<.55?pick(MONO):pick(POLY)}
+  else {cat=Math.random()<.25?NH4:pick(FIXED);an=pick(POLY)}
+  return [cat,an]}
+function qName(kind){const p=pair(kind),cat=p[0],an=p[1],f=formula(cat,an);
+  return mcq("Name: "+plain(f),"Name this compound: <b>"+f+"</b>",cpdName(cat,an),nameWrongs(cat,an),why(cat,an));}
+function qForm(kind){const p=pair(kind),cat=p[0],an=p[1];
+  return mcq("Formula: "+cpdName(cat,an),"Write the formula for <b>"+cpdName(cat,an)+"</b>.",formula(cat,an),formulaWrongs(cat,an),why(cat,an));}
+function qMetalCharge(){const cat=pick(MULTI),an=Math.random()<.5?pick(MONO):pick(POLY),f=formula(cat,an),k=counts(cat,an);
+  const w=[1,2,3,4,5,6].filter(x=>x!==cat.c).sort((a,b)=>(b===k[1]||b===k[0]?1:0)-(a===k[1]||a===k[0]?1:0));
+  return mcq("Charge in "+plain(f),"What is the charge on the "+cat.n+" ion in <b>"+f+"</b>?",cat.c+"+",w.slice(0,3).map(x=>x+"+"),
+    k[1]+" \u00d7 "+chStr(an.c)+" = "+chStr(k[1]*an.c)+" total, split over "+k[0]+" "+cat.n+(k[0]>1?" ions":" ion")+" \u2192 <b>"+cat.c+"+</b>, so it\u2019s "+cname(cat)+".");}
+function qPolyF(){const p=pick(POLY);const sib=POLY.filter(x=>x!==p&&(x.f.slice(0,2)===p.f.slice(0,2)||x.c===p.c));
+  const w=[ionH(p.f,p.c===-1?-2:p.c+1),ionH(p.f,-p.c)].concat(shuf(sib).concat(shuf(POLY.filter(x=>x!==p&&sib.indexOf(x)<0))).slice(0,3).map(x=>ionH(x.f,x.c)));
+  return mcq("Ion: "+p.n,"What is the <b>"+p.n+"</b> ion?",ionH(p.f,p.c),[w[0]].concat(shuf(w.slice(1))),p.n+" = "+ionH(p.f,p.c)+".");}
+function qPolyN(){const p=pick(POLY);
+  return mcq("Ion name: "+p.f,"Name this ion: <b>"+ionH(p.f,p.c)+"</b>",p.n,shuf(p.alt).concat(shuf(POLY.filter(x=>x!==p)).map(x=>x.n)),ionH(p.f,p.c)+" is "+p.n+".");}
+function qIonCharge(){const e=pick(METALS.concat(NONMET)),c=chgOf(e);
+  const w=[ionH(e[0],-c),ionH(e[0],c>0?c+1:c-1),ionH(e[0],c>0?(8-c):-(8+c)),ionH(e[0],c>0?c+2:c-2)].filter(x=>x.indexOf('<sup>0')<0);
+  return mcq("Ion of "+e[0],"What ion does <b>"+e[1]+"</b> form?",ionH(e[0],c),w,
+    cap(e[1])+" is in group "+e[2]+" with "+val(e)+" valence electron"+(val(e)>1?"s":"")+", so it "+(c>0?"loses "+c:"gains "+(-c))+" \u2192 "+ionH(e[0],c)+".");}
+function qCatAn(){const e=pick(METALS.concat(NONMET,ELS.filter(x=>x[2]===18))),c=chgOf(e);
+  const ans=c>0?"Cation, by losing electrons":c<0?"Anion, by gaining electrons":"Neither, it doesn\u2019t form ions";
+  return mcq("Cat/an: "+e[0],"Does <b>"+e[1]+"</b> form a cation or an anion?",ans,["Cation, by losing electrons","Anion, by gaining electrons","Cation, by gaining electrons","Anion, by losing electrons","Neither, it doesn\u2019t form ions"].filter(x=>x!==ans),
+    c===0?"Noble gas, full shell already.":(c>0?"Metal: loses "+c+" electron"+(c>1?"s":"")+" \u2192 positive.":"Nonmetal: gains "+(-c)+" electron"+(c<-1?"s":"")+" \u2192 negative."));}
+function qLewis(){const e=pick(ELS.filter(x=>x[0]!=="He")),v=val(e);
+  const w=shuf([1,2,3,4,5,6,7,8].filter(x=>x!==v)).sort((a,b)=>Math.abs(a-v)-Math.abs(b-v));
+  return mcq("Lewis: "+e[0],"Which is the Lewis dot structure for <b>"+e[1]+"</b>?",lewisSVG(e[0],v),w.slice(0,3).map(x=>lewisSVG(e[0],x)),
+    cap(e[1])+" is in group "+e[2]+" \u2192 <b>"+v+"</b> valence electron"+(v>1?"s":"")+".");}
+function qVal(){const e=pick(ELS),v=val(e);const w=[e[2],v+1,v-1,8-v,v+2].filter(x=>x!==v&&x>0);
+  return mcq("Valence: "+e[0],"How many valence electrons does <b>"+e[1]+"</b> have?",v,w,cap(e[1])+": group "+e[2]+" \u2192 "+v+(e[0]==="He"?" (helium is the exception: only 2).":"."));}
+
+/* review sections, for the practice-test topic picker */
+const GROUPS=[
+ {k:"g74",label:"#74 Cations & anions",keys:"cat-def an-def cat-who an-who cat-na an-cl noble-ion octet ion-def",gen:()=>[qCatAn(),qIonCharge()],genFocus:3},
+ {k:"g79",label:"#79 Valence & Lewis dots",keys:"ve-def lew-al lew-ca lew-br lew-rule lew-show",gen:()=>[qLewis(),qVal()],genFocus:3},
+ {k:"g80",label:"#80-81 Ionic bonds & properties",keys:"ib-form ib-force ib-who ib-net ip-mp ip-cond ip-solid ip-lattice ip-solid-cond lab-tell"},
+ {k:"g82",label:"#82 Writing formulas",keys:"xx-rule xx-order xx-paren k82a k82b k82c k82d",gen:()=>[qElems(),qForm("main"),qForm("multi"),qForm("poly")],genFocus:3},
+ {k:"g83",label:"#83 Naming compounds",keys:"k83a k83b k83c k83d k83e nm-ide nm-rom nm-romwhat nm-noprefix nm-zn nm-ag",gen:()=>[qName("main"),qName("multi"),qName("poly"),qMetalCharge()],genFocus:3},
+ {k:"gpoly",label:"Polyatomic ions",keys:"nm-ateite nm-nh4",gen:()=>[qPolyF(),qPolyN()],genFocus:4},
+ {k:"g84",label:"#84-88 Metallic & covalent (ask Rott)",keys:"mb-e mb-cond mb-mp cb-form cb-prop cb-cond"}
+];
+const KEY2G={};GROUPS.forEach(g=>g.keys.split(" ").forEach(k=>{KEY2G[k]=g.k}));
+function focusSel(){try{const v=JSON.parse(localStorage.getItem("chem5.focus")||"[]");return Array.isArray(v)?v:[]}catch(e){return []}}
+function extras(){
+  const sel=focusSel(),all=!sel.length,out=[];
+  BANK.forEach(b=>{if(all||sel.indexOf(KEY2G[b[0]])>=0)out.push(bankQ(b))});
+  GROUPS.forEach(g=>{if(!g.gen||!(all||sel.indexOf(g.k)>=0))return;
+    let qs=g.gen().concat(g.gen());
+    if(!all&&g.genFocus)for(let i=0;i<g.genFocus;i++)qs=qs.concat(g.gen());
+    out.push.apply(out,qs)});
+  const seen={};return shuf(out.filter(q=>{const k=q.q+'|'+(q.fig||'');if(seen[k])return false;seen[k]=1;return true}));
+}
+
+Flash.mount({host:$("fcHost"),cards:CARDS,deckId:"chem5"});
+Flash.quiz({host:$("qzHost"),cards:CARDS,deckId:"chem5",count:20,extras:extras,bankOnly:true});
+function drawFocus(){
+  const sel=focusSel(),all=!sel.length;
+  const nBank=BANK.filter(b=>all||sel.indexOf(KEY2G[b[0]])>=0).length;
+  $("focusCard").innerHTML='<h3 style="margin:0">Pick topics</h3><p class="tiny" style="margin:4px 0 0">Tap the review sections you want questions from. Nothing picked = everything. Your pick is remembered.</p>'
+   +'<div class="fbar"><button class="fchip'+(all?' on':'')+'" data-g="__all">Everything</button>'
+   +'<button class="fchip" data-g="__nf">Naming &amp; formulas only</button></div>'
+   +'<div class="fbar">'+GROUPS.map(g=>'<button class="fchip'+(sel.indexOf(g.k)>=0?' on':'')+'" data-g="'+g.k+'">'+g.label+'</button>').join('')+'</div>'
+   +'<div class="fcount">'+(all?'All sections':'Only: '+GROUPS.filter(g=>sel.indexOf(g.k)>=0).map(g=>g.label).join(', '))
+   +' &middot; '+nBank+' written questions'+(GROUPS.some(g=>g.gen&&(all||sel.indexOf(g.k)>=0))?' + freshly generated ones each test (new compounds to name and write, ions, Lewis dots)':'')+'</div>';
+  [].forEach.call($("focusCard").querySelectorAll('.fchip'),function(b){b.onclick=function(){
+    let cur=focusSel();const g=b.dataset.g;
+    if(g==="__all")cur=[];else if(g==="__nf")cur=["g82","g83","gpoly"];
+    else{const i=cur.indexOf(g);if(i>=0)cur.splice(i,1);else cur.push(g);}
+    localStorage.setItem("chem5.focus",JSON.stringify(cur));drawFocus();
+    const nb=$("qzHost").querySelector('.qnew');if(nb)nb.click();
+  }});
+}
+drawFocus();
+(function(){const meta=$("qzHost").querySelector('.qmeta');if(!meta)return;
+  new MutationObserver(function(){if(!focusSel().length)return;const h=meta.innerHTML;
+    const n=h.replace('every question in this deck','every question in the topics you picked').replace('left that you have not mastered','in the topics you picked that you have not mastered yet');
+    if(n!==h)meta.innerHTML=n;}).observe(meta,{childList:true,subtree:true,characterData:true});
+})();
+
+/* ---------- review answers ---------- */
+const KEY=[
+["74","Anion vs. cation? Which elements form each?","<b>Cation</b>: positive ion, formed by <b>losing</b> electrons. <b>Metals</b> (groups 1, 2, 13, transition metals) form cations.<br><b>Anion</b>: negative ion, formed by <b>gaining</b> electrons. <b>Nonmetals</b> (groups 15-17) form anions."],
+["79","Valence electrons and Lewis dots: Al, Ca, Br",'<div class="figrow"><figure>'+lewisOf("Al")+'<figcaption>a. Al: <b>3</b></figcaption></figure><figure>'+lewisOf("Ca")+'<figcaption>b. Ca: <b>2</b></figcaption></figure><figure>'+lewisOf("Br")+'<figcaption>c. Br: <b>7</b></figcaption></figure></div>'],
+["80","How is an ionic bond formed?","A <b>metal transfers electrons to a nonmetal</b>, forming a cation and an anion. The <b>electrostatic attraction between the oppositely charged ions</b> holds them together."],
+["81","Three properties of ionic compounds","Any three: <b>high melting and boiling points</b>; <b>hard, brittle crystalline solids</b> at room temperature; <b>conduct electricity when melted or dissolved in water</b> (not as solids); ions in a <b>crystal lattice</b>; many <b>dissolve in water</b>."],
+["82","Formulas","a. lithium + phosphorus: <b>Li<sub>3</sub>P</b><br>b. aluminum + sulfur: <b>Al<sub>2</sub>S<sub>3</sub></b><br>c. calcium + chlorine: <b>CaCl<sub>2</sub></b><br>d. sodium + nitrogen: <b>Na<sub>3</sub>N</b>"],
+["83","Names","a. MgCl<sub>2</sub>: <b>magnesium chloride</b><br>b. NaF: <b>sodium fluoride</b><br>c. Al<sub>2</sub>S<sub>3</sub>: <b>aluminum sulfide</b><br>d. Pb(SO<sub>4</sub>)<sub>2</sub>: <b>lead (IV) sulfate</b><br>e. Zn<sub>3</sub>N<sub>2</sub>: <b>zinc nitride</b>"],
+["84","How do electrons in a metallic bond behave?","They\u2019re <b>delocalized</b>: they move freely in a <b>sea of electrons</b> around the metal cations.<div class=\"flag\">#84-88 are under \u201cAsk your teacher if the following information will be on the final exam.\u201d</div>"],
+["85","Why are metals good conductors?","The electrons are <b>free to move</b>, so they can carry an electric current."],
+["86","Why do most metals have high melting points?","The <b>attraction between the metal cations and the sea of electrons is strong</b>, so it takes a lot of energy to break."],
+["87","How is a covalent bond formed?","<b>Two nonmetals share pairs of electrons.</b>"],
+["88","Three properties of covalent compounds","<b>Low melting and boiling points</b>; often <b>liquids or gases</b> at room temperature; <b>don\u2019t conduct electricity</b>; usually <b>softer</b> than ionic solids."]
+];
+$("key").innerHTML='<div class="card"><h3>Final review answers: Unit 5 part</h3><p class="tiny">#74 plus the whole Bonding section (#79-88) of the Chem 1 Semester 1 Final Review. These are my answers; Mr. Rott hasn\u2019t posted a key for this packet. #75-78 (trends) are Unit 4 and left out.</p></div>'
+ +'<div class="card"><ul class="key">'+KEY.map(k=>'<li><span class="n">#'+k[0]+'</span><span class="qq">'+k[1]+'</span><div class="aa">'+k[2]+'</div></li>').join('')+'</ul></div>';
+
+/* ---------- reference ---------- */
+$("ref").innerHTML=
+ '<div class="card"><h3>What the exam covers</h3><p class="tiny">From Mr. Rott\u2019s course calendar, Nov 30 - Dec 9.</p><ul class="bat">'
++'<li><b>Ionic compound properties</b> and naming ions</li>'
++'<li><b>Main-group ionic compounds</b>: naming and formula writing</li>'
++'<li><b>Multivalent ions</b> (Roman numerals)</li>'
++'<li><b>Polyatomic ions</b> in compounds</li>'
++'<li><b>Ionic vs. molecular compounds</b> lab</li></ul></div>'
++'<div class="card"><h3>Main-group charges</h3><table class="ions"><tr><th>Group</th><th>1</th><th>2</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th></tr>'
++'<tr><td>Valence e\u207b</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>'
++'<tr><td>Ion</td><td>1+</td><td>2+</td><td>3+</td><td>\u2013</td><td>3\u2212</td><td>2\u2212</td><td>1\u2212</td><td>none</td></tr></table>'
++'<p class="tiny">-ide names: fluoride, chloride, bromide, iodide, oxide, sulfide, nitride, phosphide.</p></div>'
++'<div class="card"><h3>Polyatomic ions</h3><table class="ions"><tr><th>Name</th><th>Ion</th></tr>'
++POLY.concat([NH4]).map(p=>'<tr><td>'+p.n+'</td><td>'+ionH(p.f,p.c)+'</td></tr>').join('')+'<tr><td>peroxide</td><td>'+ionH("O2",-2)+'</td></tr></table>'
++'<p class="tiny">-ate vs. -ite: same charge, -ite has one less oxygen.</p></div>'
++'<div class="card"><h3>Metals that need a Roman numeral</h3><table class="ions"><tr><th>Metal</th><th>Ions</th></tr>'
++MULTI_DEF.map(m=>'<tr><td>'+m[1]+'</td><td>'+m[2].map(c=>ionH(m[0],c)+' '+m[1]+' ('+ROM[c]+')').join(', ')+'</td></tr>').join('')
++'</table><p class="tiny">No numeral: groups 1 and 2, Al\u00b3\u207a, Zn\u00b2\u207a, Ag\u207a, Cd\u00b2\u207a.</p></div>'
++'<div class="card"><h3>Formula steps</h3><p>1. Cation first, write both charges. 2. Crisscross the numbers. 3. Reduce. 4. Parentheses only around a polyatomic ion you need more than one of.</p>'
++'<p>Examples: '+[[fixedByF.Al,monoByF.O],[fixedByF.Ca,POLY[1]],[MULTI[5],POLY[9]],[NH4,POLY[11]],[MULTI[1],monoByF.O]].map(p=>cpdName(p[0],p[1])+' = <b>'+formula(p[0],p[1])+'</b>').join(' &middot; ')+'</p></div>'
++'<div class="card"><h3>Naming steps</h3><p>1. Name the cation. 2. Roman numeral only if it\u2019s a multi-charge metal: total anion charge \u00f7 number of metal atoms. 3. Anion: -ide for one element, or the polyatomic name. No prefixes.</p></div>'
++'<div class="note">Earlier units: <a href="chem4.html">Unit 4 trainer</a> (electrons, periodic table) is still there for the final on Wed Dec 16.</div>';
+
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));
+  window.scrollTo(0,0);
+}});
+</script>
+</body>
+</html>

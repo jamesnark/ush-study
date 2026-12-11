@@ -1104,6 +1104,13 @@
  "psGenerated": "2026-12-11T11:32:43.871Z",
  "trainers": [
   {
+   "cls": "Chemistry",
+   "title": "Unit 5 Exam",
+   "file": "chem5.html",
+   "label": "Unit 5 · Compounds (final review #74, #79-88)",
+   "terms": 17
+  },
+  {
    "cls": "US History",
    "title": "Unit 5 Quiz",
    "file": "ush5.html",
@@ -1122,7 +1129,8 @@
    "title": "Unit 4 Exam",
    "file": "chem4.html",
    "label": "Unit 4 · Electrons and the Periodic Table",
-   "terms": 44
+   "terms": 44,
+   "past": true
   },
   {
    "cls": "Chemistry",
