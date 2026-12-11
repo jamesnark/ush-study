@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>US History Unit 5 - Reconstruction</title>
+<link rel="stylesheet" href="trainer.css?v=1">
+<style>
+:root{--accent:#ff8a5b;--accent-ink:#2b1005}
+.src{font-size:10.5px;padding:1px 7px;border-radius:20px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.src.deck{background:rgba(62,207,142,.14);color:var(--good)}
+.src.ext{background:rgba(255,176,32,.14);color:var(--warn)}
+.fbar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fchip{background:var(--panel2);border:1px solid var(--line);color:inherit;border-radius:999px;padding:6px 11px;font-size:13px;cursor:pointer}
+.fchip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.fcount{font-size:12px;color:var(--dim);margin-top:10px}
+.sa textarea{width:100%;box-sizing:border-box;min-height:90px;background:var(--panel2);border:1px solid var(--line);color:var(--ink);
+ border-radius:8px;padding:9px 11px;font:inherit;font-size:14px;margin:6px 0 8px}
+.sa ul{margin:6px 0 4px;padding-left:20px}.sa li{margin:4px 0;font-size:14px;color:#cdd4e0}
+.sa .model{margin-top:8px;padding:10px 12px;border-left:2px solid var(--accent);background:var(--panel2);border-radius:0 8px 8px 0;font-size:14px;color:#cdd4e0}
+.sa .qn{color:var(--accent);font-weight:700;margin-right:6px}
+.sa .tag2{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.6px}
+.cmp td:first-child{font-weight:600;white-space:nowrap}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="index.html">&larr; Study Hub</a>
+  <h1>US History &mdash; Unit 5: Reconstruction</h1>
+  <div class="sub">Katie Wolf &middot; Period 4 &middot; Quiz Fri Dec 11 (on paper, 25 pts) &middot; Study guide due Fri Dec 11</div>
+  <nav>
+    <button class="on" data-v="fc">Flashcards</button>
+    <button data-v="qz">Practice Test</button>
+    <button data-v="sa">Short Answer</button>
+    <button data-v="ref">Reference</button>
+  </nav>
+</header>
+<main>
+<section class="view on" id="fc"><div id="fcHost"></div></section>
+<section class="view" id="qz"><div class="card" id="focusCard"></div><div id="qzHost"></div></section>
+<section class="view" id="sa"></section>
+<section class="view" id="ref"></section>
+</main>
+<script src="flash.js?v=8"></script>
+<script>
+const $=id=>document.getElementById(id);
+const DECK='<span class="src deck">from the slides</span>';
+const EXT='<span class="src ext">not in the slides</span>';
+
+/* ================= FLASHCARDS ================= */
+const T=[
+/* --- the 16 study guide terms, in the guide's order --- */
+{s:"Study guide terms",t:"13th Amendment",
+ a:["What did it do?","How is it different from the Emancipation Proclamation?","The one exception"],
+ h:"The first of the three Reconstruction amendments. Ends something.",
+ d:"<b>Permanently abolished slavery in every state</b> (ratified 1865).<ul>"
+ +"<li>The <b>Emancipation Proclamation</b> only freed slaves in the <b>Confederate states</b>; the 13th made it permanent and nationwide.</li>"
+ +"<li>Exception: \u201cexcept as a <b>punishment for crime</b>.\u201d</li>"
+ +"<li>Section 2: Congress can enforce it with laws.</li>"
+ +"<li>Ratifying it was required to rejoin the Union under Johnson\u2019s plan. Wolf\u2019s slide: <b>Mississippi</b> did not ratify it.</li></ul>"},
+{s:"Study guide terms",t:"14th Amendment",
+ a:["Year","Who it made citizens","Its three clauses","What it overruled, and what it led to later"],
+ h:"Citizenship. Think: \u201cAll persons born or naturalized\u2026\u201d",
+ d:"<b>1866</b> (passed by Congress; ratified 1868 "+EXT+"). <b>Granted citizenship to freedmen and protected their civil rights.</b><ul>"
+ +"<li><b>Citizenship Clause:</b> \u201cAll persons born or naturalized in the United States\u2026 are citizens\u201d \u2014 <b>overruled Dred Scott</b>.</li>"
+ +"<li><b>Due Process Clause:</b> states can\u2019t take life, liberty or property without due process.</li>"
+ +"<li><b>Equal Protection Clause:</b> equal protection of the law for everyone \u2014 later the basis for <b>Brown v. Board (1954)</b>.</li></ul>"
+ +"Came from the <b>Civil Rights Act of 1866</b>: Congress made it an amendment so the Supreme Court couldn\u2019t strike it down. Southern states had to ratify it to rejoin (Reconstruction Act of 1867)."},
+{s:"Study guide terms",t:"15th Amendment",
+ a:["Year","Who got what right?","The exact phrase","How was it enforced in 1870?"],
+ h:"Voting. Race, color, or\u2026",
+ d:"<b>1869</b> (ratified 1870 "+EXT+"). <b>Gave African American men the right to vote.</b><br>"
+ +"No citizen may be denied the vote \u201c<b>by race, color or previous condition of servitude</b>\u201d (servitude = lacking liberty, like slavery).<ul>"
+ +"<li>Passed by Radical Republicans after they gained power.</li>"
+ +"<li><b>1870:</b> U.S. troops guarded polls so Black men could vote. Result: <b>600+</b> African Americans elected to Southern legislatures.</li>"
+ +"<li>Only men \u2014 women couldn\u2019t vote yet.</li></ul>"},
+{s:"Study guide terms",t:"Lincoln\u2019s 10% Plan",
+ a:["When did he announce it?","What does the 10% mean?","Who could NOT be pardoned?","Harsh or lenient? Who hated it?"],
+ h:"December 1863, before the war even ended.",
+ d:"Announced <b>December 1863</b> in the <b>Proclamation of Amnesty and Reconstruction</b>.<ul>"
+ +"<li><b>Pardoned Confederates</b> who swore allegiance to the Union and accepted emancipation \u2014 <b>except</b> high-ranking Confederate officials and those accused of crimes against POWs.</li>"
+ +"<li>Once <b>10% of a state\u2019s 1860 voters</b> took the oath, the state could hold a constitutional convention, form a new government and return to the Union.</li></ul>"
+ +"<b>Lenient.</b> Lincoln thought secession was impossible, so states never really left \u2014 individuals rebelled. <b>Radical Republicans</b> said it was too lenient and that <b>Congress</b>, not the president, should make the plan."},
+{s:"Study guide terms",t:"Presidential Reconstruction (Johnson\u2019s plan)",
+ a:["Whose plan?","Three things a state had to do","How it differed from Lincoln\u2019s"],
+ h:"Like Lincoln\u2019s, minus the 10%.",
+ d:"<b>Andrew Johnson\u2019s</b> plan after Lincoln was killed.<ul>"
+ +"<li>Pardoned Confederates who swore allegiance to the Union.</li>"
+ +"<li>States held a constitutional convention <b>without needing 10%</b> to swear allegiance.</li>"
+ +"<li>States had to <b>void secession, end slavery and ratify the 13th Amendment</b>, then could return.</li></ul>"
+ +"Nothing about Black voting or civil rights. Under it, Southern states passed <b>Black Codes</b>, which pushed Congress to take over."},
+{s:"Study guide terms",t:"Andrew Johnson",
+ a:["Party and background","How he got on the ticket","Big fights with Congress","Impeachment result"],
+ h:"The tailor. Survived by one vote.",
+ d:"<b>Democrat</b>, former slave owner, born poor; a <b>tailor</b> who learned to read and write from his wife. Put on Lincoln\u2019s 1864 ticket to make peace with Southern-leaning voters. Became president when Lincoln was assassinated (April 1865).<ul>"
+ +"<li>Made <b>Presidential Reconstruction</b>; <b>opposed civil rights</b> for Black Americans.</li>"
+ +"<li><b>Vetoed the Civil Rights Act of 1866</b> \u2014 Congress overrode it.</li>"
+ +"<li>Fired Secretary of War <b>Edwin Stanton</b>, breaking the <b>Tenure of Office Act</b> \u2192 <b>impeached by the House (Feb 24, 1868)</b>; the Senate fell <b>one vote</b> short of removing him.</li></ul>"
+ +"Wolf calls him one of the worst presidents. <span class=\"tiny\">The slide says he was from North Carolina; he was born there but made his career in Tennessee.</span>"},
+{s:"Study guide terms",t:"Reconstruction Act of 1867",
+ a:["Whose plan? (Congressional/Radical)","The FOUR parts","What happened to the old state governments?","How a state got readmitted"],
+ h:"Military, vote, no Confederates, 14th.",
+ d:"Congress\u2019s (Radical Republicans\u2019) plan, after Johnson\u2019s vetoes, race riots and Black Codes convinced moderates.<ol>"
+ +"<li>Southern states put under <b>military rule</b></li>"
+ +"<li>States must give the <b>vote to all qualified males, including Black men</b></li>"
+ +"<li><b>Confederate supporters couldn\u2019t vote</b></li>"
+ +"<li>States must <b>ratify the 14th Amendment</b></li></ol>"
+ +"It <b>threw out</b> the state governments formed under Lincoln\u2019s/Johnson\u2019s plans. A state was readmitted once Congress approved its new constitution and it ratified the 14th."},
+{s:"Study guide terms",t:"Freedmen\u2019s Bureau",
+ a:["Who were \u201cfreedmen\u201d?","What did the Bureau do? (two things)","What did it NOT get them?"],
+ h:"Schools plus supplies.",
+ d:"<b>Freedmen</b> = the name for freed African Americans. The <b>Freedmen\u2019s Bureau</b> was a U.S. government agency that:<ul>"
+ +"<li><b>Helped Black Southerners start schools</b> (it had been illegal to teach enslaved people to read and write, so many flocked to them)</li>"
+ +"<li><b>Gave out clothing, medical supplies, meals</b>, anything to help the newly homeless</li></ul>"
+ +"Proposals to give former plantation land to freedmen were <b>ignored</b>, so most got no land. A success of Reconstruction: it helped some Black Southerners get housing, jobs and education."},
+{s:"Study guide terms",t:"Ulysses S. Grant",
+ a:["Party, and when elected","What helped him win?","How he handled the South","The problem with his presidency"],
+ h:"War hero; Lee surrendered to him.",
+ d:"Union general who took <b>Lee\u2019s surrender at Appomattox (April 9, 1865)</b>. <b>Republican</b>, won the <b>1868</b> election over Democrat Horatio Seymour; about <b>500,000 Southern Black voters</b>, mostly for Grant, showed how much the Black vote mattered to Republicans.<ul>"
+ +"<li>Sent federal troops to keep order in the South (\u201c<b>bayonet rule</b>\u201d); oversaw the <b>15th Amendment</b> (1870) and the <b>Enforcement Act</b>.</li>"
+ +"<li>Honest himself but no political experience; appointed friends who were dishonest \u2192 <b>corruption</b> reached the White House (<b>Cr\u00e9dit Mobilier</b> railroad scandal).</li></ul>"},
+{s:"Study guide terms",t:"Scalawags",
+ a:["Who were they?","Two kinds of people in the group","Where the name came from"],
+ h:"Southern, white, Republican.",
+ d:"<b>White Southern Republicans.</b> Other Southern whites saw them as traitors.<ul>"
+ +"<li><b>Small farmers</b> who resented the big planters and wanted to keep them from regaining power</li>"
+ +"<li>Southerners who had <b>opposed secession</b></li></ul>"
+ +"\u201cScalawag\u201d is a Scottish term for <b>scrawny cattle</b>."},
+{s:"Study guide terms",t:"Carpetbaggers",
+ a:["Who were they?","Who was in the group?","Where the name came from","Were most of them greedy?"],
+ h:"Northerners who came South. The suitcase.",
+ d:"<b>Northern Republicans who moved into the South</b> after the war: former Union soldiers, Black Northerners, Freedmen\u2019s Bureau officials, <b>teachers, businessmen, clergy, political leaders</b> \u2014 and some greedy men.<br>"
+ +"Southerners painted them all as greedy men grabbing power and a fast buck. Some were, but <b>not the majority</b>.<br>"
+ +"Name: an insult, after a <b>cheap suitcase made of carpet scraps</b>."},
+{s:"Study guide terms",t:"Sharecropping",
+ a:["How it worked","What share went to the owner?","Why it trapped people (the debt cycle)"],
+ h:"Farm someone else\u2019s land, pay with half your crop.",
+ d:"Landowner gives a worker (<b>freedman or poor white</b>) a few acres plus credit for seed and tools. At harvest the farmer gives a <b>share of the crop, usually half</b>, to the owner.<br><b>The trap:</b><ol>"
+ +"<li>No jobs, homes or money for land</li><li>Sign a contract to work a landlord\u2019s land for part of the crop</li>"
+ +"<li>Landlord charges for housing and food</li><li>At harvest, the sharecropper <b>owes more than his share is worth</b></li>"
+ +"<li>He <b>can\u2019t leave while in debt</b></li></ol>Some dishonest planters evicted them without pay. Fined for missing even one day."},
+{s:"Study guide terms",t:"Tenant Farming",
+ a:["How it worked","How is it different from sharecropping?","Which had higher status?"],
+ h:"Like renting an apartment, but land.",
+ d:"The farmer <b>pays rent</b> to farm an owner\u2019s land. Still doesn\u2019t own the land, but <b>chooses what to plant and when to work</b>.<br>"
+ +"A sharecropper who saved enough money might move up to tenant farming. Tenant farmers had <b>higher social status</b> than sharecroppers."},
+{s:"Study guide terms",t:"Ku Klux Klan",
+ a:["Where and when it started","Its goal (quote)","Who it targeted, and how","How the government responded"],
+ h:"1866, Tennessee, a \u201csocial club.\u201d",
+ d:"Started in <b>1866 as a social club in Tennessee</b>, became a <b>terrorist group</b>; by 1868 in nearly every Southern state.<ul>"
+ +"<li>Goal: \u201cto defend the social and political <b>superiority</b> of whites\u201d \u2014 restore <b>white supremacy</b> and keep Black Americans from using their political rights; also drive <b>Republicans</b> out of power.</li>"
+ +"<li>Tortured, harassed, kidnapped or killed <b>successful Black Southerners, carpetbaggers and scalawags</b>; burned schools and churches.</li>"
+ +"<li>Response: the <b>Enforcement Act (1870)</b>.</li></ul>"},
+{s:"Study guide terms",t:"Rutherford B. Hayes",
+ a:["Party","The election and who he ran against","How he became president","What he gave up"],
+ h:"The election of 1876 and the deal that followed.",
+ d:"<b>Republican</b> who ran in the <b>election of 1876</b> against Democrat <b>Samuel Tilden</b>. Tilden won the <b>popular vote</b>; the electoral votes of <b>Florida, Louisiana and South Carolina</b> were disputed.<br>"
+ +"A special commission named Hayes the winner, and Democrats accepted him in the <b>Compromise of 1877</b>: <b>troops leave the South</b>, money for Southern industry and projects, Democrats appointed to positions. <b>This ended Reconstruction.</b>"},
+{s:"Study guide terms",t:"Radical Republicans",
+ a:["What did they want?","Who were they against?","What did they pass?"],
+ h:"The small group in Congress that wanted to go further.",
+ d:"A small group in Congress who <b>favored civil rights for Black Americans</b> \u2014 the right to vote and equal treatment \u2014 and a tougher Reconstruction.<ul>"
+ +"<li>Said Lincoln\u2019s plan was <b>too lenient</b>; fought Johnson constantly.</li>"
+ +"<li>Passed the <b>Civil Rights Act (1866)</b> over Johnson\u2019s veto, the <b>14th</b> and <b>15th Amendments</b>, the <b>Reconstruction Act of 1867</b>, the <b>Tenure of Office Act</b>, and impeached Johnson.</li>"
+ +"<li>Mistakes: didn\u2019t give land to freedmen; underestimated racism; didn\u2019t protect the rights they created.</li></ul>"},
+
+/* --- other things in the slides --- */
+{s:"Also in the slides",t:"Lasting impacts of the Civil War",
+ a:["Name all FIVE from Day 1"],
+ h:"Slavery, states, banks, business, federal power.",
+ d:"<ol><li><b>End of slavery</b> (3.5 million enslaved people freed, per Day 1)</li>"
+ +"<li><b>States\u2019 rights weakened</b> \u2014 one country; states never again talked secession</li>"
+ +"<li><b>National banking system</b> (1863), replaced state banks; paper \u201c<b>greenbacks</b>\u201d</li>"
+ +"<li><b>Large-scale business</b> \u2014 giant railroad corporations</li>"
+ +"<li><b>Expanded federal power</b> \u2014 a <b>federal income tax</b>; \u201cthe Federalists won, the Anti-Federalists lost\u201d</li></ol>"
+ +"<span class=\"tiny\">Day 1 says 3.5 million freed; the Reconstruction slide says 4 million. If asked, \u201cabout 4 million\u201d is the more commonly cited number.</span>"},
+{s:"Also in the slides",t:"End of the war and Lincoln\u2019s assassination",
+ a:["Where and when Lee surrendered","Who killed Lincoln, when, where","Who else was targeted?"],
+ h:"Appomattox, then Ford\u2019s Theatre five days later.",
+ d:"Lee surrendered to Grant at <b>Appomattox Court House, Virginia, April 9, 1865</b>; his men got 3 days of food and went home. Jefferson Davis was captured May 1 in Georgia.<br>"
+ +"<b>April 14, 1865:</b> <b>John Wilkes Booth</b> shot Lincoln at <b>Ford\u2019s Theatre</b> (yelled \u201cSuch is always the fate of tyrants!\u201d). Part of a bigger plot to rally Confederate troops: <b>Secretary of State Seward</b> was stabbed but survived; <b>VP Andrew Johnson</b>\u2019s attacker backed out. 4 conspirators hanged. Lincoln = first president assassinated."},
+{s:"Also in the slides",t:"The South after the war (who was hurt)",
+ a:["Death numbers, North and South","Physical damage","The three groups and their problems"],
+ h:"364,000 / 260,000. Three groups.",
+ d:"<b>North:</b> 364,000 dead (incl. 38,000 African Americans). <b>South:</b> 260,000 dead, <b>1/5 of its white men</b>. <b>9,000 miles of railroad</b> destroyed, 2/3 of shipping, 1/3 of livestock, farms, bridges, roads.<ul>"
+ +"<li><b>Black Southerners:</b> 4 million freed \u2014 homeless, jobless, hungry</li>"
+ +"<li><b>Plantation owners:</b> lost <b>$3 billion</b> in slave labor, couldn\u2019t afford to hire workers</li>"
+ +"<li><b>Poor white Southerners:</b> no work, many <b>moved west</b></li></ul>"
+ +"<b>Reconstruction (1865\u20131877):</b> the attempt to repair the South and bring Southern states back into the Union. Biggest challenge: the war ended slavery but <b>not racism</b>."},
+{s:"Also in the slides",t:"Civil Rights Act of 1866",
+ a:["What did it outlaw?","What did Johnson do?","Why did Congress then make it an amendment?"],
+ h:"Veto, override, amendment.",
+ d:"Congress passed it to <b>outlaw Black Codes</b>. <b>Johnson vetoed it</b>; Congress <b>overrode the veto by 2/3</b>. Then they made it the <b>14th Amendment</b> so the Supreme Court couldn\u2019t strike it down.<br>"
+ +"<b>Black Codes</b> "+EXT+": laws Southern states passed in 1865\u201366 limiting what freedmen could do \u2014 where they could work, live, own property, travel."},
+{s:"Also in the slides",t:"Johnson\u2019s impeachment (1868)",
+ a:["The trap law","Who he fired","What the House and Senate did","Other impeached presidents"],
+ h:"Tenure of Office Act + Stanton.",
+ d:"Radical Republicans passed the <b>Tenure of Office Act</b>: the president couldn\u2019t remove officials without <b>Senate consent</b>. Johnson fired Secretary of War <b>Edwin Stanton</b> (a Radical ally) anyway.<br>"
+ +"The <b>House impeached him Feb 24, 1868</b>; the <b>Senate fell one vote short</b> of removing him. The real reason: he wouldn\u2019t cooperate on Black civil rights and Reconstruction.<br>"
+ +"Others impeached: <b>Clinton</b> and <b>Trump (twice)</b>. <b>Nixon resigned</b> before he could be. No president has ever been removed."},
+{s:"Also in the slides",t:"First Black officeholders",
+ a:["How many in state legislatures?","Hiram Revels","Blanche K. Bruce","P.B.S. Pinchback"],
+ h:"600+, first senator, second senator, a governor.",
+ d:"The 15th Amendment and troops at the polls let <b>600+ African Americans</b> win seats in Southern state legislatures.<ul>"
+ +"<li><b>Hiram Revels</b> \u2014 <b>first</b> African American U.S. Senator</li>"
+ +"<li><b>Blanche K. Bruce</b> \u2014 former slave, attended Oberlin; <b>second</b> Black U.S. Senator</li>"
+ +"<li><b>P.B.S. Pinchback</b> \u2014 <b>Louisiana governor</b> for 35 days (1872)</li></ul>"
+ +"Southern whites became even more enraged."},
+{s:"Also in the slides",t:"The New South",
+ a:["What was the idea?","Which city?","Railroads: miles and %","Industries"],
+ h:"Industry, not just farming. Atlanta.",
+ d:"Southern leaders saw how industrial the North had become and called for a \u201c<b>New South</b>\u201d built on industry, not just farming.<ul>"
+ +"<li><b>Atlanta, Georgia</b> became an industrial city</li>"
+ +"<li><b>3,300 miles</b> of new railroad track (<b>40% increase</b>); Southern railroads rebuilt by 1872 \u2014 one of Reconstruction\u2019s biggest successes</li>"
+ +"<li><b>Cotton mills and fabric factories</b></li></ul>"},
+{s:"Also in the slides",t:"Funding Reconstruction and corruption",
+ a:["What the money went to","Where a lot of it ended up","Who the South blamed","Grant\u2019s scandal"],
+ h:"Railroads that were never built.",
+ d:"Rebuilding <b>infrastructure</b> (roads, bridges, canals, railroads, telegraph) and a <b>public school system</b> added <b>$130 million</b> to Southern debt.<ul>"
+ +"<li>Much of it was <b>lost to corruption</b> \u2014 worst with <b>railroads</b>: bribe a senator, get the contract, pocket the money, declare bankruptcy, never build it.</li>"
+ +"<li>South Carolina gave its Speaker $1,000 to cover a horse-race loss.</li>"
+ +"<li>Southerners <b>blamed Black officeholders and carpetbaggers</b>; Reconstruction became a symbol of corruption.</li>"
+ +"<li>Reached <b>Grant</b>: the <b>Cr\u00e9dit Mobilier</b> scandal (Union Pacific Railroad money went to officers and bribed politicians).</li></ul>"
+ +"<span class=\"tiny\">The bullet slide says $130 million; the speaker notes say $130 billion. Go with the slide: $130 million.</span>"},
+{s:"Also in the slides",t:"Enforcement Act (1870)",
+ a:["What did it ban?","What did it do to the KKK?","Did it last?"],
+ h:"Terror, force, bribery at the polls.",
+ d:"<b>Banned using terror, force or bribery to stop people from voting.</b> Banned the KKK, strengthened the military; courts tried thousands of men. Bullet slide: \u201c<b>within a year the Klan was wiped out</b>.\u201d<br>"
+ +"Speaker notes add: Grant wasn\u2019t aggressive using it, the Supreme Court struck down the 1871 act in <b>1882</b>, and Klan violence really faded because by 1880 white supremacy had been restored anyway."},
+{s:"Also in the slides",t:"Why Reconstruction became a \u201cdying issue\u201d",
+ a:["Four reasons","What was the Solid South?"],
+ h:"Debt, corruption, blocking, 1873.",
+ d:"<ol><li><b>Heavy spending</b> put Southern states in debt</li><li>It became a <b>symbol of corruption</b></li>"
+ +"<li><b>Southern states blocked</b> Reconstruction (and the Supreme Court weakened the 14th and 15th)</li>"
+ +"<li><b>1873 \u2014 the economy fell</b> (Panic of 1873, 5-year depression, 3 million jobless); Northerners cared more about their wallets</li></ol>"
+ +"<b>Solid South:</b> white Southerners voting as a <b>bloc for the Democrats</b>, from 1877 until the Civil Rights Act of 1964."},
+{s:"Also in the slides",t:"Election of 1876 and the Compromise of 1877",
+ a:["Candidates and parties","What was disputed?","How it was settled","The terms of the deal"],
+ h:"Hayes vs. Tilden. Troops out.",
+ d:"<b>Hayes (R) vs. Tilden (D).</b> Tilden won the popular vote; the electoral votes of <b>Florida, Louisiana and South Carolina</b> were disputed. A commission with one more Republican than Democrat named Hayes the winner.<br><b>Compromise of 1877</b> (Democrats accept Hayes if they get):<ul>"
+ +"<li><b>Federal troops leave the South</b></li><li><b>Money for Southern industry</b> (Texas-to-West-Coast railroad, rivers, harbors)</li>"
+ +"<li><b>Democrats/a Southerner appointed</b> to positions (the cabinet)</li></ul><b>Ends Reconstruction.</b>"},
+{s:"Also in the slides",t:"Successes and failures of Reconstruction",
+ a:["Four successes","Four failures"],
+ h:"The amendments vs. no land.",
+ d:"<b>Successes:</b><ul><li>Rebuilt the Union and repaired the South</li><li>Freedmen\u2019s Bureau helped some get housing, jobs, education</li>"
+ +"<li>The South got a <b>public school system</b></li><li><b>13th, 14th, 15th Amendments</b> passed (later the base for civil rights laws)</li></ul>"
+ +"<b>Failures:</b><ul><li>Most Black Southerners stayed <b>poor, with no land</b>, opportunity or political power</li><li>Black Southerners <b>lost the vote</b></li>"
+ +"<li><b>Racism didn\u2019t stop</b></li><li>Southerners <b>hated the federal government and Republicans</b></li></ul>"},
+{s:"Also in the slides",t:"Cartoon: \u201cAndrew Johnson Mends the Union\u201d",
+ a:["How do you know it\u2019s Johnson?","Who\u2019s the customer?","What\u2019s the coat?","Supporter or opponent?","The \u201cOrders: Jeff Davis\u201d frame"],
+ h:"A tailor shop.",
+ d:"<ol><li>Sign on the wall: \u201c<b>A. Johnson, Tailor</b>\u201d</li><li><b>Uncle Sam</b> (the U.S.) waiting for his coat</li>"
+ +"<li>The coat = the <b>reunited nation</b>, torn by the war; pieces labeled with states</li>"
+ +"<li><b>Supporter</b> \u2014 Uncle Sam smiling, Johnson confident, his \u201cexpert tailoring\u201d is what the nation needs</li>"
+ +"<li>Jefferson Davis ordered a Reconstruction that would \u201c<b>suit</b>\u201d the South</li></ol>"},
+{s:"Also in the slides",t:"Cartoon: Grant in the carpetbag",
+ a:["What is Grant riding in?","Who\u2019s carrying him?","Why the chains?","North or South?"],
+ h:"Bayonets sticking out of a bag.",
+ d:"<ol><li>A <b>carpetbag full of bayonets</b> = Northern Republicans (carpetbaggers) and military force</li>"
+ +"<li>The woman = <b>the South bearing the burden</b> of Grant\u2019s policies</li>"
+ +"<li>Chained to soldiers = the South as a <b>prisoner under military rule</b></li>"
+ +"<li>Grant used federal soldiers to keep order (\u201c<b>bayonet rule</b>\u201d) and enforced the 15th Amendment</li>"
+ +"<li>Set in the <b>South</b>: soldiers, tents, cannons, ruined homes, a sinking ship (sinking economy)</li></ol>"}
+];
+const CARDS=T.map(function(x){return {s:x.s,t:x.t,h:x.h,d:x.d,a:x.a}});
+
+/* ================= HAND-WRITTEN QUESTION BANK ================= */
+function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
+const BANK=[
+/* g1 aftermath */
+["imp-not","Which was NOT one of Wolf\u2019s lasting impacts of the Civil War?","States gained more power over the national government",["A national banking system was created","The federal government gained power, like an income tax","Slavery ended"],"It was the opposite: states\u2019 rights were weakened."],
+["imp-secede","After the Civil War, what happened to the idea of secession?","States still argued for states\u2019 rights but never again talked about seceding",["States kept the right to secede with a popular vote","Secession became legal with Congress\u2019s approval","The Supreme Court ruled it legal but unwise"],"Day 1: \u201cstates would never again talk about secession.\u201d"],
+["imp-bank","What did the national banking system created in 1863 replace?","State banks",["The Second Bank of the United States","Gold-only currency","British banks"],"It also brought paper money called greenbacks."],
+["imp-green","What were \u201cgreenbacks\u201d?","Paper money from the new national banking system",["Union army uniforms","Northern businessmen in the South","Confederate war bonds"],"Part of the national banking system (1863)."],
+["imp-fed","Wolf\u2019s slide says \u201cthe Federalists won, the Anti-Federalists lost.\u201d What does that mean?","The national government now had more power than the states",["The states now had more power than the national government","The Federalist Party won the 1864 election","The Articles of Confederation came back"],"Expanded federal power, like the federal income tax."],
+["imp-tax","Which new federal power came out of the Civil War, per the slides?","A federal income tax",["The power to declare war","The power to coin money","The power to admit new states"],"The other three were already in the Constitution."],
+["ltn-surr","Where and when did Lee surrender to Grant?","Appomattox Court House, Virginia, April 9, 1865",["Gettysburg, Pennsylvania, July 3, 1863","Richmond, Virginia, April 14, 1865","Atlanta, Georgia, May 1, 1865"],"April 14 is the day Lincoln was shot."],
+["ltn-who","Who assassinated Lincoln, and where?","John Wilkes Booth, at Ford\u2019s Theatre",["John Wilkes Booth, at the White House","A Confederate soldier, at Appomattox","Jefferson Davis\u2019s bodyguard, in Richmond"],"April 14, 1865, Washington, D.C."],
+["ltn-plot","Who else was targeted in the plot to kill Lincoln?","Secretary of State Seward and Vice President Johnson",["Generals Grant and Sherman","Robert E. Lee and Jefferson Davis","The Speaker of the House and the Chief Justice"],"Seward was stabbed but survived; Johnson\u2019s attacker backed out."],
+["ltn-goal","What was the larger assassination plot meant to do?","Rally the remaining Confederate troops to keep fighting",["Make Seward president","Free Jefferson Davis from prison","Force the North to pay war damages"],"The larger plot failed."],
+["dmg-dead","Which matches Wolf\u2019s Civil War death numbers?","North about 364,000; South about 260,000",["North about 260,000; South about 364,000","North about 36,000; South about 26,000","North about 1 million; South about 750,000"],"The South lost 1/5 of its white men."],
+["dmg-rr","How many miles of Southern railroad did the war destroy?","9,000",["900","3,300","90,000"],"3,300 is the new track laid later in the New South."],
+["dmg-frac","About what fraction of the South\u2019s white men died in the war?","1/5",["1/2","1/10","1/20"],"Slide: \u201c260,000, 1/5 of its white men dead.\u201d"],
+["dmg-plant","Which group lost about $3 billion in slave labor and couldn\u2019t afford to hire workers?","Plantation owners",["Poor white Southerners","Freedmen","Northern factory owners"],"Many freedmen also refused to go back to work for them."],
+["dmg-poor","What did many poor white Southerners do after the war?","Moved west to find work",["Bought plantations","Ran the Freedmen\u2019s Bureau","Joined the Radical Republicans"],"No work at home, so many moved west."],
+["rec-def","What was Reconstruction?","The effort to repair the South and bring Southern states back into the Union",["The rebuilding of Washington, D.C., after the War of 1812","A plan to move freedmen to Africa","The North\u2019s plan to keep the South out of the Union for good"],"Lasted 1865\u20131877."],
+["rec-dates","Reconstruction lasted from\u2026","1865\u20131877",["1861\u20131865","1863\u20131870","1877\u20131900"],"Ended by the Compromise of 1877."],
+["rec-racism","According to Wolf\u2019s slide, what was the biggest challenge of Reconstruction?","Racism, which the war could not end",["Paying off the war debt","Rebuilding the railroads","Choosing a new capital"],"\u201cThe Civil War ended slavery, but it could not end racism.\u201d"],
+/* g2 plans */
+["plan-name","What is Lincoln\u2019s Reconstruction plan called?","The 10% Plan",["Presidential Reconstruction","The Reconstruction Act of 1867","The Compromise of 1877"],"Presidential Reconstruction is Johnson\u2019s plan."],
+["plan-10","In the 10% Plan, what was the 10%?","10% of a state\u2019s 1860 voters swearing allegiance to the Union",["10% of Confederate land given to freedmen","A 10% tax on Southern cotton","10% of Confederate leaders put on trial"],"Then the state could form a new government."],
+["plan-when","When did Lincoln announce his plan?","December 1863, before the war ended",["April 1865, right after Lee surrendered","1867, after the Civil Rights Act","1877, after the election"],"In the Proclamation of Amnesty and Reconstruction."],
+["plan-proc","What was Lincoln\u2019s December 1863 announcement called?","Proclamation of Amnesty and Reconstruction",["Emancipation Proclamation","Tenure of Office Act","Enforcement Act"],"It laid out the 10% Plan."],
+["plan-excl","Who was NOT pardoned under Lincoln\u2019s plan?","High-ranking Confederate officials and those accused of crimes against POWs",["Confederate soldiers who swore allegiance","Poor white farmers","Anyone who owned slaves before the war"],"Everyone else who swore the oath could be pardoned."],
+["plan-why","Why did Lincoln think Southern states had never really left the Union?","He believed secession was unconstitutional, so individuals rebelled, not states",["The Supreme Court ruled secession illegal in 1861","The Confederacy never declared independence","Congress never counted their votes to leave"],"So he could pardon individuals and make the return quick."],
+["plan-rad","How did Radical Republicans see Lincoln\u2019s plan?","Too lenient, and Congress should be the one making the plan",["Too harsh on the South","Perfect, so they passed it into law","Pointless because the war was still on"],"They wanted a tougher, Congress-led Reconstruction."],
+["plan-diff","How was Johnson\u2019s plan different from Lincoln\u2019s?","States could hold conventions without the 10% oath",["It gave Black men the right to vote","It put the South under military rule","It refused to pardon any Confederates"],"Both pardoned Confederates who swore allegiance."],
+["plan-13","Under Johnson\u2019s plan, what did a Southern state have to do to rejoin?","Void secession, end slavery and ratify the 13th Amendment",["Ratify the 14th and 15th Amendments","Accept five years of military rule","Give land to freedmen"],"The 14th requirement came with Congress\u2019s 1867 plan."],
+["plan-len","Day 1 exit ticket: whose plan was more lenient on the South?","Johnson\u2019s, because it dropped the 10% oath requirement",["Lincoln\u2019s, because it gave freedmen land","Congress\u2019s, because it used military rule","They were exactly the same"],"Johnson\u2019s plan let states rejoin without 10% swearing loyalty. (Your reasoning matters on a written answer.)"],
+["joh-who","Andrew Johnson was a\u2026","Democrat and former slave owner, added to Lincoln\u2019s ticket for unity",["Radical Republican from Ohio","Union general who beat Lee","Abolitionist from Massachusetts"],"He opposed civil rights for Black Americans."],
+["joh-bg","Which fact about Johnson is from Wolf\u2019s slides?","Born poor, worked as a tailor, learned to read and write from his wife",["West Point graduate and war hero","Harvard-educated plantation heir","Lawyer who argued the Dred Scott case"],"That\u2019s why the cartoon shows him in a tailor shop."],
+/* g3 freedmen */
+["fb-def","\u201cFreedmen\u201d was the name for\u2026","Formerly enslaved African Americans",["Northern Republicans who moved South","Pardoned Confederate soldiers","White Southern Republicans"],"The others are carpetbaggers and scalawags."],
+["fb-do","What did the Freedmen\u2019s Bureau do?","Started schools and gave out food, clothing and medical supplies",["Gave every freedman family 40 acres","Enforced the Black Codes","Ran Southern elections"],"Helped Black Southerners start schools."],
+["fb-land","What happened to proposals to give plantation land to freedmen?","They were ignored",["Congress passed them in 1867","Every family got land and a mule","The Supreme Court required it"],"Not getting land is listed as a failure of Reconstruction."],
+["fb-school","Why did freedmen flock to Freedmen\u2019s Bureau schools?","It had been illegal to teach enslaved people to read and write",["You had to attend to vote","The schools paid students","Only students could get land"],"Literacy rose during Reconstruction."],
+["fb-fam","Right after the war, many freedmen\u2026","Searched for family members who had been sold, and legally married",["Moved to Africa","Joined the Confederate army","Bought their former plantations"],"Marriage had been forbidden under slavery."],
+/* g4 amendments + civil rights act */
+["amd-13","The 13th Amendment\u2026","Abolished slavery permanently in every state",["Freed enslaved people only in Confederate states","Made freedmen citizens","Gave Black men the vote"],"Those are the Emancipation Proclamation, the 14th and the 15th."],
+["amd-13ep","How is the 13th Amendment different from the Emancipation Proclamation?","The Proclamation only covered Confederate states; the 13th ended slavery everywhere for good",["The Proclamation ended slavery everywhere; the 13th only in the South","The 13th was an executive order; the Proclamation was an amendment","There\u2019s no real difference"],"The 13th is permanent and nationwide."],
+["amd-13x","The 13th Amendment has one exception. What is it?","Punishment for a crime",["Slaves owned before 1865","The border states","Indentured servants under contract"],"\u201cExcept as a punishment for crime whereof the party shall have been duly convicted.\u201d"],
+["amd-13ms","Per Wolf\u2019s slide, which state did NOT ratify the 13th Amendment?","Mississippi",["Virginia","Tennessee","Georgia"],"\u201cNot every state voted for ratification\u2026 Mississippi did not.\u201d"],
+["amd-14","The 14th Amendment\u2026","Made freedmen citizens and protected their civil rights",["Abolished slavery","Gave Black men the right to vote","Banned the KKK"],"Citizenship, due process, equal protection."],
+["amd-14ds","The 14th Amendment\u2019s Citizenship Clause overruled which decision?","Dred Scott",["Worcester v. Georgia","Brown v. Board of Education","Marbury v. Madison"],"Dred Scott said Black people couldn\u2019t be citizens."],
+["amd-14not","Which is NOT one of the 14th Amendment\u2019s three parts?","The right to vote regardless of race",["Citizenship Clause","Due Process Clause","Equal Protection Clause"],"Voting regardless of race is the 15th."],
+["amd-14br","The 14th Amendment\u2019s Equal Protection Clause later became the basis for\u2026","Brown v. Board of Education (1954)",["Dred Scott v. Sandford","The Compromise of 1877","The Enforcement Act"],"Almost 100 years later."],
+["amd-15","The 15th Amendment says\u2026","No citizen can be denied the vote because of race, color or previous servitude",["Women can vote","Freedmen are citizens","Poll taxes are banned"],"1869."],
+["amd-15who","Who got voting rights from the 15th Amendment?","African American men",["All African Americans, men and women","All women","Former Confederates"],"Women couldn\u2019t vote yet."],
+["amd-serv","\u201cServitude\u201d in the 15th Amendment means\u2026","Lacking liberty over your own life, like slavery",["Military service","Working for the government","Paying taxes"],"Slide definition: a condition in which one lacks liberty."],
+["amd-order","Which matches the amendments correctly?","13th: ends slavery \u2192 14th: citizenship \u2192 15th: voting",["13th: citizenship \u2192 14th: ends slavery \u2192 15th: voting","13th: voting \u2192 14th: citizenship \u2192 15th: ends slavery","13th: ends slavery \u2192 14th: voting \u2192 15th: citizenship"],"Free \u2192 citizen \u2192 vote."],
+["cra-what","The Civil Rights Act of 1866\u2026","Outlawed Black Codes",["Created the Freedmen\u2019s Bureau","Gave Black men the vote","Ended Reconstruction"],"Johnson vetoed it."],
+["cra-veto","What happened after Johnson vetoed the Civil Rights Act?","Congress overrode his veto with a 2/3 vote",["The act died","The Supreme Court overturned the veto","Johnson was impeached that week"],"Then they made it the 14th Amendment."],
+["cra-why","Why did Congress turn the Civil Rights Act into the 14th Amendment?","So the Supreme Court couldn\u2019t strike it down",["So Johnson would sign it","So it would apply only in the South","So states could vote it down"],"An amendment is part of the Constitution itself."],
+["cra-bc","What were Black Codes? (not defined in the slides)","Southern state laws that restricted freedmen\u2019s rights",["Federal laws protecting freedmen","The KKK\u2019s secret rules","Sections of the 14th Amendment"],"The Civil Rights Act of 1866 outlawed them."],
+/* g5 radical republicans + 1867 */
+["rr-def","Radical Republicans\u2026","Wanted civil rights and voting rights for Black Americans",["Wanted the South readmitted fast with no conditions","Were Southern Democrats against Reconstruction","Supported Johnson\u2019s plan"],"A small group in Congress."],
+["rr-mod","What convinced moderates to support the Radical Republicans?","Johnson\u2019s vetoes, race riots in the South and Black Codes",["The Panic of 1873","Lincoln\u2019s 10% Plan working","The election of 1876"],"They decided Johnson\u2019s plan wasn\u2019t working."],
+["rr-party","Wolf: \u201cKeep in mind the North are ___ and the South is ___.\u201d","Republicans; Democrats",["Democrats; Republicans","Whigs; Democrats","Federalists; Republicans"],"That\u2019s why the South voted Democrat for the next 100 years."],
+["rr-barton","Who reported to the North about injured Black victims of violence in the South?","Clara Barton",["Harriet Tubman","Frederick Douglass","Mary Todd Lincoln"],"The Civil War nurse."],
+["act-mil","The Reconstruction Act of 1867 put the Southern states under\u2026","Military rule",["Johnson\u2019s direct control","Governments of Confederate veterans","Freedmen\u2019s Bureau governments"],"The military was sent to protect African Americans."],
+["act-not","Which was NOT part of the Reconstruction Act of 1867?","Every freedman family got land",["Southern states put under military rule","Vote for all qualified males, including Black men","States must ratify the 14th Amendment"],"The fourth real part: Confederate supporters couldn\u2019t vote."],
+["act-vote","Under the 1867 act, who could NOT vote?","Supporters of the Confederacy",["Freedmen","Northerners living in the South","Union veterans"],"Black men were given the vote."],
+["act-in","Under the 1867 act, a Southern state was readmitted once\u2026","Congress approved its new constitution and it ratified the 14th Amendment",["10% of its voters swore loyalty","It paid war damages","It elected a Republican governor"],"The 10% part is Lincoln\u2019s plan."],
+["act-old","What did the 1867 act do to the governments formed under Lincoln\u2019s and Johnson\u2019s plans?","Threw them out (invalidated them)",["Made them permanent","Gave them more power","Merged them with Northern states"],"Congress started over."],
+/* g6 impeachment + grant */
+["joh-tenure","What did the Tenure of Office Act say?","The president couldn\u2019t remove officials without Senate consent",["Presidents could serve only two terms","Congress could fire cabinet members","Southern officials had to swear loyalty"],"A trap set by the Radical Republicans."],
+["joh-stan","Johnson broke the Tenure of Office Act by firing\u2026","Secretary of War Edwin Stanton",["Secretary of State William Seward","General Ulysses S. Grant","The Chief Justice"],"Stanton was working with the Radicals."],
+["joh-imp","What happened in Johnson\u2019s impeachment?","The House impeached him in 1868; the Senate was one vote short of removing him",["He was removed from office","He resigned before the vote","The House voted not to impeach him"],"Feb 24, 1868."],
+["joh-real","Why did Congress really want Johnson out?","He wouldn\u2019t cooperate on Black civil rights and Reconstruction",["He took bribes from railroads","He lost the 1868 election","He tried to rejoin the Confederacy"],"They still had to charge him with \u201chigh crimes or misdemeanors.\u201d"],
+["joh-oth","Which presidents have been impeached, per Wolf\u2019s slide?","Johnson, Clinton and Trump (twice)",["Johnson, Nixon and Clinton","Lincoln, Johnson and Grant","Nixon and Trump only"],"Nixon resigned first. No president has been removed."],
+["gr-1868","Who won the 1868 election?","Ulysses S. Grant, Republican",["Andrew Johnson, Democrat","Horatio Seymour, Democrat","Rutherford B. Hayes, Republican"],"The Democrats ran Seymour instead of Johnson."],
+["gr-blk","What helped Grant win in 1868?","About 500,000 Southern Black voters, mostly voting for him",["Votes from former Confederates","Women voting for the first time","Johnson\u2019s endorsement"],"It showed Republicans how much the Black vote mattered."],
+["gr-cm","The Cr\u00e9dit Mobilier scandal involved\u2026","Union Pacific Railroad money going to company officers and bribed politicians",["Johnson firing Stanton","Fake ballots in 1876","Secret funding for the KKK"],"It came out early in Grant\u2019s second term."],
+["gr-why","Why did corruption grow under Grant?","He had no political experience and appointed friends instead of proven people",["He stole federal money himself","He refused to appoint anyone","He put ex-Confederates in his cabinet"],"Grant himself was considered honest."],
+/* g7 officeholders */
+["off-600","About how many African Americans were elected to Southern state legislatures?","Over 600",["About 6","About 60","Over 6,000"],"Made possible by the 15th Amendment and troops at the polls."],
+["off-rev","Hiram Revels was\u2026","The first African American U.S. Senator",["Louisiana\u2019s Black governor","The second Black U.S. Senator, a former slave","Head of the Freedmen\u2019s Bureau"],"The others are Pinchback and Bruce."],
+["off-pin","P.B.S. Pinchback was\u2026","Louisiana\u2019s Black governor, for 35 days",["The first Black U.S. Senator","The second Black U.S. Senator","A Radical Republican congressman from Ohio"],"He was lieutenant governor and stepped up in 1872."],
+["off-bru","Blanche K. Bruce was\u2026","A former slave who became the second Black U.S. Senator",["The first Black U.S. Senator","Louisiana\u2019s governor","A carpetbagger from New York"],"He went to Oberlin College until he ran out of money."],
+["off-how","What made it possible for Black men to win office in the South?","The 15th Amendment and federal troops guarding the polls",["The Compromise of 1877","The Black Codes","Johnson\u2019s plan"],"1870."],
+/* g8 scalawags + carpetbaggers */
+["sc-scal","Scalawags were\u2026","White Southern Republicans",["Northern Republicans who moved South","Freedmen who held office","Former Confederate generals"],"Other white Southerners called them traitors."],
+["sc-carp","Carpetbaggers were\u2026","Northern Republicans who moved to the South",["White Southern Republicans","Southern Democrats","Freedmen who moved North"],"Teachers, businessmen, officials, former soldiers."],
+["sc-cname","Where did \u201ccarpetbagger\u201d come from?","A cheap suitcase made from carpet scraps",["A Scottish word for scrawny cattle","Northern carpet factories","The carpets in the Capitol"],"An insulting name."],
+["sc-sname","\u201cScalawag\u201d originally meant\u2026","Scrawny cattle (a Scottish term)",["A cheap suitcase","A Union spy","A Southern tax collector"],"Used as an insult for white Southern Republicans."],
+["sc-who","Scalawags were mostly\u2026","Small farmers and Southerners who had opposed secession",["Wealthy plantation owners","Union army officers","Northern teachers"],"Small farmers resented the big planters."],
+["sc-greedy","Were most carpetbaggers greedy men out for fast money?","No: some were, but most came to help",["Yes, nearly all of them","No, they were all government officials","Yes, they were mostly bankers"],"Southerners painted them all as greedy."],
+["sc-not","Which group was NOT among the carpetbaggers in the slides?","Former Confederate officers",["Teachers","Businessmen","Former Union soldiers"],"Carpetbaggers came from the North."],
+/* g9 farming */
+["farm-sc","In sharecropping, the farmer\u2026","Farmed part of the owner\u2019s land and gave a share of the crop, usually half",["Rented land and kept his whole crop","Owned his land and sold crops to the government","Worked for a fixed daily wage"],"The second option is closer to tenant farming."],
+["farm-tf","In tenant farming, the farmer\u2026","Paid rent for the land and chose what to plant",["Gave half his crop to the owner","Owned the land outright","Was assigned land by the Freedmen\u2019s Bureau"],"Like renting an apartment."],
+["farm-stat","Which had higher social status?","Tenant farmers",["Sharecroppers","They were equal","Neither, both were illegal"],"A sharecropper who saved up might become a tenant farmer."],
+["farm-trap","Why were many sharecroppers stuck on the plantation?","They ended the year in debt and couldn\u2019t leave until it was paid",["Black Codes required them to stay for life","They signed 20-year contracts","The Freedmen\u2019s Bureau assigned them there"],"The landlord charged for housing and food."],
+["farm-who","Who became sharecroppers?","Freedmen and poor whites",["Only freedmen","Former plantation owners","Carpetbaggers"],"Anyone without land or money."],
+["farm-harv","In Wolf\u2019s sharecropping cycle, what happens at harvest time?","The sharecropper owes the landlord more than his share is worth",["The sharecropper gets the deed to the land","The landlord pays him a bonus","The crop goes to the federal government"],"So he can\u2019t leave."],
+["farm-why","Why did so many freedmen end up working for planters?","Without land, they couldn\u2019t grow crops to sell or feed their families",["The 14th Amendment required it","They were paid more than factory workers","Congress assigned them to plantations"],"Economic necessity."],
+/* g10 new south + money */
+["ns-def","What was the \u201cNew South\u201d?","The idea of rebuilding the South around industry, not just farming",["Moving the national capital South","Bringing back plantation slavery","Splitting the South into new states"],"Southern leaders saw how industrial the North had become."],
+["ns-atl","Which city became an industrial center of the New South?","Atlanta, Georgia",["Boston, Massachusetts","Pittsburgh, Pennsylvania","Denver, Colorado"],"Also Richmond, Nashville, Memphis and others grew."],
+["ns-rr","How much new railroad track did the South lay?","About 3,300 miles, a 40% increase",["About 9,000 miles, a 100% increase","About 330 miles, a 4% increase","About 33,000 miles, a 400% increase"],"9,000 is how many miles the war destroyed."],
+["ns-ind","Which industries grew in the New South?","Cotton mills and fabric factories",["Steel shipyards and oil","Gold mining","Automobile factories"],"Cotton was still king, now in factories."],
+["cor-debt","What added about $130 million to Southern debt?","Rebuilding infrastructure and starting public schools",["Paying war damages to the North","Buying land for freedmen","Building forts on the Mexican border"],"Roads, bridges, canals, railroads, telegraph, schools."],
+["cor-where","Where did much of the Reconstruction money end up?","Lost to corruption, like railroads that were never built",["Paid back to the Union army","Given to freedmen as land","Saved in the national bank"],"Bribe, collect, declare bankruptcy."],
+["cor-rr","The worst cases of Reconstruction fraud involved\u2026","Railroads",["Schools","Churches","Cotton mills"],"Millions meant for rebuilding disappeared."],
+["cor-blame","Whom did Southerners blame for the corruption?","Black officeholders and carpetbaggers",["Plantation owners","President Johnson","The Supreme Court"],"Really, people of every group were involved."],
+/* g11 kkk */
+["kkk-start","The KKK started in 1866 as\u2026","A social club in Tennessee",["A Confederate army unit in Virginia","A political party in Mississippi","A Northern secret society"],"It turned into a terrorist group."],
+["kkk-goal","What was the Klan\u2019s goal?","Restore white supremacy and stop Black Americans from using political rights",["Bring back the Confederate government","Help poor white farmers buy land","Win elections peacefully"],"\u201cTo defend the social and political superiority of whites.\u201d"],
+["kkk-tgt","Who did the Klan target?","Successful Black Southerners, carpetbaggers and scalawags",["Only Union soldiers","Only Southern Democrats","Plantation owners"],"Tortured, harassed, kidnapped or killed."],
+["kkk-rep","Besides terrorizing Black Southerners, the Klan also wanted to\u2026","Drive Republicans out of power",["Elect Grant","Support the Freedmen\u2019s Bureau","End sharecropping"],"Republicans ran the Reconstruction governments."],
+["kkk-enf","The Enforcement Act of 1870\u2026","Banned using terror, force or bribery to stop people from voting",["Enforced the Black Codes","Made ex-Confederates swear loyalty","Ended military rule in the South"],"Aimed at the KKK."],
+["kkk-1882","What did the Supreme Court do to the 1871 Enforcement Act in 1882?","Ruled it unconstitutional",["Expanded it","Upheld it","Applied it to the North too"],"From the speaker notes."],
+["kkk-why","According to the speaker notes, why did Klan violence fade by about 1880?","White supremacy had already been restored, so the Klan didn\u2019t need it",["Grant aggressively used troops everywhere","The 15th Amendment was repealed","All its leaders were executed"],"The bullet slide says the Klan was wiped out within a year; the notes give this fuller story."],
+/* g12 end */
+["end-not","Which was NOT a reason Reconstruction became a \u201cdying issue\u201d?","The 15th Amendment was repealed",["Heavy spending put Southern states in debt","It became a symbol of corruption","The economy fell in 1873"],"The amendments stayed; the Court just weakened them."],
+["end-1873","What happened in 1873?","A financial panic started a five-year depression",["Grant was impeached","The 15th Amendment passed","Reconstruction officially ended"],"3 million lost their jobs; people cared more about their wallets."],
+["end-solid","The \u201cSolid South\u201d was\u2026","White Southerners voting as a bloc for the Democrats",["The Southern states that stayed in the Union","The rebuilt railroad network","Republican control of the South"],"Lasted from 1877 to the Civil Rights Act of 1964."],
+["end-solidlen","How long did the Solid South last, per the notes?","From 1877 to the Civil Rights Act of 1964",["1865 to 1877","1877 to 1900","It never ended"],"Then the South shifted Republican."],
+["end-76","In the election of 1876\u2026","Tilden won the popular vote, but the electoral vote was disputed",["Hayes won the popular vote easily","Grant ran for a third term","Tilden won and served one term"],"Settled by a commission and a deal."],
+["end-cand","Who ran in 1876?","Rutherford B. Hayes (R) vs. Samuel Tilden (D)",["Grant (R) vs. Seymour (D)","Johnson (D) vs. Grant (R)","Hayes (R) vs. Seymour (D)"],"Grant vs. Seymour was 1868."],
+["end-st","Which states\u2019 votes were disputed in 1876?","Florida, Louisiana and South Carolina",["Virginia, Georgia and Texas","Ohio, New York and Indiana","Mississippi, Alabama and Tennessee"],"Still under Republican and federal control."],
+["end-comp","In the Compromise of 1877, Democrats accepted Hayes in exchange for\u2026","Troops leaving the South, money for Southern projects and a Southerner in the cabinet",["Tilden becoming vice president","Land for freedmen","Repealing the 14th Amendment"],"Hayes was then peacefully inaugurated."],
+["end-res","What did the Compromise of 1877 end?","Reconstruction",["The Civil War","Slavery","The Ku Klux Klan"],"Troops out = Reconstruction over."],
+["end-how","How was the 1876 election settled first?","A special commission with one more Republican than Democrat named Hayes",["The Supreme Court decided it","The states held a re-vote","The House picked Tilden"],"Then Democrats in the House made the deal."],
+/* g13 effects */
+["eff-suc","Which was a SUCCESS of Reconstruction?","The 13th, 14th and 15th Amendments passed",["Freedmen got land","Racism ended","Southerners came to trust the federal government"],"The amendments later supported civil rights laws."],
+["eff-fail","Which was a FAILURE of Reconstruction?","Most Black Southerners stayed poor with no land or political power",["The South got a public school system","The Union was rebuilt","The Freedmen\u2019s Bureau helped with education"],"The other three are successes."],
+["eff-mist","Which was one of the Radical Republicans\u2019 mistakes?","Not giving land to former slaves",["Passing the 15th Amendment","Creating the Freedmen\u2019s Bureau","Protecting voters with troops"],"Without land, freedmen couldn\u2019t be economically independent."],
+["eff-sch","Which lasting change did the South get from Reconstruction?","A public school system",["Women\u2019s suffrage","A national bank in every town","Equal pay laws"],"Listed under successes."],
+["eff-later","How did the Reconstruction amendments matter in the 1900s?","They gave the constitutional foundation for civil rights laws",["They were repealed in 1900","They only applied until 1877","They created the Solid South"],"Even though the Court narrowed them in the 1870s."],
+/* g14 cartoons */
+["car-j1","\u201cAndrew Johnson Mends the Union\u201d: how do you know the tailor is Johnson?","The sign on the wall says \u201cA. Johnson, Tailor\u201d",["He\u2019s wearing a Confederate uniform","Uncle Sam is calling his name","He\u2019s holding the 13th Amendment"],"Johnson really was a tailor."],
+["car-j2","In the Johnson cartoon, who is the customer and what is he waiting for?","Uncle Sam, waiting for his coat to be repaired",["Jefferson Davis, waiting for a pardon","Lincoln, waiting for a suit","Grant, waiting for a uniform"],"Uncle Sam = the United States."],
+["car-j3","In the Johnson cartoon, what does the coat represent?","The nation torn apart by the war, with pieces labeled as states",["The Confederate army","The Constitution","Johnson\u2019s money"],"Mending the coat = reuniting the country."],
+["car-j4","Is the Johnson tailor cartoonist a supporter or an opponent?","Supporter: Uncle Sam is smiling and Johnson looks confident",["Opponent: Johnson is ruining the coat","Opponent: Uncle Sam is angry","Neutral: it\u2019s just an ad"],"It treats his \u201cexpert tailoring\u201d as what the nation needs."],
+["car-g1","In the Grant cartoon, what is Grant riding in?","A carpetbag bristling with bayonets",["A Confederate cannon","A railroad car","A ballot box"],"Carpetbaggers plus military force."],
+["car-g2","In the Grant cartoon, what does the woman carrying him represent?","The South bearing the burden of Grant\u2019s policies",["The North paying for the war","Lady Liberty freeing the slaves","The Republican Party"],"She\u2019s weighed down."],
+["car-g3","Why is the woman chained to soldiers?","The South was like a prisoner under military rule",["She was a Confederate spy","She was a freed slave","Soldiers were protecting her"],"Bayonet rule."],
+["car-g4","What does \u201cbayonet rule\u201d mean?","Grant using federal soldiers to keep order and enforce laws in the South",["The KKK attacking voters","Johnson vetoing bills","Confederates running the South"],"He also enforced the 15th Amendment."]
+];
+function bankQ(b){return {topic:b[0],q:b[1],choices:shuf([{label:b[2],right:true}].concat(b[3].map(function(w){return{label:w,right:false}}))),why:b[4]}}
+
+const GROUPS=[
+ {k:"g1",label:"End of the war & Lincoln",pre:["imp","ltn","dmg","rec"]},
+ {k:"g2",label:"Lincoln & Johnson plans",pre:["plan","joh-who","joh-bg"]},
+ {k:"g3",label:"Freedmen\u2019s Bureau",pre:["fb"]},
+ {k:"g4",label:"13th/14th/15th + Civil Rights Act",pre:["amd","cra"]},
+ {k:"g5",label:"Radical Republicans & 1867 Act",pre:["rr","act"]},
+ {k:"g6",label:"Johnson impeachment & Grant",pre:["joh-tenure","joh-stan","joh-imp","joh-real","joh-oth","gr"]},
+ {k:"g7",label:"First Black officeholders",pre:["off"]},
+ {k:"g8",label:"Scalawags & carpetbaggers",pre:["sc"]},
+ {k:"g9",label:"Sharecropping & tenant farming",pre:["farm"]},
+ {k:"g10",label:"New South & corruption",pre:["ns","cor"]},
+ {k:"g11",label:"KKK & Enforcement Act",pre:["kkk"]},
+ {k:"g12",label:"End: 1876 & Compromise of 1877",pre:["end"]},
+ {k:"g13",label:"Successes & failures",pre:["eff"]},
+ {k:"g14",label:"Political cartoons",pre:["car"]}
+];
+function groupOf(key){let best=null,len=0;GROUPS.forEach(function(g){g.pre.forEach(function(p){
+  if((key===p||key.indexOf(p+"-")===0)&&p.length>len){best=g.k;len=p.length}})});return best}
+const KEY2G={};BANK.forEach(function(b){KEY2G[b[0]]=groupOf(b[0])});
+function focusSel(){try{const v=JSON.parse(localStorage.getItem("ush5.focus")||"[]");return Array.isArray(v)?v:[]}catch(e){return []}}
+function extras(){const sel=focusSel(),all=!sel.length;
+  return shuf(BANK.filter(function(b){return all||sel.indexOf(KEY2G[b[0]])>=0}).map(bankQ))}
+
+Flash.mount({host:$("fcHost"),cards:CARDS,deckId:"ush5"});
+Flash.quiz({host:$("qzHost"),cards:CARDS,deckId:"ush5",count:20,extras:extras,bankOnly:true});
+function drawFocus(){
+  const sel=focusSel(),all=!sel.length;
+  const n=BANK.filter(function(b){return all||sel.indexOf(KEY2G[b[0]])>=0}).length;
+  $("focusCard").innerHTML='<h3 style="margin:0">Pick topics</h3><p class="tiny" style="margin:4px 0 0">Tap the topics you want questions from. Nothing picked = everything. Your pick is remembered.</p>'
+   +'<div class="fbar"><button class="fchip'+(all?' on':'')+'" data-g="__all">Everything</button>'
+   +'<button class="fchip" data-g="__guide">Just the study guide terms</button></div>'
+   +'<div class="fbar">'+GROUPS.map(function(g){return '<button class="fchip'+(sel.indexOf(g.k)>=0?' on':'')+'" data-g="'+g.k+'">'+g.label+'</button>'}).join('')+'</div>'
+   +'<div class="fcount">'+(all?'All topics':'Only: '+GROUPS.filter(function(g){return sel.indexOf(g.k)>=0}).map(function(g){return g.label}).join(', '))+' &middot; '+n+' questions in the pool</div>';
+  [].forEach.call($("focusCard").querySelectorAll('.fchip'),function(b){b.onclick=function(){
+    let cur=focusSel();const g=b.dataset.g;
+    if(g==="__all")cur=[];else if(g==="__guide")cur=["g2","g3","g4","g5","g6","g8","g9","g11","g12"];
+    else{const i=cur.indexOf(g);if(i>=0)cur.splice(i,1);else cur.push(g);}
+    localStorage.setItem("ush5.focus",JSON.stringify(cur));drawFocus();
+    const nb=$("qzHost").querySelector('.qnew');if(nb)nb.click();
+  }});
+}
+drawFocus();
+(function(){const meta=$("qzHost").querySelector('.qmeta');if(!meta)return;
+  new MutationObserver(function(){if(!focusSel().length)return;const h=meta.innerHTML;
+    const n=h.replace('every question in this deck','every question in the topics you picked').replace('left that you have not mastered','in the topics you picked that you have not mastered yet');
+    if(n!==h)meta.innerHTML=n;}).observe(meta,{childList:true,subtree:true,characterData:true});
+})();
+
+/* ================= SHORT ANSWER ================= */
+const SA=[
+ ["Day 1 warm-up","What were some of the lasting impacts of the Civil War? (Full sentences or no credit.)",
+  ["Slavery ended (about 4 million freed)","States\u2019 rights were weakened: one nation, no more talk of secession","A national banking system replaced state banks (greenbacks)","Big business grew, like giant railroad corporations","Federal power expanded, like the federal income tax"],
+  "The Civil War permanently ended slavery and made the national government stronger than the states, so states never again talked about seceding. It also created a national banking system with paper greenbacks, helped large businesses like railroads grow, and gave the federal government new powers like an income tax."],
+ ["Day 1 exit ticket","Whose plan was more lenient on the South, Lincoln\u2019s or Johnson\u2019s? Explain.",
+  ["Pick one and name the plan (10% Plan vs. Presidential Reconstruction)","Johnson\u2019s didn\u2019t require 10% of voters to swear allegiance","Lincoln\u2019s did require the 10% oath (and excluded top Confederate officials)","Johnson\u2019s did require ratifying the 13th Amendment","Neither gave freedmen voting rights or land"],
+  "Johnson\u2019s plan was more lenient. Lincoln\u2019s 10% Plan made 10% of a state\u2019s 1860 voters swear loyalty before it could rejoin, but Johnson let states hold conventions without that requirement. All a state had to do was void secession, end slavery and ratify the 13th Amendment, and it never protected freedmen\u2019s rights."],
+ ["Day 2 exit ticket","How did Congressional Reconstruction help freedmen in the South?",
+  ["Civil Rights Act of 1866 outlawed Black Codes (over Johnson\u2019s veto)","14th Amendment: citizenship and equal protection","Reconstruction Act of 1867: military rule protected freedmen; Black men could vote","15th Amendment: vote can\u2019t be denied by race","Result: 600+ Black legislators, Revels first Black senator"],
+  "Congressional Reconstruction outlawed the Black Codes with the Civil Rights Act of 1866 and made freedmen citizens with equal protection through the 14th Amendment. The Reconstruction Act of 1867 put the South under military rule and gave Black men the vote, and the 15th Amendment protected it. Because of this, over 600 African Americans were elected to Southern legislatures and Hiram Revels became the first Black senator."],
+ ["Day 3 question","Where did much of the Reconstruction money go?",
+  ["Rebuilding infrastructure: roads, bridges, canals, railroads, telegraph","A public school system","About $130 million added to Southern debt","Much was lost to corruption, especially railroad fraud","Even reached Grant: Cr\u00e9dit Mobilier"],
+  "Much of the money went to rebuilding roads, bridges, railroads and the telegraph, and to starting a public school system, which added about $130 million to Southern debt. A lot of it was also lost to corruption, especially railroad fraud where businessmen took the money and never built the railroads."],
+ ["Day 2/3 cartoon","\u201cAndrew Johnson Mends the Union\u201d: (1) How do we know it\u2019s Johnson? (2) Who\u2019s the customer and what\u2019s he waiting for? (3) What does the coat represent? (4) Supporter or opponent? (5) What might the \u201cOrders \u2014 Jeff Davis\u201d frame mean?",
+  ["Sign: \u201cA. Johnson, Tailor\u201d","Uncle Sam, waiting for his coat to be fixed","The coat is the reunited nation, pieces labeled with states","Supporter: Uncle Sam smiling, Johnson confident","Davis ordered a Reconstruction that would \u201csuit\u201d the South"],null],
+ ["Day 4 cartoon","Grant in the carpetbag: (1) What is Grant standing in and what does it symbolize? (2) Why is the woman carrying him? (3) Why is she chained to soldiers? (4) How did Grant deal with the South? (5) North or South? Explain.",
+  ["A carpetbag full of bayonets: carpetbaggers + military force","The South bearing the burden of his policies","The South as a prisoner under military rule","Federal troops kept order (\u201cbayonet rule\u201d), enforced the 15th Amendment","The South: soldiers, tents, cannons, ruined homes, sinking ship"],null],
+ ["Big picture","Why did Reconstruction end?",
+  ["Heavy spending and debt","Became a symbol of corruption","Southern states blocked it; the Court weakened the 14th/15th","Panic of 1873: Northerners cared more about money","Election of 1876 \u2192 Compromise of 1877: troops leave the South"],
+  "Reconstruction lost support because it put Southern states deep in debt, became a symbol of corruption, and was blocked by white Southern governments. After the Panic of 1873, Northerners cared more about the economy than equal rights. It officially ended with the Compromise of 1877, when Democrats accepted Hayes as president in exchange for pulling federal troops out of the South."],
+ ["Big picture","Was Reconstruction a success or a failure? Use evidence from both sides.",
+  ["Success: the Union was rebuilt and the South repaired","Success: 13th, 14th, 15th Amendments; public schools; Freedmen\u2019s Bureau","Failure: no land, most Black Southerners stayed poor (sharecropping)","Failure: Black Southerners lost the vote; KKK; racism continued","Take a side and say why one outweighs the other"],
+  "Reconstruction was partly a success because it rebuilt the Union, gave the South public schools and passed the 13th, 14th and 15th Amendments. But it mostly failed freedmen: without land many were trapped in sharecropping debt, and after troops left in 1877 they lost the vote to violence like the KKK. The amendments mattered long-term, but in the short term racism won."],
+ ["Compare","Explain the difference between sharecropping and tenant farming.",
+  ["Neither owned the land","Sharecropper paid with a share of the crop (usually half)","Tenant paid rent and chose what to plant and when","Sharecroppers often trapped by debt","Tenant farmers had higher status"],
+  "Neither sharecroppers nor tenant farmers owned their land. Sharecroppers paid the owner with about half their crop and were often charged for housing and food until they were trapped in debt, while tenant farmers paid rent and got to choose what to plant, so they had more freedom and higher status."],
+ ["Compare","Who were the scalawags and carpetbaggers, and why did white Southern Democrats hate them?",
+  ["Scalawags: white Southern Republicans (small farmers, opposed secession)","Carpetbaggers: Northern Republicans who moved South (teachers, businessmen, officials)","Both supported Reconstruction governments","Seen as traitors / greedy outsiders","Both were KKK targets"],
+  "Scalawags were white Southern Republicans, mostly small farmers and people who had opposed secession, and carpetbaggers were Northern Republicans who moved South as teachers, businessmen and officials. White Southern Democrats hated them because they supported the Republican Reconstruction governments, so they called scalawags traitors and carpetbaggers greedy outsiders, and the KKK targeted both."]
+];
+$("sa").innerHTML='<div class="note">The quiz is on paper, and Unit 3\u2019s had short answers. Write your answer, then check it against the points. These are Wolf\u2019s own exit tickets, cartoon questions and the big-picture questions from the slides.</div>'
+ +SA.map(function(s,i){const k='ush5.sa.'+i;
+  return '<div class="card sa"><div class="tag2">'+s[0]+'</div><p style="margin-top:6px"><span class="qn">'+(i+1)+'.</span>'+s[1]+'</p>'
+   +'<textarea data-k="'+k+'" placeholder="Type your answer (saved on this device)"></textarea>'
+   +'<details><summary>Check against the key points</summary><ul>'+s[2].map(function(p){return '<li>'+p+'</li>'}).join('')+'</ul>'
+   +(s[3]?'<div class="model"><b>Sample answer:</b> '+s[3]+'</div>':'')+'</details></div>'}).join('');
+[].forEach.call(document.querySelectorAll('#sa textarea'),function(t){t.value=localStorage.getItem(t.dataset.k)||'';
+  t.oninput=function(){localStorage.setItem(t.dataset.k,t.value)}});
+
+/* ================= REFERENCE ================= */
+$("ref").innerHTML=
+ '<div class="card"><h3>Timeline</h3><div class="tl">'
+ +[["Dec 1863","Lincoln\u2019s <b>10% Plan</b> (Proclamation of Amnesty and Reconstruction)"],["Apr 9, 1865","Lee surrenders at <b>Appomattox</b>"],
+   ["Apr 14, 1865","<b>Lincoln assassinated</b> by Booth at Ford\u2019s Theatre; Johnson becomes president"],["1865","<b>13th Amendment</b>; Johnson\u2019s Presidential Reconstruction; Freedmen\u2019s Bureau at work"],
+   ["1866","<b>Civil Rights Act</b> (veto overridden); <b>14th Amendment</b> passed; KKK founded in Tennessee"],["1867","<b>Reconstruction Act</b>: military rule"],
+   ["1868","<b>Johnson impeached</b>, survives by one vote; <b>Grant</b> elected"],["1869","<b>15th Amendment</b> passed"],
+   ["1870","Troops guard polls; <b>Enforcement Act</b>; Hiram Revels first Black senator "+EXT],["1873","<b>Panic of 1873</b>, depression"],
+   ["1876","<b>Hayes vs. Tilden</b>, disputed election"],["1877","<b>Compromise of 1877</b>: troops leave; <b>Reconstruction ends</b>"]]
+  .map(function(r){return '<div><b>'+r[0]+'</b>'+r[1]+'</div>'}).join('')+'</div></div>'
++'<div class="card"><h3>The three Reconstruction plans</h3><table class="cmp"><tr><th></th><th>Lincoln: 10% Plan</th><th>Johnson: Presidential</th><th>Congress: Act of 1867</th></tr>'
+ +'<tr><td>Pardons</td><td>Confederates who swear allegiance (not top officials)</td><td>Confederates who swear allegiance</td><td>Confederate supporters can\u2019t vote</td></tr>'
+ +'<tr><td>To rejoin</td><td>10% of 1860 voters take the oath, new constitution</td><td>No 10%; void secession, end slavery, ratify 13th</td><td>Ratify 14th, new constitution approved by Congress</td></tr>'
+ +'<tr><td>Black voting</td><td>No</td><td>No</td><td><b>Yes</b>, all qualified males</td></tr>'
+ +'<tr><td>Enforcement</td><td>\u2014</td><td>\u2014</td><td><b>Military rule</b></td></tr>'
+ +'<tr><td>Harsh or lenient</td><td>Lenient</td><td>Most lenient</td><td>Harshest</td></tr></table></div>'
++'<div class="card"><h3>The Reconstruction amendments</h3><table><tr><th>#</th><th>Year</th><th>What it did</th><th>Memory hook</th></tr>'
+ +'<tr><td>13th</td><td>1865</td><td>Abolished slavery everywhere (except as punishment for crime)</td><td>Free</td></tr>'
+ +'<tr><td>14th</td><td>1866</td><td>Citizenship for freedmen; due process; equal protection. Overruled Dred Scott</td><td>Citizen</td></tr>'
+ +'<tr><td>15th</td><td>1869</td><td>Vote can\u2019t be denied by race, color or previous servitude (men only)</td><td>Vote</td></tr></table>'
+ +'<p class="tiny">Years are the ones on Wolf\u2019s slides (the year Congress passed them). The 14th was ratified in 1868 and the 15th in 1870.</p></div>'
++'<div class="card"><h3>Sharecropping vs. tenant farming</h3><table><tr><th></th><th>Sharecropping</th><th>Tenant farming</th></tr>'
+ +'<tr><td>Own the land?</td><td>No</td><td>No</td></tr><tr><td>How they pay</td><td>A share of the crop (usually \u00bd)</td><td>Rent</td></tr>'
+ +'<tr><td>Control</td><td>Supervised, fined for missed days</td><td>Choose what to plant and when to work</td></tr>'
+ +'<tr><td>Trap</td><td>Charged for housing and food \u2192 debt \u2192 can\u2019t leave</td><td>\u2014</td></tr><tr><td>Status</td><td>Lower</td><td>Higher</td></tr></table></div>'
++'<div class="card"><h3>Who\u2019s who</h3><table>'
+ +[["Andrew Johnson","Democrat, tailor, Presidential Reconstruction, vetoed Civil Rights Act, impeached 1868"],["Ulysses S. Grant","Republican, won 1868, bayonet rule, corruption (Cr\u00e9dit Mobilier)"],
+   ["Rutherford B. Hayes","Republican, won 1876 through the Compromise of 1877"],["Samuel Tilden","Democrat, won the 1876 popular vote, lost the deal"],
+   ["Edwin Stanton","Secretary of War, Johnson fired him \u2192 impeachment"],["William Seward","Secretary of State, stabbed in the Lincoln plot, survived"],
+   ["John Wilkes Booth","Shot Lincoln at Ford\u2019s Theatre"],["Hiram Revels","1st Black U.S. Senator"],["Blanche K. Bruce","2nd Black U.S. Senator, former slave"],
+   ["P.B.S. Pinchback","Louisiana\u2019s Black governor (35 days)"],["Clara Barton","Nurse who reported violence against Black Southerners"],["Horatio Seymour","Democrat who lost to Grant in 1868"]]
+  .map(function(r){return '<tr><th>'+r[0]+'</th><td>'+r[1]+'</td></tr>'}).join('')+'</table></div>'
++'<div class="card"><h3>Successes vs. failures</h3><table><tr><th>Successes</th><th>Failures</th></tr>'
+ +'<tr><td>Rebuilt the Union and repaired the South<br>Freedmen\u2019s Bureau: housing, jobs, education<br>Southern public school system<br>13th, 14th, 15th Amendments</td>'
+ +'<td>Most Black Southerners stayed poor, no land or power<br>Black Southerners lost the vote<br>Racism didn\u2019t stop<br>Southerners hated the federal government and Republicans</td></tr></table></div>'
++'<div class="note"><b>Heads-up: spots where the slides contradict themselves</b><ul style="margin:6px 0 0;padding-left:18px">'
+ +'<li>Freed people: Day 1 says <b>3.5 million</b>, the Reconstruction slide says <b>4 million</b>.</li>'
+ +'<li>Southern debt: bullet says <b>$130 million</b>, speaker notes say $130 billion. Go with million.</li>'
+ +'<li>Enforcement Act: bullet says the Klan was \u201cwiped out within a year\u201d; the notes say enforcement was limited and violence faded because white supremacy had already won.</li>'
+ +'<li>A slide is titled \u201cThe Election of 1867\u201d; it means <b>1876</b>. \u201cHays\u201d is Hayes.</li></ul></div>';
+
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){
+  document.querySelectorAll('nav button').forEach(function(x){x.classList.toggle('on',x===b)});
+  document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('on',v.id===b.dataset.v)});
+  window.scrollTo(0,0);
+}});
+</script>
+</body>
+</html>
