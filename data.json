@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T11:32:24.238Z",
+ "generated": "2026-12-12T21:31:27.902Z",
  "classes": [
   {
    "id": "ODcxNTkwNTk0NjI5",
@@ -208,7 +208,7 @@
   {
    "cls": "Chemistry",
    "letter": "C+",
-   "pct": 79.2,
+   "pct": 79.4,
    "frn": "00450938",
    "scale": "percent"
   },
@@ -1037,7 +1037,7 @@
    "bucket": "lowscore"
   }
  ],
- "psGenerated": "2026-12-12T11:32:24.238Z",
+ "psGenerated": "2026-12-12T21:31:27.902Z",
  "trainers": [
   {
    "cls": "Chemistry",
