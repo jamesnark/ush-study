@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-11T11:32:43.871Z",
+ "generated": "2026-12-12T11:32:24.238Z",
  "classes": [
   {
    "id": "ODcxNTkwNTk0NjI5",
@@ -141,70 +141,6 @@
  "assignments": [
   {
    "id": "c0",
-   "cls": "US History",
-   "title": "Unit 5 Quiz",
-   "due": "2026-12-11T15:20",
-   "status": "assigned",
-   "kind": "test"
-  },
-  {
-   "id": "c1",
-   "cls": "Algebra II",
-   "title": "Ch. 3 Closure CYU",
-   "due": "2026-12-11T23:59",
-   "status": "assigned",
-   "kind": "cyu"
-  },
-  {
-   "id": "c2",
-   "cls": "US History",
-   "title": "Unit 5 Study Guide",
-   "due": "2026-12-11T23:59",
-   "status": "assigned",
-   "kind": "worksheet"
-  },
-  {
-   "id": "c3",
-   "cls": "US History",
-   "title": "Overall Participation",
-   "due": "2026-12-11T23:59",
-   "status": "assigned",
-   "kind": "worksheet"
-  },
-  {
-   "id": "c4",
-   "cls": "Algebra II",
-   "title": "Ch. 3 Test",
-   "due": "2026-12-11T23:59",
-   "status": "assigned",
-   "kind": "test"
-  },
-  {
-   "id": "c5",
-   "cls": "English 10",
-   "title": "TEWWG Diction Scavenger Hunt",
-   "due": "2026-12-11T23:59",
-   "status": "assigned",
-   "kind": "worksheet"
-  },
-  {
-   "id": "c6",
-   "cls": "English 10",
-   "title": "TEWWG UNIT END (no late work accepted after this point)",
-   "due": "2026-12-11T23:59",
-   "status": "assigned",
-   "kind": "worksheet"
-  },
-  {
-   "id": "c7",
-   "cls": "AP CSP",
-   "title": "deltamath - robot problems",
-   "due": "2026-12-11T23:59",
-   "status": "assigned",
-   "kind": "worksheet"
-  },
-  {
-   "id": "c8",
    "cls": "English 10",
    "title": "Extra Credit Membean Cycle",
    "due": "2026-12-13T23:59",
@@ -212,7 +148,7 @@
    "kind": "drill"
   },
   {
-   "id": "c9",
+   "id": "c1",
    "cls": "US History",
    "title": "Semester 1 Final",
    "due": "2026-12-18T23:59",
@@ -220,7 +156,7 @@
    "kind": "test"
   },
   {
-   "id": "c10",
+   "id": "c2",
    "cls": "English 10",
    "title": "Membean and Grammar Flip",
    "due": "2028-08-02T23:59",
@@ -228,7 +164,7 @@
    "kind": "drill"
   },
   {
-   "id": "c11",
+   "id": "c3",
    "cls": "Spanish II",
    "title": "Welcome Survey",
    "due": null,
@@ -236,7 +172,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c12",
+   "id": "c4",
    "cls": "English 10",
    "title": "Read, highlight, and annotate the assigned paragraphs in the essays by Emerson and Thoreau",
    "due": null,
@@ -244,7 +180,7 @@
    "kind": "reading"
   },
   {
-   "id": "c13",
+   "id": "c5",
    "cls": "Algebra II",
    "title": "Match My Parabola",
    "due": null,
@@ -252,7 +188,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c14",
+   "id": "c6",
    "cls": "English 10",
    "title": "Harlem Renaissance Escape Room",
    "due": null,
@@ -260,7 +196,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c15",
+   "id": "c7",
    "cls": "English 10",
    "title": "In-Class Essay (TYPE HERE)",
    "due": null,
@@ -272,7 +208,7 @@
   {
    "cls": "Chemistry",
    "letter": "C+",
-   "pct": 79,
+   "pct": 79.2,
    "frn": "00450938",
    "scale": "percent"
   },
@@ -286,7 +222,7 @@
   {
    "cls": "US History",
    "letter": "A",
-   "pct": 94.1,
+   "pct": 94.5,
    "frn": "00447214",
    "scale": "percent"
   },
@@ -440,11 +376,11 @@
   {
    "id": "p9",
    "cls": "US History",
-   "title": "Unit 5 Quiz",
-   "cat": "Summative",
+   "title": "Overall Participation",
+   "cat": "Participation",
    "due": "2026-12-11",
    "score": null,
-   "possible": 20,
+   "possible": 50,
    "pct": null,
    "flag": false,
    "late": false,
@@ -1101,7 +1037,7 @@
    "bucket": "lowscore"
   }
  ],
- "psGenerated": "2026-12-11T11:32:43.871Z",
+ "psGenerated": "2026-12-12T11:32:24.238Z",
  "trainers": [
   {
    "cls": "Chemistry",
