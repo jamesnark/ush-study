@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12T21:31:27.902Z",
+ "generated": "2026-12-13T12:05:38.192Z",
  "classes": [
   {
    "id": "ODcxNTkwNTk0NjI5",
@@ -151,7 +151,7 @@
    "id": "c1",
    "cls": "US History",
    "title": "Semester 1 Final",
-   "due": "2026-12-18T23:59",
+   "due": "2026-12-18T12:00",
    "status": "assigned",
    "kind": "test"
   },
@@ -1037,7 +1037,7 @@
    "bucket": "lowscore"
   }
  ],
- "psGenerated": "2026-12-12T21:31:27.902Z",
+ "psGenerated": "2026-12-13T12:05:38.192Z",
  "trainers": [
   {
    "cls": "Chemistry",
