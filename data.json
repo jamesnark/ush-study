@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-13T21:31:09.579Z",
+ "generated": "2026-12-14T11:43:19.196Z",
  "classes": [
   {
    "id": "ODcxNTkwNTk0NjI5",
@@ -141,14 +141,6 @@
  "assignments": [
   {
    "id": "c0",
-   "cls": "English 10",
-   "title": "Extra Credit Membean Cycle",
-   "due": "2026-12-13T23:59",
-   "status": "assigned",
-   "kind": "drill"
-  },
-  {
-   "id": "c1",
    "cls": "US History",
    "title": "Semester 1 Final",
    "due": "2026-12-18T12:00",
@@ -156,7 +148,7 @@
    "kind": "test"
   },
   {
-   "id": "c2",
+   "id": "c1",
    "cls": "English 10",
    "title": "Membean and Grammar Flip",
    "due": "2028-08-02T23:59",
@@ -164,7 +156,7 @@
    "kind": "drill"
   },
   {
-   "id": "c3",
+   "id": "c2",
    "cls": "Spanish II",
    "title": "Welcome Survey",
    "due": null,
@@ -172,7 +164,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c4",
+   "id": "c3",
    "cls": "English 10",
    "title": "Read, highlight, and annotate the assigned paragraphs in the essays by Emerson and Thoreau",
    "due": null,
@@ -180,7 +172,7 @@
    "kind": "reading"
   },
   {
-   "id": "c5",
+   "id": "c4",
    "cls": "Algebra II",
    "title": "Match My Parabola",
    "due": null,
@@ -188,7 +180,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c6",
+   "id": "c5",
    "cls": "English 10",
    "title": "Harlem Renaissance Escape Room",
    "due": null,
@@ -196,7 +188,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c7",
+   "id": "c6",
    "cls": "English 10",
    "title": "In-Class Essay (TYPE HERE)",
    "due": null,
@@ -1037,7 +1029,7 @@
    "bucket": "lowscore"
   }
  ],
- "psGenerated": "2026-12-13T21:31:09.579Z",
+ "psGenerated": "2026-12-14T11:43:19.196Z",
  "trainers": [
   {
    "cls": "Chemistry",
