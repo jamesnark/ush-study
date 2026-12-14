@@ -1032,6 +1032,13 @@
  "psGenerated": "2026-12-14T11:43:19.196Z",
  "trainers": [
   {
+   "cls": "Chemistry",
+   "title": "Semester 1 Final",
+   "file": "chemfinal.html",
+   "label": "Semester 1 Final · full review packet #1-88 + practice tests",
+   "terms": 123
+  },
+  {
    "cls": "US History",
    "title": "Semester 1 Final",
    "file": "ushfinal.html",
@@ -1043,7 +1050,8 @@
    "title": "Unit 5 Exam",
    "file": "chem5.html",
    "label": "Unit 5 · Compounds (final review #74, #79-88)",
-   "terms": 17
+   "terms": 17,
+   "past": true
   },
   {
    "cls": "US History",
