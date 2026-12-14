@@ -1032,6 +1032,13 @@
  "psGenerated": "2026-12-14T11:43:19.196Z",
  "trainers": [
   {
+   "cls": "US History",
+   "title": "Semester 1 Final",
+   "file": "ushfinal.html",
+   "label": "Semester 1 Final · Units 1-5 + notecard builder",
+   "terms": 65
+  },
+  {
    "cls": "Chemistry",
    "title": "Unit 5 Exam",
    "file": "chem5.html",
@@ -1043,7 +1050,8 @@
    "title": "Unit 5 Quiz",
    "file": "ush5.html",
    "label": "Unit 5 · Reconstruction",
-   "terms": 30
+   "terms": 30,
+   "past": true
   },
   {
    "cls": "Spanish II",
