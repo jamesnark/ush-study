@@ -62,6 +62,16 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent)}
  .ic{box-shadow:none;border-radius:0;page-break-after:always;margin:0}
  @page{size:5in 3in;margin:0}
 }
+
+.badge.mastered{background:rgba(62,207,142,.28);color:var(--good);font-weight:700}
+.q,.gcard{position:relative}.q h4,.gcard .term{padding-right:34px}.q .tag,.gcard .tag{padding-right:34px}
+.qstatbtn{position:absolute;top:10px;right:10px;background:none;border:1px solid var(--line);color:var(--dim);border-radius:7px;width:28px;height:28px;cursor:pointer;font-size:14px;line-height:1;padding:0}
+.qstatbtn:hover,.qstatbtn.on{border-color:var(--accent);color:var(--accent)}
+.qspanel{display:none;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin:8px 0 10px}.qspanel.open{display:block}
+.qsrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:13px}
+.qsgrid{display:flex;gap:16px;flex-wrap:wrap}.qsgrid div{font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.4px}
+.qsgrid span{display:block;font-size:17px;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:600}
+.hd{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:3px;vertical-align:middle}.hd.g{background:var(--good)}.hd.y{background:var(--warn)}.hd.r{background:var(--bad)}
 </style>
 </head>
 <body>
@@ -495,7 +505,7 @@ function record(k,mode,q,ans,r){
 function setRes(id,r){const e=DB.log.find(x=>x.id===id);if(e){e.r=r;e.edited=Date.now();save()}}
 function hist(k){return DB.log.filter(e=>e.k===k)}
 /* status of a topic, from its answer history */
-function status(k){
+function status0(k){
   const h=hist(k);if(!h.length)return 'new';
   const last=h[h.length-1].r;
   if(last==='miss')return 'miss';
@@ -505,7 +515,7 @@ function status(k){
   if(bad&&streak<2)return 'iffy';
   return 'solid';
 }
-const SLBL={new:'not tried',solid:'solid',iffy:'iffy',miss:'missed'};
+const SLBL={new:'not tried',solid:'solid',iffy:'iffy',miss:'missed',mastered:'mastered'};
 const badge=k=>{const s=status(k);return '<span class="badge '+s+'">'+SLBL[s]+'</span>'};
 function counts(k){const h=hist(k);return {n:h.length,got:h.filter(e=>e.r==='got').length,iffy:h.filter(e=>e.r==='iffy').length,miss:h.filter(e=>e.r==='miss').length,last:h.length?h[h.length-1].t:0}}
 /* on the notecard list? shaky topics + anything pinned, minus things removed (until missed again) */
@@ -516,7 +526,7 @@ function onCard(k){
   if(d){const h=hist(k);const lastBad=[...h].reverse().find(e=>e.r!=='got');if(!lastBad||lastBad.t<=d)return false}
   return true;
 }
-function weight(k){return {new:3,miss:6,iffy:5,solid:.6}[status(k)]}
+function weight(k){return {new:3,miss:6,iffy:5,solid:.6,mastered:.15}[status(k)]}
 
 /* ===================== NAV ===================== */
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
@@ -533,7 +543,7 @@ function sgBuild(){
   const u=$('sgU').value, skip=$('sgSkip').checked;
   sgList=T.filter(x=>u==='all'||String(x.u)===u);
   if(u==='iffy')sgList=T.filter(x=>onCard(x.id));
-  if(skip)sgList=sgList.filter(x=>status(x.id)!=='solid');
+  if(skip)sgList=sgList.filter(x=>!['solid','mastered'].includes(status(x.id)));
   sgPos=0;sgDraw();
 }
 function drawSG(){
@@ -560,12 +570,12 @@ function sgDraw(){
   if(!sgList.length){box.innerHTML='<div class="empty">Nothing here. '+($('sgU').value==='iffy'?'No iffy or missed items yet.':'Everything in this section is solid. Uncheck "skip" to review anyway.')+'</div>';return}
   if(sgPos>=sgList.length){
     const n=st=>sgList.filter(x=>status(x.id)===st).length;
-    box.innerHTML='<div class="gcard"><div class="term">Section done</div><p style="color:var(--dim)">Solid '+n('solid')+' &middot; Iffy '+n('iffy')+' &middot; Missed '+n('miss')+' &middot; Not graded '+n('new')+'</p><div class="row"><button class="btn primary" id="sgAgain">Go again</button><button class="btn" id="sgToNC">Open Notecard list</button></div></div>';
+    box.innerHTML='<div class="gcard"><div class="term">Section done</div><p style="color:var(--dim)">Mastered '+n('mastered')+' &middot; Solid '+n('solid')+' &middot; Iffy '+n('iffy')+' &middot; Missed '+n('miss')+' &middot; Not graded '+n('new')+'</p><div class="row"><button class="btn primary" id="sgAgain">Go again</button><button class="btn" id="sgToNC">Open Notecard list</button></div></div>';
     $('sgAgain').onclick=sgBuild;$('sgToNC').onclick=()=>document.querySelector('nav button[data-v=nc]').click();
     return;
   }
   const x=sgList[sgPos],c=counts(x.id);
-  box.innerHTML='<div class="gcard"><div class="tag">'+UNITS[x.u]+' &mdash; '+(sgPos+1)+' / '+sgList.length+' &nbsp;'+badge(x.id)
+  box.innerHTML='<div class="gcard">'+statBtn(x.id)+'<div class="tag">'+UNITS[x.u]+' &mdash; '+(sgPos+1)+' / '+sgList.length+' &nbsp;'+badge(x.id)
     +(c.n?' <span class="tiny">&nbsp;'+c.got+' got &middot; '+c.iffy+' iffy &middot; '+c.miss+' missed</span>':'')+'</div>'
     +'<div class="term">'+esc(x.t)+(x.x?'<span class="src">not in Wolf\'s slides</span>':'')+'</div>'
     +mapFor(x,false)
@@ -608,16 +618,48 @@ function mapQs(){
 }
 function allQs(){return MC.map(m=>({k:m[0],q:esc(m[1]),right:m[2],wrong:m[3],why:m[4]})).concat(mapQs())}
 let qzState=null;
+
+/* ===================== PER-QUESTION STATS + MASTERY ===================== */
+/* New -> iffy/missed -> solid -> mastered. Mastered = 5+ right in a row and 80%+ overall. Mastered ones are held back from practice tests. */
+function streakOf(k){const h=hist(k);let s=0;for(let i=h.length-1;i>=0&&h[i].r==='got';i--)s++;return s}
+function toMaster(k){const c=counts(k);return Math.max(5-streakOf(k),Math.ceil(4*c.n-5*c.got-1e-9),0)}
+function status(k){const s=status0(k);if(s!=='solid')return s;const c=counts(k);return streakOf(k)>=5&&c.got/c.n>=.8?'mastered':'solid'}
+function statBtn(k){return '<button class="qstatbtn" data-k="'+esc(k)+'" title="Stats for this question">&#9202;</button>'}
+function statPanel(k){
+  const h=hist(k),nm=BY[k]?BY[k].t:k;
+  if(!h.length)return '<div class="qsrow"><b>'+esc(nm)+'</b>'+badge(k)+'</div><div class="tiny">No attempts recorded yet. Get it right 5 times in a row to master it.</div>';
+  const c=counts(k),st=status(k),need=toMaster(k);
+  const dots=h.slice(-12).map(e=>'<i class="hd '+(e.r==='got'?'g':e.r==='iffy'?'y':'r')+'" title="'+(e.r==='got'?'right':e.r)+'"></i>').join('');
+  return '<div class="qsrow"><b>'+esc(nm)+'</b>'+badge(k)+'</div>'
+   +'<div class="qsgrid"><div><span>'+c.n+'</span>seen</div><div><span style="color:var(--good)">'+c.got+'</span>right</div>'
+   +'<div><span style="color:var(--warn)">'+c.iffy+'</span>iffy</div><div><span style="color:var(--bad)">'+c.miss+'</span>wrong</div>'
+   +'<div><span>'+Math.round(c.got/c.n*100)+'%</span>accuracy</div><div><span>'+streakOf(k)+'</span>streak</div></div>'
+   +'<div class="tiny" style="margin-top:8px">recent: '+dots+'</div>'
+   +'<div class="tiny">last seen '+new Date(h[h.length-1].t).toLocaleString([], {month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+'</div>'
+   +'<div class="tiny" style="margin-top:4px">'+(st==='mastered'?'<b style="color:var(--good)">Mastered.</b> Held back from practice tests unless you tick &ldquo;include mastered&rdquo;.':need+' more right in a row to master it.')+'</div>'
+   +'<div style="margin-top:8px"><button class="btn sm qsreset">Reset this question</button></div>';
+}
+function refreshPanels(){document.querySelectorAll('.qspanel.open').forEach(p=>{p.innerHTML=statPanel(p.dataset.k)})}
+{const _sv=save;save=function(){_sv.apply(this,arguments);try{refreshPanels()}catch(e){}}}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.qstatbtn');
+  if(b){const host=b.parentElement;let p=host.querySelector(':scope > .qspanel');
+    if(!p){p=document.createElement('div');p.className='qspanel';p.dataset.k=b.dataset.k;const tag=host.querySelector(':scope > .tag');if(tag)tag.after(p);else host.prepend(p)}
+    if(p.classList.toggle('open'))p.innerHTML=statPanel(p.dataset.k);b.classList.toggle('on',p.classList.contains('open'));return}
+  const r=e.target.closest('.qsreset');
+  if(r){const p=r.closest('.qspanel'),k=p.dataset.k;if(!confirm('Erase every recorded answer for this question?'))return;DB.log=DB.log.filter(x=>x.k!==k);save()}
+});
+
 function drawQZ(){
   const v=$('qz');
   v.innerHTML='<div class="bar"><button class="btn primary" id="qzNew">New test</button>'
    +'<select id="qzN"><option value="20">20 questions</option><option value="40">40 questions</option><option value="60">60 (exam length)</option><option value="999">every question</option></select>'
    +'<select id="qzU"><option value="all">All units</option>'+[1,2,3,4,5].map(u=>'<option value="'+u+'">'+UNITS[u]+'</option>').join('')+'<option value="iffy">Just my iffy / missed</option></select>'
-   +'<span class="stat">Score <b id="qzSc">0 / 0</b></span></div>'
+   +'<label class="tiny"><input type="checkbox" id="qzAll" style="width:auto;margin-right:5px">include mastered</label><span class="stat">Score <b id="qzSc">0 / 0</b></span></div>'
    +'<div class="tiny" id="qzMeta" style="margin:-4px 0 10px"></div><div id="qzBody"></div>';
   const sv=localStorage.getItem('ushfinal.qn');if(sv)$('qzN').value=sv;
   $('qzN').onchange=()=>{localStorage.setItem('ushfinal.qn',$('qzN').value);qzBuild()};
-  $('qzU').onchange=qzBuild;$('qzNew').onclick=qzBuild;
+  $('qzU').onchange=qzBuild;$('qzNew').onclick=qzBuild;$('qzAll').onchange=qzBuild;
   qzBuild();
 }
 function qzBuild(){
@@ -625,21 +667,29 @@ function qzBuild(){
   let pool=allQs();
   if(u==='iffy')pool=pool.filter(q=>onCard(q.k));else if(u!=='all')pool=pool.filter(q=>String(BY[q.k].u)===u);
   /* weighted pick: missed/iffy/new topics come up more, solid ones less */
+  /* hold back mastered topics unless asked for; only fall back to them when nothing else is left, and say so */
+  const qzAllIn=$('qzAll').checked,mastQ=pool.filter(q=>status(q.k)==='mastered'),liveQ=pool.filter(q=>status(q.k)!=='mastered');
+  const mastN=new Set(mastQ.map(q=>q.k)).size;let mNote='';
+  if(qzAllIn)mNote=mastN?'Showing everything, mastered included ('+mastN+' mastered topic'+(mastN===1?'':'s')+'). ':'';
+  else if(liveQ.length){pool=liveQ;if(mastN)mNote=mastN+' mastered topic'+(mastN===1?'':'s')+' held back because you keep getting '+(mastN===1?'it':'them')+' right. Tick \u201cinclude mastered\u201d to see '+(mastN===1?'it':'them')+'. '}
+  else if(mastQ.length)mNote='You have mastered everything here, so it is showing it all again. ';
   const pick=[],p=pool.slice();
   while(pick.length<n&&p.length){
-    const ws=p.map(q=>weight(q.k));let r=Math.random()*ws.reduce((a,b)=>a+b,0),i=0;
+    const ws=p.map(q=>qzAllIn?1:weight(q.k));let r=Math.random()*ws.reduce((a,b)=>a+b,0),i=0;
     while(i<p.length-1&&(r-=ws[i])>0)i++;
     pick.push(p.splice(i,1)[0]);
   }
   qzState={qs:pick,sc:0,dn:0};
   $('qzSc').textContent='0 / '+pick.length;
   $('qzMeta').textContent=pick.length?(pick.length<n&&n!==999?'Only '+pick.length+' questions match. ':'')+'Weighted toward topics you missed, marked iffy, or haven\'t tried yet. Every answer is recorded.':'';
+  if(pick.length&&qzAllIn)$('qzMeta').textContent=mNote+'Picked evenly so mastered ones actually show up.';
+  else if(pick.length&&mNote)$('qzMeta').textContent=mNote+$('qzMeta').textContent;
   const body=$('qzBody');
   if(!pick.length){body.innerHTML='<div class="empty">'+(u==='iffy'?'No iffy or missed topics yet. Nice.':'No questions.')+'</div>';return}
   body.innerHTML=pick.map((q,i)=>{
     const opts=shuf([{l:q.right,ok:1}].concat(q.wrong.map(w=>({l:w,ok:0}))));
     q.opts=opts;
-    return '<div class="q" data-i="'+i+'"><div class="tag">'+(i+1)+'. '+esc(BY[q.k].t)+' &nbsp;'+badge(q.k)+'</div><h4>'+q.q+'</h4>'+(q.fig?'<div class="mapsm">'+q.fig+'</div>':'')
+    return '<div class="q" data-i="'+i+'">'+statBtn(q.k)+'<div class="tag">'+(i+1)+'. '+esc(BY[q.k].t)+' &nbsp;'+badge(q.k)+'</div><h4>'+q.q+'</h4>'+(q.fig?'<div class="mapsm">'+q.fig+'</div>':'')
       +opts.map((o,j)=>'<button class="opt" data-j="'+j+'">'+esc(o.l)+'</button>').join('')+'<div class="qres"></div></div>';
   }).join('')+'<div id="qzEnd"></div>';
   body.querySelectorAll('.q').forEach(qd=>{
@@ -710,7 +760,7 @@ function drawNC(){
     r.querySelector('.ncDel').onclick=()=>{if(it.custom!=null)DB.custom.splice(it.custom,1);else{DB.drops[it.k]=Date.now();delete DB.pins[it.k]}save();drawNC()};
   });
   $('ncAddB').onclick=()=>{const t=$('ncAdd').value.trim();if(!t)return;DB.custom.push({txt:t,inc:true});save();drawNC()};
-  $('ncPinAll').onclick=()=>{T.forEach(x=>{if(x.c&&status(x.id)!=='solid'){DB.pins[x.id]=1;delete DB.drops[x.id]}});save();drawNC()};
+  $('ncPinAll').onclick=()=>{T.forEach(x=>{if(x.c&&!['solid','mastered'].includes(status(x.id))){DB.pins[x.id]=1;delete DB.drops[x.id]}});save();drawNC()};
   /* split lines between front and back by word count, then shrink to fit */
   const half=total/2;let acc=2;const F=[],B=[];
   inc.forEach(i=>{const w=words(i.txt);if(acc+w/2<=half+1||!F.length)F.push(i.txt),acc+=w;else B.push(i.txt)});
@@ -728,11 +778,11 @@ function drawNC(){
 /* ===================== PROGRESS ===================== */
 function drawPR(){
   const v=$('pr'),L=DB.log;
-  const per=[1,2,3,4,5,6].map(u=>{const ts=T.filter(x=>x.u===u);const c={new:0,solid:0,iffy:0,miss:0};ts.forEach(x=>c[status(x.id)]++);return {u,c,n:ts.length}});
+  const per=[1,2,3,4,5,6].map(u=>{const ts=T.filter(x=>x.u===u);const c={new:0,solid:0,iffy:0,miss:0,mastered:0};ts.forEach(x=>c[status(x.id)]++);return {u,c,n:ts.length}});
   const tot=L.length,got=L.filter(e=>e.r==='got').length;
   v.innerHTML='<div class="card"><h3>'+tot+' answers recorded'+(tot?' &middot; '+Math.round(got/tot*100)+'% right':'')+'</h3>'
    +'<p class="tiny">Saved in this browser on this device as you go. Studying on your phone and laptop? They don\'t share progress automatically; use Download backup on one and Restore on the other.</p>'
-   +'<div class="unitgrid">'+per.map(p=>'<div><b>'+esc(UNITS[p.u])+'</b><span style="color:var(--good)">'+p.c.solid+' solid</span> &middot; <span style="color:var(--warn)">'+p.c.iffy+' iffy</span> &middot; <span style="color:var(--bad)">'+p.c.miss+' missed</span> &middot; '+p.c.new+' new</div>').join('')+'</div></div>'
+   +'<div class="unitgrid">'+per.map(p=>'<div><b>'+esc(UNITS[p.u])+'</b><span style="color:var(--good)">'+p.c.mastered+' mastered &middot; '+p.c.solid+' solid</span> &middot; <span style="color:var(--warn)">'+p.c.iffy+' iffy</span> &middot; <span style="color:var(--bad)">'+p.c.miss+' missed</span> &middot; '+p.c.new+' new</div>').join('')+'</div></div>'
    +'<div class="card"><h3>Topics</h3><table><tr><th>Topic</th><th>Status</th><th>Got / iffy / missed</th></tr>'
    +T.map(x=>{const c=counts(x.id);return '<tr><td>'+esc(x.t)+'</td><td>'+badge(x.id)+'</td><td>'+(c.n?c.got+' / '+c.iffy+' / '+c.miss:'&ndash;')+'</td></tr>'}).join('')+'</table></div>'
    +'<div class="card"><h3>Answer log (latest 60)</h3>'+(tot?'<table class="logt"><tr><th>When</th><th>Topic</th><th>Your answer</th><th>Result</th></tr>'
