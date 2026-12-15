@@ -105,6 +105,35 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent)}
 .refgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 .refgrid .card{margin:0}
 .card ul{margin:4px 0;padding-left:18px;font-size:13.5px;color:#cdd4e0}.card li{margin:3px 0}
+/* ---- periodic table popup ---- */
+.ptbtn{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--line);color:var(--accent);font-size:12px;font-weight:500;padding:4px 11px;border-radius:20px;cursor:pointer;margin:0 0 11px;font-family:inherit}
+.ptbtn:hover{border-color:var(--accent);background:rgba(63,208,224,.08)}
+.gcard .ptbtn{margin:-2px 0 12px}
+#pt{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:none;align-items:flex-start;justify-content:center;padding:calc(14px + env(safe-area-inset-top)) 10px 14px;overflow:auto}
+#pt.on{display:flex}
+.ptbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;max-width:1120px;width:100%;margin:auto 0}
+.pthead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.pthead h3{margin:0 auto 0 0;font-size:15px}
+.ptinfo{font-size:13px;color:#cdd4e0;min-height:20px;margin-bottom:8px}
+.ptinfo b{color:var(--ink)}
+.ptscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 2px}
+.ptgrid{display:grid;grid-template-columns:18px repeat(18,minmax(44px,1fr));gap:2px;min-width:860px}
+.ptgrid .el{border-radius:4px;padding:3px 3px 2px;min-height:54px;cursor:pointer;color:#111;background:#d9dde5;line-height:1.12;text-align:center;font-family:inherit;border:0;position:relative}
+.el .z{font-size:9px;text-align:left;display:block}
+.el .s{font-size:16px;font-weight:700;display:block}
+.el .n{font-size:7.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.el .m{font-size:8px;display:block}
+.ptgrid .el.hl{outline:3px solid var(--accent);outline-offset:2px;z-index:2;box-shadow:0 0 0 6px rgba(63,208,224,.35),0 0 22px 4px var(--accent);transform:scale(1.07)}
+.ptgrid .el.sel{outline:3px solid #fff;outline-offset:1px;z-index:3}
+.ptgrid .ph{font-size:9px;color:#333;display:flex;align-items:center;justify-content:center;cursor:default}
+.ptgrid .gl{font-size:10px;color:var(--dim);text-align:center;align-self:end}
+.ptgrid .pl{font-size:10px;color:var(--dim);align-self:center;text-align:center}
+.ptgrid .fl{font-size:10px;color:var(--dim);grid-column:2 / span 2;align-self:center;text-align:right;padding-right:6px}
+.c-alk{background:#ff9e9e!important}.c-ae{background:#ffd29e!important}.c-tm{background:#f7e8a4!important}.c-pt{background:#c3cad8!important}.c-md{background:#a8dcd9!important}
+.c-nm{background:#a9c9ff!important}.c-hal{background:#c9b8ff!important}.c-ng{background:#f2b5e6!important}.c-lan{background:#d6e9a6!important}.c-act{background:#e8c6a8!important}
+.ptgrid.plain .el,.ptgrid.plain .ph{background:#e9ecf1!important}
+.ptleg{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:11.5px;color:var(--dim)}
+.ptleg span{display:inline-flex;align-items:center;gap:5px}.ptleg i{width:11px;height:11px;border-radius:3px;display:inline-block}
 </style>
 </head>
 <body>
@@ -479,6 +508,91 @@ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 
+/* ===================== PERIODIC TABLE POPUP ===================== */
+const PT=(function(){
+  const RAW='H Hydrogen 1.008|He Helium 4.003|Li Lithium 6.94|Be Beryllium 9.012|B Boron 10.81|C Carbon 12.01|N Nitrogen 14.01|O Oxygen 16.00|F Fluorine 19.00|Ne Neon 20.18|Na Sodium 22.99|Mg Magnesium 24.31|Al Aluminum 26.98|Si Silicon 28.09|P Phosphorus 30.97|S Sulfur 32.07|Cl Chlorine 35.45|Ar Argon 39.95|K Potassium 39.10|Ca Calcium 40.08|Sc Scandium 44.96|Ti Titanium 47.87|V Vanadium 50.94|Cr Chromium 52.00|Mn Manganese 54.94|Fe Iron 55.85|Co Cobalt 58.93|Ni Nickel 58.69|Cu Copper 63.55|Zn Zinc 65.38|Ga Gallium 69.72|Ge Germanium 72.63|As Arsenic 74.92|Se Selenium 78.97|Br Bromine 79.90|Kr Krypton 83.80|Rb Rubidium 85.47|Sr Strontium 87.62|Y Yttrium 88.91|Zr Zirconium 91.22|Nb Niobium 92.91|Mo Molybdenum 95.95|Tc Technetium (98)|Ru Ruthenium 101.07|Rh Rhodium 102.91|Pd Palladium 106.42|Ag Silver 107.87|Cd Cadmium 112.41|In Indium 114.82|Sn Tin 118.71|Sb Antimony 121.76|Te Tellurium 127.60|I Iodine 126.90|Xe Xenon 131.29|Cs Cesium 132.91|Ba Barium 137.33|La Lanthanum 138.91|Ce Cerium 140.12|Pr Praseodymium 140.91|Nd Neodymium 144.24|Pm Promethium (145)|Sm Samarium 150.36|Eu Europium 151.96|Gd Gadolinium 157.25|Tb Terbium 158.93|Dy Dysprosium 162.50|Ho Holmium 164.93|Er Erbium 167.26|Tm Thulium 168.93|Yb Ytterbium 173.05|Lu Lutetium 174.97|Hf Hafnium 178.49|Ta Tantalum 180.95|W Tungsten 183.84|Re Rhenium 186.21|Os Osmium 190.23|Ir Iridium 192.22|Pt Platinum 195.08|Au Gold 196.97|Hg Mercury 200.59|Tl Thallium 204.38|Pb Lead 207.2|Bi Bismuth 208.98|Po Polonium (209)|At Astatine (210)|Rn Radon (222)|Fr Francium (223)|Ra Radium (226)|Ac Actinium (227)|Th Thorium 232.04|Pa Protactinium 231.04|U Uranium 238.03|Np Neptunium (237)|Pu Plutonium (244)|Am Americium (243)|Cm Curium (247)|Bk Berkelium (247)|Cf Californium (251)|Es Einsteinium (252)|Fm Fermium (257)|Md Mendelevium (258)|No Nobelium (259)|Lr Lawrencium (262)|Rf Rutherfordium (267)|Db Dubnium (268)|Sg Seaborgium (269)|Bh Bohrium (270)|Hs Hassium (269)|Mt Meitnerium (278)|Ds Darmstadtium (281)|Rg Roentgenium (282)|Cn Copernicium (285)|Nh Nihonium (286)|Fl Flerovium (289)|Mc Moscovium (290)|Lv Livermorium (293)|Ts Tennessine (294)|Og Oganesson (294)';
+  const CAT={alk:'alkali metal',ae:'alkaline earth metal',tm:'transition metal',pt:'post-transition metal',md:'metalloid',nm:'nonmetal',hal:'halogen',ng:'noble gas',lan:'lanthanide',act:'actinide'};
+  const inl=(z,l)=>l.includes(z);
+  function cat(z){
+    if(inl(z,[3,11,19,37,55,87]))return 'alk';if(inl(z,[4,12,20,38,56,88]))return 'ae';
+    if(inl(z,[5,14,32,33,51,52]))return 'md';if(inl(z,[9,17,35,53,85,117]))return 'hal';
+    if(inl(z,[2,10,18,36,54,86,118]))return 'ng';if(inl(z,[1,6,7,8,15,16,34]))return 'nm';
+    if(z>=57&&z<=71)return 'lan';if(z>=89&&z<=103)return 'act';
+    if((z>=21&&z<=30)||(z>=39&&z<=48)||(z>=72&&z<=80)||(z>=104&&z<=112))return 'tm';return 'pt';
+  }
+  function pos(z){ /* returns [period, group] or [period,'f',index] */
+    if(z<=2)return [1,z===1?1:18];
+    const P=[[3,10,2],[11,18,3],[19,36,4],[37,54,5],[55,86,6],[87,118,7]];
+    for(const [a,b,p] of P)if(z>=a&&z<=b){const i=z-a;
+      if(p<=3)return [p,i<2?i+1:i+11];
+      if(p<=5)return [p,i+1];
+      if(i<2)return [p,i+1];if(i<=16)return [p,'f',i-2];return [p,i-13];}
+  }
+  const E=RAW.split('|').map((r,i)=>{const [s,n,m]=r.split(' ');const z=i+1;return {z,s,n,m,c:cat(z),p:pos(z)}});
+  const BYS={},BYN={};E.forEach(e=>{BYS[e.s]=e;BYN[e.n.toLowerCase()]=e});
+  const STOP=new Set(['I','In','As','At','No','He','A']);
+  /* elements named in a question: full names, or symbols / formulas like Al₂S₃, Pb(SO₄)₂, ⁸¹₃₅Br */
+  function find(html){
+    const d=document.createElement('div');d.innerHTML=html;const txt=(d.textContent||'');
+    const out=new Set();
+    (txt.toLowerCase().match(/[a-z]+/g)||[]).forEach(w=>{if(BYN[w])out.add(BYN[w].z)});
+    const words=txt.split(/[\s,;:?!\-]+/);
+    words.forEach((w0,i)=>{
+      const w=w0.replace(/[^A-Za-z]/g,'');if(!w||!/^([A-Z][a-z]?)+$/.test(w))return;
+      const parts=w.match(/[A-Z][a-z]?/g);if(!parts.every(p=>BYS[p]))return;
+      if(parts.length===1&&STOP.has(w)){const nx=(words[i+1]||'');if(w==='I'||/^[a-z]/.test(nx)||!nx)return;}
+      if(w0!==w&&/[a-z]{3,}/.test(w0))return;
+      parts.forEach(p=>out.add(BYS[p].z));
+    });
+    return [...out];
+  }
+  let built=false,plain=localStorage.getItem('chemfinal.ptplain')==='1';
+  function build(){
+    built=true;const g=[];
+    g.push('<div></div>');for(let i=1;i<=18;i++)g.push('<div class="gl" style="grid-row:1;grid-column:'+(i+1)+'">'+i+'</div>');
+    for(let p=1;p<=7;p++)g.push('<div class="pl" style="grid-row:'+(p+1)+';grid-column:1">'+p+'</div>');
+    const cell=e=>'<button class="el c-'+e.c+'" data-z="'+e.z+'" title="'+e.n+'" style="grid-row:'+(e.p[1]==='f'?(e.p[0]===6?10:11):e.p[0]+1)+';grid-column:'+(e.p[1]==='f'?e.p[2]+4:e.p[1]+1)+'"><span class="z">'+e.z+'</span><span class="s">'+e.s+'</span><span class="n">'+e.n+'</span><span class="m">'+e.m+'</span></button>';
+    E.forEach(e=>g.push(cell(e)));
+    g.push('<div class="el ph c-lan" style="grid-row:7;grid-column:4">57&ndash;71</div><div class="el ph c-act" style="grid-row:8;grid-column:4">89&ndash;103</div>');
+    g.push('<div style="grid-row:9;grid-column:1/-1;height:8px"></div><div class="fl" style="grid-row:10">Lanthanides</div><div class="fl" style="grid-row:11">Actinides</div>');
+    const box=document.createElement('div');box.id='pt';
+    box.innerHTML='<div class="ptbox" role="dialog" aria-label="Periodic table"><div class="pthead"><h3>Periodic table</h3>'
+      +'<label class="tiny"><input type="checkbox" id="ptPlain" style="width:auto;margin-right:5px">plain (like the test copy)</label>'
+      +'<button class="btn sm" id="ptX">Close &times;</button></div>'
+      +'<div class="ptinfo" id="ptInfo"></div><div class="ptscroll"><div class="ptgrid" id="ptGrid">'+g.join('')+'</div></div>'
+      +'<div class="ptleg" id="ptLeg">'+Object.keys(CAT).map(k=>'<span><i class="c-'+k+'"></i>'+CAT[k]+'</span>').join('')+'</div></div>';
+    document.body.appendChild(box);
+    box.addEventListener('click',e=>{if(e.target===box)close()});
+    box.querySelector('#ptX').onclick=close;
+    const pl=box.querySelector('#ptPlain');pl.checked=plain;
+    pl.onchange=()=>{plain=pl.checked;localStorage.setItem('chemfinal.ptplain',plain?'1':'');paintPlain()};
+    box.querySelectorAll('.ptgrid button.el').forEach(b=>b.onclick=()=>{
+      box.querySelectorAll('.el.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
+      const e=E[+b.dataset.z-1],grp=e.p[1]==='f'?'f-block':'group '+e.p[1];
+      document.getElementById('ptInfo').innerHTML='<b>'+e.n+' ('+e.s+')</b> &middot; atomic number '+e.z+' &middot; atomic mass '+e.m+' &middot; '+grp+', period '+e.p[0]+(plain?'':' &middot; '+CAT[e.c]);
+    });
+  }
+  function paintPlain(){document.getElementById('ptGrid').classList.toggle('plain',plain);document.getElementById('ptLeg').style.display=plain?'none':''}
+  let hlNow=[];
+  function open(hl){
+    if(!built)build();paintPlain();
+    const box=document.getElementById('pt');hlNow=hl||[];
+    box.querySelectorAll('.el').forEach(x=>x.classList.remove('hl','sel'));
+    hlNow.forEach(z=>{const b=box.querySelector('.el[data-z="'+z+'"]');if(b)b.classList.add('hl')});
+    document.getElementById('ptInfo').innerHTML=hlNow.length?'Glowing = in this question: <b>'+hlNow.map(z=>E[z-1].s).join(', ')+'</b>. Click any element for details.':'Click any element for details.';
+    box.classList.add('on');document.body.style.overflow='hidden';
+    const first=hlNow.length&&box.querySelector('.el[data-z="'+hlNow[0]+'"]');if(first)first.scrollIntoView({block:'nearest',inline:'center'});
+  }
+  function close(){const b=document.getElementById('pt');if(b)b.classList.remove('on');document.body.style.overflow=''}
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ptbtn');if(b){e.preventDefault();open((b.dataset.hl||'').split(',').filter(Boolean).map(Number))}});
+  /* topics where you'd actually reach for a table: isotopes, Bohr models, groups, trends, Lewis dots, formulas, names */
+  const NEED=/^(q6[347]|q7[0348]|q79|q8[23]|g-(pne|ion|trend|formula|name))/;
+  const btn=(k,html)=>NEED.test(k)?'<div><button class="ptbtn" data-hl="'+find(html).join(',')+'">&#9638; Periodic table</button></div>':'';
+  return {open,close,find,btn,E,NEED};
+})();
+window.PT=PT;
+
 /* ===================== GENERATORS ===================== */
 const SUB={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉'};
 const sub=n=>n===1?'':String(n).split('').map(c=>SUB[c]).join('');
@@ -714,7 +828,7 @@ function sgDraw(){
   box.innerHTML='<div class="gcard"><div class="tag">'+UNITS[x.u]+' &mdash; '+(sgPos+1)+' / '+sgList.length+' &nbsp;'+badge(x.id)
     +(c.n?' <span class="tiny">&nbsp;'+c.got+' got &middot; '+c.iffy+' iffy &middot; '+c.miss+' missed</span>':'')+'</div>'
     +'<div class="term"><span class="num">#'+x.n+'</span> '+esc(x.t)+(x.x?'<span class="src">'+esc(x.x)+'</span>':'')+'</div>'
-    +'<div class="gprompt">'+x.p+'</div>'+(x.fig||'')
+    +'<div class="gprompt">'+x.p+'</div>'+PT.btn(x.id,x.p)+(x.fig||'')
     +'<textarea id="sgIn" rows="3" placeholder="Answer from memory..."></textarea>'
     +'<div class="row"><button class="btn primary" id="sgRev">Reveal answer</button></div><div id="sgAns"></div></div>';
   $('sgRev').onclick=sgReveal;
@@ -769,7 +883,7 @@ function qzBuild(){
   if(!pick.length){body.innerHTML='<div class="empty">'+(u==='weak'?'No iffy or missed topics yet. Nice.':'No questions.')+'</div>';return}
   body.innerHTML=pick.map((q,i)=>{
     const opts=shuf([{l:q.right,ok:1}].concat(q.wrong.map(w=>({l:w,ok:0}))));q.opts=opts;
-    return '<div class="q" data-i="'+i+'"><div class="tag">'+(i+1)+'. '+esc(numTag(BY[q.k])+BY[q.k].t)+' &nbsp;'+badge(q.k)+'</div><h4>'+q.q+'</h4>'+(q.fig||'')
+    return '<div class="q" data-i="'+i+'"><div class="tag">'+(i+1)+'. '+esc(numTag(BY[q.k])+BY[q.k].t)+' &nbsp;'+badge(q.k)+'</div><h4>'+q.q+'</h4>'+PT.btn(q.k,q.q)+(q.fig||'')
       +opts.map((o,j)=>'<button class="opt" data-j="'+j+'">'+esc(o.l)+'</button>').join('')+'<div class="qres"></div></div>';
   }).join('')+'<div id="qzEnd"></div>';
   body.querySelectorAll('.q').forEach(qd=>{
