@@ -454,7 +454,7 @@ const MC=[
 ['q70a','Which is a property of metals?','Good conductors of heat and electricity',['Brittle and dull','Usually gases','Gain electrons to form anions'],''],
 ['q70a','Metals are found on the...','left side and middle of the periodic table',['upper right side','staircase line only','far right column only'],''],
 ['q70b','Nonmetals tend to...','gain electrons to form anions',['lose electrons to form cations','be shiny and malleable','conduct electricity well'],''],
-['q70c','Which element is a metalloid?','Silicon',['Sodium','Sulfur','Argon'],''],
+['q70c','Which of these elements is a metalloid?','Silicon',['Sodium','Sulfur','Argon'],''],
 ['q70c','Metalloids are found...','along the staircase line',['in group 1','in the middle block','in group 18'],''],
 ['q70d','The halogens are in group...','17',['1','2','18'],''],
 ['q70d','How many valence electrons do halogens have?','7',['1','2','8'],''],
@@ -468,10 +468,10 @@ const MC=[
 ['q71','Mendeleev arranged his periodic table by increasing...','atomic mass',['atomic number','number of neutrons','electronegativity'],''],
 ['q71','What made Mendeleev\'s table so convincing?','He left gaps and correctly predicted properties of undiscovered elements',['He discovered the proton','He used X-rays','He arranged elements by atomic number'],''],
 ['q72','Moseley rearranged the periodic table by increasing...','atomic number',['atomic mass','atomic radius','reactivity'],''],
-['q73a','Which element has exactly 4 electrons in its second energy level?','Carbon',['Silicon','Beryllium','Oxygen'],'Carbon = 2, 4.'],
+['q73a','Which of these elements has exactly 4 electrons in its second energy level?','Carbon',['Silicon','Beryllium','Oxygen'],'Carbon = 2, 4.'],
 ['q73b','The period 2 alkali metal is...','lithium',['sodium','beryllium','hydrogen'],''],
 ['q73c','The period 6 halogen is...','astatine',['iodine','radon','bromine'],''],
-['q73d','Which element is a liquid at room temperature?','Bromine',['Iodine','Chlorine','Sodium'],'Mercury is the other one.'],
+['q73d','Which of these elements is a liquid at room temperature?','Bromine',['Iodine','Chlorine','Sodium'],'Mercury is the other one.'],
 ['q73e','The metalloid in period 3 is...','silicon',['aluminum','phosphorus','germanium'],''],
 ['q73f','The group with a full valence shell is the...','noble gases',['halogens','alkali metals','alkaline earth metals'],''],
 ['q73g','How many unpaired electrons does oxygen have in its Lewis dot structure?','2',['6','0','4'],''],
@@ -481,10 +481,10 @@ const MC=[
 ['q76','Electronegativity measures...','how strongly an atom attracts electrons in a bond',['the size of an atom','energy to melt a substance','how many neutrons an atom has'],''],
 ['q76','The most electronegative element is...','fluorine',['francium','oxygen','helium'],''],
 ['q77','Reactivity describes...','how easily an element reacts with other substances',['how heavy an element is','how many isotopes an element has','how shiny an element is'],''],
-['q78a','Which has the largest atomic radius?','Sr',['Mg','Be','They are all equal'],'Size increases going down a group.'],
-['q78a','Which has the highest ionization energy?','Be',['Mg','Sr','They are all equal'],'IE increases going up.'],
-['q78b','Increasing electronegativity for S, O, Te is...','Te, S, O',['O, S, Te','S, O, Te','Te, O, S'],'EN increases going up.'],
-['q78b','Increasing atomic size for S, O, Te is...','O, S, Te',['Te, S, O','S, O, Te','O, Te, S'],''],
+['q78a','Out of Be, Mg, and Sr, which has the largest atomic radius?','Sr',['Mg','Be','They are all equal'],'Size increases going down a group.'],
+['q78a','Out of Be, Mg, and Sr, which has the highest ionization energy?','Be',['Mg','Sr','They are all equal'],'IE increases going up.'],
+['q78b','Put S, O, and Te in order from lowest to highest electronegativity:','Te, S, O',['O, S, Te','S, O, Te','Te, O, S'],'EN increases going up.'],
+['q78b','Put S, O, and Te in order from smallest to largest atomic size:','O, S, Te',['Te, S, O','S, O, Te','O, Te, S'],''],
 ['q78a','Going across a period from left to right, atomic radius...','decreases',['increases','stays the same','doubles'],'More protons pull electrons in tighter.'],
 ['q78a','Going down a group, ionization energy...','decreases',['increases','stays the same','doubles'],'Outer electrons are farther from the nucleus.'],
 ['q79a','How many valence electrons does aluminum have?','3',['13','2','5'],'Group 13.'],
@@ -781,7 +781,7 @@ function genTrend(){
   if(prop!=='radius'){const V=prop==='IE'?IEV:ENV,vals=els.map(e=>V[e]),ext=most?Math.max(...vals):Math.min(...vals);if(vals.filter(x=>x===ext).length>1||V[right]!==ext)return genTrend()}
   const word={radius:['largest atomic radius','smallest atomic radius'],IE:['highest ionization energy','lowest ionization energy'],EN:['highest electronegativity','lowest electronegativity']}[prop][most?0:1];
   const wrong=shuf(els.filter(x=>x!==right)).concat(['They are all the same']).slice(0,3);
-  return {k:'g-trend',q:'Which has the <b>'+word+'</b>: '+shuf(els).join(', ')+'?',right,wrong,
+  return {k:'g-trend',q:(()=>{const o=shuf(els);return 'Out of <b>'+o[0]+', '+o[1]+', and '+o[2]+'</b>, which has the <b>'+word+'</b>?'})(),right,wrong,
     why:(f.t==='group'?'Same group: going DOWN, atoms get bigger, and ionization energy and electronegativity go down.':'Same period: going RIGHT, atoms get smaller, and ionization energy and electronegativity go up.')};
 }
 const GENS=[[genMetric,8],[genSig,8],[genSFMath,6],[genSci,6],[genPNE,6],[genIonE,3],[genAvg,3],[genIon,4],[genTrend,6],[genFormula,6],[genName,5]];
