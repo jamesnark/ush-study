@@ -569,6 +569,8 @@ const PT=(function(){
       if(w0!==w&&/[a-z]{3,}/.test(w0))return;
       parts.forEach(p=>out.add(BYS[p].z));
     });
+    /* anything in bold that is a list of element symbols counts too, even I / In / As / At / He */
+    d.querySelectorAll('b').forEach(b=>{const ws=(b.textContent||'').split(/[\s,;:?!]+/).filter(w=>w&&w!=='and'&&w!=='or');if(ws.length&&ws.every(w=>BYS[w]))ws.forEach(w=>out.add(BYS[w].z))});
     return [...out];
   }
   /* ---- names-of-ions sheet (the one on the back of the class periodic table) ---- */
