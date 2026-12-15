@@ -52,6 +52,11 @@ select,.btn{background:var(--panel);border:1px solid var(--line);color:var(--ink
 .opt:hover:enabled{border-color:var(--accent)}
 .opt.right{border-color:var(--good);background:rgba(62,207,142,.12)}
 .opt.wrong{border-color:var(--bad);background:rgba(255,92,92,.12)}
+.fx{display:inline-flex;align-items:baseline;gap:2px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:10px 16px 14px;font-size:26px;font-weight:600;letter-spacing:.5px}
+.fx.right{border-color:var(--good);background:rgba(62,207,142,.12)}.fx.wrong{border-color:var(--bad);background:rgba(255,92,92,.12)}
+.fxin{width:38px;height:34px;margin:0 6px 0 1px;position:relative;top:12px;text-align:center;font-size:18px;font-weight:600;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--ink)}
+.fxin:focus{outline:none;border-color:var(--accent)}.fxin::placeholder{color:var(--dim);opacity:.45}
+.fxrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.fxnote{font-size:12px;color:var(--dim)}
 .why{margin-top:10px;font-size:13px;color:var(--dim);border-left:2px solid var(--accent);padding-left:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px 18px;margin-bottom:12px}
 .card h3{margin:0 0 10px;font-size:15px}
@@ -727,10 +732,16 @@ const MET=[['Li','lithium',1],['Na','sodium',1],['K','potassium',1],['Mg','magne
 const NON=[['F','fluoride','fluorine',1],['Cl','chloride','chlorine',1],['Br','bromide','bromine',1],['I','iodide','iodine',1],['O','oxide','oxygen',2],['S','sulfide','sulfur',2],['Se','selenide','selenium',2],['N','nitride','nitrogen',3],['P','phosphide','phosphorus',3]];
 const gcd=(a,b)=>b?gcd(b,a%b):a;
 function formula(m,n){const g=gcd(m[2],n[3]);return m[0]+sub(n[3]/g)+n[0]+sub(m[2]/g)}
+/* fill-in formula: element symbols with a subscript box after each; a blank box counts as 1 */
+function fxOf(f){
+  const m=String(f).match(/^([A-Z][a-z]?)([₀-₉]*)([A-Z][a-z]?)([₀-₉]*)$/);if(!m)return null;
+  const un=s=>s?+s.split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'.indexOf(c)).join(''):1;
+  return {els:[m[1],m[3]],n:[un(m[2]),un(m[4])]};
+}
 function genFormula(){
   const m=rnd(MET),n=rnd(NON),right=formula(m,n);
   const pool=shuf([m[0]+n[0],m[0]+sub(m[2])+n[0]+sub(n[3]),m[0]+sub(n[3])+n[0]+sub(m[2]),m[0]+sub(m[2]+1)+n[0],m[0]+n[0]+sub(n[3]+1),m[0]+sub(2)+n[0]+sub(3)]);
-  return {k:'g-formula',q:'What is the formula of the compound formed from <b>'+m[1]+' and '+n[2]+'</b>?',right,wrong:opts4(right,pool),
+  return {k:'g-formula',fx:fxOf(right),q:'What is the formula of the compound formed from <b>'+m[1]+' and '+n[2]+'</b>?',right,wrong:opts4(right,pool),
     why:m[0]+sup(m[2]>1?m[2]+'+':'+')+' and '+n[0]+sup(n[3]>1?n[3]+'-':'-')+': crisscross the charges and reduce → '+right+'.'};
 }
 function genName(){
@@ -872,7 +883,7 @@ function sgReveal(){
 }
 
 /* ===================== PRACTICE TEST ===================== */
-function bankQs(){return MC.map(m=>({k:m[0],q:esc(m[1]),right:m[2],wrong:m[3],why:m[4],fig:m[5]&&m[5].fig}))}
+function bankQs(){return MC.map(m=>({k:m[0],q:esc(m[1]),right:m[2],wrong:m[3],why:m[4],fig:m[5]&&m[5].fig,fx:/^q82/.test(m[0])?fxOf(m[2]):null}))}
 function genQs(){const out=[];GENS.forEach(([g,n])=>{for(let i=0;i<n;i++){try{const q=g();if(q&&q.wrong.length===3&&!q.wrong.includes(q.right))out.push(q)}catch(e){}}});return out}
 let qzState=null;
 function drawQZ(){
@@ -904,18 +915,43 @@ function qzBuild(){
   const body=$('qzBody');
   if(!pick.length){body.innerHTML='<div class="empty">'+(u==='weak'?'No iffy or missed topics yet. Nice.':'No questions.')+'</div>';return}
   body.innerHTML=pick.map((q,i)=>{
+    const head='<div class="q" data-i="'+i+'"><div class="tag">'+(i+1)+'. '+esc(numTag(BY[q.k])+BY[q.k].t)+' &nbsp;'+badge(q.k)+'</div><h4>'+q.q+'</h4>'+PT.btn(q.k,q.q)+(q.fig||'');
+    if(q.fx){q.opts=[];
+      return head+'<div class="fxrow"><div class="fx">'+q.fx.els.map((e,j)=>esc(e)+'<input class="fxin" data-j="'+j+'" inputmode="numeric" maxlength="2" autocomplete="off" placeholder="1" aria-label="how many '+esc(e)+'">').join('')+'</div>'
+        +'<button class="btn primary fxgo">Check</button><span class="fxnote">Blank box = 1</span></div><div class="qres"></div></div>';
+    }
     const opts=shuf([{l:q.right,ok:1}].concat(q.wrong.map(w=>({l:w,ok:0}))));q.opts=opts;
-    return '<div class="q" data-i="'+i+'"><div class="tag">'+(i+1)+'. '+esc(numTag(BY[q.k])+BY[q.k].t)+' &nbsp;'+badge(q.k)+'</div><h4>'+q.q+'</h4>'+PT.btn(q.k,q.q)+(q.fig||'')
-      +opts.map((o,j)=>'<button class="opt" data-j="'+j+'">'+esc(o.l)+'</button>').join('')+'<div class="qres"></div></div>';
+    return head+opts.map((o,j)=>'<button class="opt" data-j="'+j+'">'+esc(o.l)+'</button>').join('')+'<div class="qres"></div></div>';
   }).join('')+'<div id="qzEnd"></div>';
   body.querySelectorAll('.q').forEach(qd=>{
     const q=pick[+qd.dataset.i];
+    if(q.fx){
+      const ins=[...qd.querySelectorAll('.fxin')],go=qd.querySelector('.fxgo');
+      ins.forEach((x,j)=>x.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(j<ins.length-1&&!ins[j+1].value)ins[j+1].focus();else go.click()}});
+      go.onclick=()=>{
+        if(q.done)return;
+        const raw=ins.map(x=>x.value.trim());
+        if(raw.some(v=>v!==''&&!/^[1-9][0-9]?$/.test(v))){qd.querySelector('.fxnote').innerHTML='<span style="color:var(--bad)">Whole numbers only (or leave it blank for 1)</span>';return}
+        q.done=1;
+        const v=raw.map(s=>s===''?1:+s),ok=v.every((x,j)=>x===q.fx.n[j]);
+        const mine=q.fx.els.map((e,j)=>e+sub(v[j])).join('');
+        ins.forEach(x=>x.disabled=true);go.disabled=true;go.style.display="none";
+        qd.querySelector('.fx').classList.add(ok?'right':'wrong');
+        const sameRatio=!ok&&v[0]*q.fx.n[1]===v[1]*q.fx.n[0];
+        qd.querySelector('.fxnote').innerHTML=ok?'You wrote <b>'+esc(mine)+'</b>':'You wrote <b>'+esc(mine)+'</b> &middot; correct: <b style="color:var(--good)">'+esc(q.right)+'</b>'+(sameRatio?' (right ratio, but reduce it)':'');
+        fxFinish(ok,mine);
+      };
+      return;
+    }
     qd.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
       if(q.done)return;q.done=1;
       const o=q.opts[+b.dataset.j],ok=!!o.ok;
       qd.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(q.opts[j].ok)x.classList.add('right')});
       if(!ok)b.classList.add('wrong');
-      q.entry=record(q.k,'test',strip(q.q),o.l,ok?'got':'miss');
+      fxFinish(ok,o.l);
+    });
+    function fxFinish(ok,label){
+      q.entry=record(q.k,'test',strip(q.q),label,ok?'got':'miss');
       qzState.dn++;if(ok)qzState.sc++;
       $('qzSc').textContent=qzState.sc+' / '+qzState.qs.length;
       const res=qd.querySelector('.qres');
@@ -931,7 +967,7 @@ function qzBuild(){
         $('qzEnd').innerHTML='<div class="card"><h3>'+qzState.sc+' / '+qzState.qs.length+' ('+pct+'%)</h3>'+(missed.length?'<p>Work on: '+missed.map(esc).join(' &middot; ')+'</p>':'<p>Perfect run.</p>')+'<button class="btn primary" id="qzAgain">New test</button></div>';
         $('qzAgain').onclick=()=>{qzBuild();window.scrollTo(0,0)};
       }
-    });
+    }
   });
 }
 
