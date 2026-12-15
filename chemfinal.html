@@ -111,7 +111,17 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent)}
 .gcard .ptbtn{margin:-2px 0 12px}
 #pt{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);display:none;align-items:flex-start;justify-content:center;padding:calc(14px + env(safe-area-inset-top)) 10px 14px;overflow:auto}
 #pt.on{display:flex}
-.ptbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;max-width:1120px;width:100%;margin:auto 0}
+.ptbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;max-width:1560px;width:100%;margin:auto 0}
+.ptbody{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.ptmain{flex:1 1 760px;min-width:0}
+.ptside{flex:0 1 400px;min-width:280px;margin:0 auto;max-height:78vh;overflow:auto;padding-right:4px}
+.ptside h4{margin:0 0 6px;font-size:13.5px}
+.ptside h5{margin:10px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--accent)}
+.ptside table{margin:0;font-size:12px}
+.ptside td{padding:3px 7px;border-color:var(--line)}
+.ptside td:first-child{white-space:nowrap;font-weight:600;color:var(--ink);width:1%}
+.ptside td:nth-child(3){white-space:nowrap;font-weight:600;color:var(--ink);width:1%;border-left:2px solid var(--line)}
+.ptside .rule{font-size:11.5px;color:var(--dim);margin:4px 0 0;line-height:1.45}
 .pthead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .pthead h3{margin:0 auto 0 0;font-size:15px}
 .ptinfo{font-size:13px;color:#cdd4e0;min-height:20px;margin-bottom:8px}
@@ -546,6 +556,17 @@ const PT=(function(){
     });
     return [...out];
   }
+  /* ---- names-of-ions sheet (the one on the back of the class periodic table) ---- */
+  const tbl2=rows=>{let h='<table>';for(let i=0;i<rows.length;i+=2){const a=rows[i],b=rows[i+1]||['',''];h+='<tr><td>'+a[0]+'</td><td>'+a[1]+'</td><td>'+b[0]+'</td><td>'+b[1]+'</td></tr>'}return h+'</table>'};
+  const IONS='<h4>Names of ions</h4>'
+   +'<h5>Cations with one charge (no Roman numeral)</h5>'+tbl2([['Li⁺','lithium'],['Be²⁺','beryllium'],['Na⁺','sodium'],['Mg²⁺','magnesium'],['K⁺','potassium'],['Ca²⁺','calcium'],['Rb⁺','rubidium'],['Sr²⁺','strontium'],['Cs⁺','cesium'],['Ba²⁺','barium'],['Ag⁺','silver'],['Zn²⁺','zinc'],['Al³⁺','aluminum'],['Cd²⁺','cadmium'],['H⁺','hydrogen'],['NH₄⁺','ammonium']])
+   +'<p class="rule">Group 1 = +1, group 2 = +2, Al = +3. Name = just the metal.</p>'
+   +'<h5>Multivalent metals (use a Roman numeral)</h5>'+tbl2([['Fe²⁺','iron(II)'],['Fe³⁺','iron(III)'],['Cu⁺','copper(I)'],['Cu²⁺','copper(II)'],['Pb²⁺','lead(II)'],['Pb⁴⁺','lead(IV)'],['Sn²⁺','tin(II)'],['Sn⁴⁺','tin(IV)'],['Co²⁺','cobalt(II)'],['Co³⁺','cobalt(III)'],['Cr²⁺','chromium(II)'],['Cr³⁺','chromium(III)'],['Mn²⁺','manganese(II)'],['Mn⁴⁺','manganese(IV)'],['Hg₂²⁺','mercury(I)'],['Hg²⁺','mercury(II)'],['Ni²⁺','nickel(II)'],['Au³⁺','gold(III)']])
+   +'<p class="rule">Roman numeral = the metal&rsquo;s charge. Work it out from the anion: Pb(SO₄)₂ has 2 &times; (2&minus;) = 4&minus;, so it&rsquo;s lead(IV).</p>'
+   +'<h5>Monatomic anions (-ide)</h5>'+tbl2([['F⁻','fluoride'],['O²⁻','oxide'],['Cl⁻','chloride'],['S²⁻','sulfide'],['Br⁻','bromide'],['Se²⁻','selenide'],['I⁻','iodide'],['N³⁻','nitride'],['H⁻','hydride'],['P³⁻','phosphide']])
+   +'<p class="rule">Group 17 = &minus;1, group 16 = &minus;2, group 15 = &minus;3.</p>'
+   +'<h5>Polyatomic anions</h5>'+tbl2([['OH⁻','hydroxide'],['CO₃²⁻','carbonate'],['NO₃⁻','nitrate'],['HCO₃⁻','hydrogen carbonate (bicarbonate)'],['NO₂⁻','nitrite'],['SO₄²⁻','sulfate'],['C₂H₃O₂⁻','acetate'],['SO₃²⁻','sulfite'],['CN⁻','cyanide'],['HSO₄⁻','hydrogen sulfate'],['MnO₄⁻','permanganate'],['CrO₄²⁻','chromate'],['ClO₄⁻','perchlorate'],['Cr₂O₇²⁻','dichromate'],['ClO₃⁻','chlorate'],['O₂²⁻','peroxide'],['ClO₂⁻','chlorite'],['PO₄³⁻','phosphate'],['ClO⁻','hypochlorite'],['HPO₄²⁻','hydrogen phosphate'],['SCN⁻','thiocyanate'],['H₂PO₄⁻','dihydrogen phosphate']])
+   +'<p class="rule">-ate = more oxygen, -ite = one less. Need 2+ of a polyatomic ion? Use parentheses: Ca(NO₃)₂.</p>';
   let built=false,plain=localStorage.getItem('chemfinal.ptplain')==='1';
   function build(){
     built=true;const g=[];
@@ -559,8 +580,9 @@ const PT=(function(){
     box.innerHTML='<div class="ptbox" role="dialog" aria-label="Periodic table"><div class="pthead"><h3>Periodic table</h3>'
       +'<label class="tiny"><input type="checkbox" id="ptPlain" style="width:auto;margin-right:5px">plain (like the test copy)</label>'
       +'<button class="btn sm" id="ptX">Close &times;</button></div>'
-      +'<div class="ptinfo" id="ptInfo"></div><div class="ptscroll"><div class="ptgrid" id="ptGrid">'+g.join('')+'</div></div>'
-      +'<div class="ptleg" id="ptLeg">'+Object.keys(CAT).map(k=>'<span><i class="c-'+k+'"></i>'+CAT[k]+'</span>').join('')+'</div></div>';
+      +'<div class="ptbody"><div class="ptmain"><div class="ptinfo" id="ptInfo"></div><div class="ptscroll"><div class="ptgrid" id="ptGrid">'+g.join('')+'</div></div>'
+      +'<div class="ptleg" id="ptLeg">'+Object.keys(CAT).map(k=>'<span><i class="c-'+k+'"></i>'+CAT[k]+'</span>').join('')+'</div></div>'
+      +'<div class="ptside">'+IONS+'</div></div></div>';
     document.body.appendChild(box);
     box.addEventListener('click',e=>{if(e.target===box)close()});
     box.querySelector('#ptX').onclick=close;
