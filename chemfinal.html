@@ -297,12 +297,12 @@ const conv=[['a','0.0634 L','mL','<b>63.4 mL</b>','1 L = 1000 mL, so ×1000 (mov
  ['b','2691 g','Mg','<b>0.002691 Mg</b> (2.691 × 10⁻³ Mg)','1 Mg (megagram) = 1,000,000 g, so ÷10⁶ (6 left).'],
  ['c','1.15 µm','m','<b>0.00000115 m</b> (1.15 × 10⁻⁶ m)','1 µm = 10⁻⁶ m (6 left).'],
  ['d','0.00337 mg','cg','<b>0.000337 cg</b> (3.37 × 10⁻⁴ cg)','1 cg = 10 mg, so ÷10 (1 left). Milli → centi is one step bigger.'],
- ['e','7.3 km','cm','<b>730,000 cm</b> (7.3 × 10⁵ cm)','1 km = 1000 m and 1 m = 100 cm, so ×100,000 (5 right).'],
+ ['e','7.3 km','cm','<b>730,000 cm</b> (7.3 × 10⁵ cm)','Go through the base unit (m). km → m is 3 jumps, then m → cm is 2 jumps more. 3 + 2 = 5 jumps, so ×100,000 (decimal 5 places right).'],
  ['f','50.4 ms','s','<b>0.0504 s</b>','1 s = 1000 ms, so ÷1000 (3 left).'],
  ['g','9999 km','m','<b>9,999,000 m</b> (9.999 × 10⁶ m)','×1000 (3 right).'],
  ['h','110 ms','µs','<b>110,000 µs</b> (1.10 × 10⁵ µs)','1 ms = 1000 µs, so ×1000 (3 right).'],
  ['i','804,217 kg','g','<b>804,217,000 g</b> (8.04217 × 10⁸ g)','×1000 (3 right).'],
- ['j','0.000556 ML','cL','<b>55,600 cL</b> (5.56 × 10⁴ cL)','1 ML = 10⁶ L and 1 L = 100 cL, so ×10⁸ (8 right).']];
+ ['j','0.000556 ML','cL','<b>55,600 cL</b> (5.56 × 10⁴ cL)','Go through the base unit (L). ML → L is 6 jumps, then L → cL is 2 jumps more. 6 + 2 = 8 jumps, so ×10⁸ (decimal 8 places right).']];
 conv.forEach(c=>I(2,'17'+c[0],'Metric conversion '+c[0],'Convert: <b>'+c[1]+' = ______ '+c[2]+'</b>',c[3]+'. '+c[4]));
 const sf=[['18','78,000',2,'Trailing zeros with no decimal point are not significant.'],['19','0.1170',4,'Leading zeros never count; the trailing zero after the decimal counts.'],['20','3,003',4,'Zeros sandwiched between nonzero digits (captive) count.'],['21','80',1,'Trailing zero, no decimal point: not significant.'],['22','0.000470',3,'Leading zeros don\'t count; the final zero after the decimal does (4, 7, 0).'],['23','8.040 × 10⁻⁷',4,'Only look at the number in front: 8.040 has 4.'],['24','1.0 × 10¹⁰',2,'1.0 has 2.'],['25','0.450',3,'4, 5, and the trailing zero after the decimal.']];
 sf.forEach(s=>I(2,s[0],'Sig figs: '+s[1],'How many significant figures are in <b>'+s[1]+'</b>?','<b>'+s[2]+'</b>. '+s[3]));
@@ -653,6 +653,17 @@ function nice(mStr,e){/* plain if reasonable, otherwise scientific */
 function opts4(right,pool){const w=[];pool.forEach(p=>{if(p!==right&&!w.includes(p))w.push(p)});return w.slice(0,3)}
 const PFX=[['M',6],['k',3],['',0],['d',-1],['c',-2],['m',-3],['µ',-6]];
 const UNIT=['g','L','m','s'];
+/* explanation for a metric conversion; if it crosses the base unit, break it into the two legs */
+function metricWhy(f,t,u){
+  const n=Math.abs(f[1]-t[1]),dir=f[1]>t[1]?'right':'left',pl=x=>x+' jump'+(x===1?'':'s');
+  const rule=f[1]>t[1]?'bigger unit → smaller unit = bigger number':'smaller unit → bigger unit = smaller number';
+  if(f[1]*t[1]<0){
+    const a=Math.abs(f[1]),b=Math.abs(t[1]);
+    return 'Go through the base unit ('+u+'). '+f[0]+u+' → '+u+' is '+pl(a)+', then '+u+' → '+t[0]+u+' is '+pl(b)+' more. '
+      +a+' + '+b+' = '+(a+b)+' jumps, so move the decimal '+(a+b)+' places '+dir+' ('+rule+').';
+  }
+  return '1 '+(f[0]||'')+u+' = 10'+sup(f[1]-t[1])+' '+t[0]+u+', so move the decimal '+pl(n).replace('jump','place')+' '+dir+' ('+rule+').';
+}
 function genMetric(){
   const u=rnd(UNIT);let f,t;do{f=rnd(PFX);t=rnd(PFX)}while(f===t||Math.abs(f[1]-t[1])>9||(u==='s'&&!['k','','m','µ'].includes(f[0])+!['k','','m','µ'].includes(t[0])));
   const m=rnd(['2.5','4.71','6.3','8.05','1.92','3.4','7.15','5.8','9.6','2.07']),k=ri(-2,2);
@@ -660,7 +671,7 @@ function genMetric(){
   const right=nice(m,E);
   const wr=opts4(right,shuf([nice(m,E+1),nice(m,E-1),nice(m,k+t[1]-f[1]),nice(m,E+2),nice(m,E-2),nice(m,E+3)]));
   return {k:'g-metric',q:'Convert <b>'+given+' '+f[0]+u+'</b> to <b>'+t[0]+u+'</b>.',right:right+' '+t[0]+u,wrong:wr.map(x=>x+' '+t[0]+u),
-    why:'1 '+(f[0]||'')+u+' = 10'+sup(f[1]-t[1])+' '+t[0]+u+', so move the decimal '+Math.abs(f[1]-t[1])+' place'+(Math.abs(f[1]-t[1])===1?'':'s')+' '+(f[1]>t[1]?'right (bigger unit → smaller unit = bigger number)':'left (smaller unit → bigger unit = smaller number)')+'.'};
+    why:metricWhy(f,t,u)};
 }
 function sigCount(s){
   s=s.replace(/,/g,'');if(s.includes('×'))s=s.split('×')[0].trim();
