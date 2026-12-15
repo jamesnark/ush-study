@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T11:35:06.267Z",
+ "generated": "2026-12-15T21:31:40.232Z",
  "classes": [
   {
    "id": "ODcxNTkwNTk0NjI5",
@@ -149,6 +149,14 @@
   },
   {
    "id": "c1",
+   "cls": "Spanish II",
+   "title": "EXAMEN FINAL / FINAL EXAM",
+   "due": "2026-12-17T23:59",
+   "status": "assigned",
+   "kind": "test"
+  },
+  {
+   "id": "c2",
    "cls": "US History",
    "title": "Semester 1 Final",
    "due": "2026-12-18T12:00",
@@ -156,7 +164,15 @@
    "kind": "test"
   },
   {
-   "id": "c2",
+   "id": "c3",
+   "cls": "English 10",
+   "title": "Bring Your Copy of The Things They Carried to Class!",
+   "due": "2027-01-06T23:59",
+   "status": "assigned",
+   "kind": "worksheet"
+  },
+  {
+   "id": "c4",
    "cls": "English 10",
    "title": "Membean and Grammar Flip",
    "due": "2028-08-02T23:59",
@@ -164,7 +180,7 @@
    "kind": "drill"
   },
   {
-   "id": "c3",
+   "id": "c5",
    "cls": "Spanish II",
    "title": "Welcome Survey",
    "due": null,
@@ -172,7 +188,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c4",
+   "id": "c6",
    "cls": "English 10",
    "title": "Read, highlight, and annotate the assigned paragraphs in the essays by Emerson and Thoreau",
    "due": null,
@@ -180,7 +196,7 @@
    "kind": "reading"
   },
   {
-   "id": "c5",
+   "id": "c7",
    "cls": "Algebra II",
    "title": "Match My Parabola",
    "due": null,
@@ -188,7 +204,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c6",
+   "id": "c8",
    "cls": "English 10",
    "title": "Harlem Renaissance Escape Room",
    "due": null,
@@ -196,7 +212,7 @@
    "kind": "worksheet"
   },
   {
-   "id": "c7",
+   "id": "c9",
    "cls": "English 10",
    "title": "In-Class Essay (TYPE HERE)",
    "due": null,
@@ -229,14 +245,14 @@
   {
    "cls": "AP CSP",
    "letter": "A",
-   "pct": 93,
+   "pct": 93.4,
    "frn": "00450940",
    "scale": "percent"
   },
   {
    "cls": "Algebra II",
    "letter": "A-",
-   "pct": 3.3,
+   "pct": 3.4,
    "frn": "00447213",
    "scale": "points"
   },
@@ -402,19 +418,6 @@
   {
    "id": "p11",
    "cls": "US History",
-   "title": "Unit 5 Study Guide",
-   "cat": "Participation",
-   "due": "2026-12-11",
-   "score": null,
-   "possible": 10,
-   "pct": null,
-   "flag": false,
-   "late": false,
-   "bucket": "ungraded"
-  },
-  {
-   "id": "p12",
-   "cls": "US History",
    "title": "Gettysburg Address Analysis",
    "cat": "Formative",
    "due": "2026-11-17",
@@ -426,7 +429,7 @@
    "bucket": "lowscore"
   },
   {
-   "id": "p13",
+   "id": "p12",
    "cls": "US History",
    "title": "50 States Pre-Test",
    "cat": "Participation",
@@ -439,7 +442,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p14",
+   "id": "p13",
    "cls": "US History",
    "title": "Museum of Me",
    "cat": "Participation",
@@ -452,7 +455,72 @@
    "bucket": "ungraded"
   },
   {
+   "id": "p14",
+   "cls": "AP CSP",
+   "title": "deltamath - robot problems",
+   "cat": "Homework",
+   "due": "2026-12-11",
+   "score": 20,
+   "possible": 20,
+   "pct": 100,
+   "flag": true,
+   "late": false,
+   "bucket": "falseflag"
+  },
+  {
    "id": "p15",
+   "cls": "AP CSP",
+   "title": "deltmath - procedures and parameters",
+   "cat": "Homework",
+   "due": "2026-12-08",
+   "score": 20,
+   "possible": 20,
+   "pct": 100,
+   "flag": true,
+   "late": false,
+   "bucket": "falseflag"
+  },
+  {
+   "id": "p16",
+   "cls": "AP CSP",
+   "title": "Deltamath - repeat until loops",
+   "cat": "Homework",
+   "due": "2026-12-07",
+   "score": 20,
+   "possible": 20,
+   "pct": 100,
+   "flag": true,
+   "late": false,
+   "bucket": "falseflag"
+  },
+  {
+   "id": "p17",
+   "cls": "AP CSP",
+   "title": "deltmath - more loops",
+   "cat": "Homework",
+   "due": "2026-12-07",
+   "score": 20,
+   "possible": 20,
+   "pct": 100,
+   "flag": true,
+   "late": false,
+   "bucket": "falseflag"
+  },
+  {
+   "id": "p18",
+   "cls": "AP CSP",
+   "title": "CB quiz - mathematical expressions",
+   "cat": "Homework",
+   "due": "2026-12-03",
+   "score": 30,
+   "possible": 30,
+   "pct": 100,
+   "flag": true,
+   "late": false,
+   "bucket": "falseflag"
+  },
+  {
+   "id": "p19",
    "cls": "AP CSP",
    "title": "Deltamath setting variable values",
    "cat": "Homework",
@@ -465,7 +533,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p16",
+   "id": "p20",
    "cls": "AP CSP",
    "title": "functions practice",
    "cat": "Homework",
@@ -478,7 +546,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p17",
+   "id": "p21",
    "cls": "AP CSP",
    "title": "functions explore and investigate",
    "cat": "Homework",
@@ -491,7 +559,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p18",
+   "id": "p22",
    "cls": "AP CSP",
    "title": "Conditionals make",
    "cat": "Homework",
@@ -504,7 +572,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p19",
+   "id": "p23",
    "cls": "AP CSP",
    "title": "Conditionals practice",
    "cat": "Homework",
@@ -517,7 +585,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p20",
+   "id": "p24",
    "cls": "AP CSP",
    "title": "Conditionals explore and investigate",
    "cat": "Homework",
@@ -530,7 +598,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p21",
+   "id": "p25",
    "cls": "AP CSP",
    "title": "variables make",
    "cat": "Homework",
@@ -543,7 +611,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p22",
+   "id": "p26",
    "cls": "AP CSP",
    "title": "variables practice",
    "cat": "Homework",
@@ -556,7 +624,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p23",
+   "id": "p27",
    "cls": "AP CSP",
    "title": "v, c and f.  bubbles 1 and 2",
    "cat": "Homework",
@@ -569,7 +637,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p24",
+   "id": "p28",
    "cls": "AP CSP",
    "title": "lesson 6 - debugging",
    "cat": "Homework",
@@ -582,7 +650,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p25",
+   "id": "p29",
    "cls": "AP CSP",
    "title": "lesson 5 - intro to programming",
    "cat": "Homework",
@@ -595,7 +663,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p26",
+   "id": "p30",
    "cls": "AP CSP",
    "title": "lesson 3 - build your screens",
    "cat": "Homework",
@@ -608,7 +676,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p27",
+   "id": "p31",
    "cls": "AP CSP",
    "title": "built screens in lesson 3 ",
    "cat": "Homework",
@@ -621,7 +689,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p28",
+   "id": "p32",
    "cls": "AP CSP",
    "title": "completed app design packet with partner",
    "cat": "Homework",
@@ -634,7 +702,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p29",
+   "id": "p33",
    "cls": "AP CSP",
    "title": "intro to design mode ",
    "cat": "Homework",
@@ -647,7 +715,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p30",
+   "id": "p34",
    "cls": "AP CSP",
    "title": "Unit 3 - lesson 1 bubbles  intro to App design",
    "cat": "Homework",
@@ -660,7 +728,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p31",
+   "id": "p35",
    "cls": "AP CSP",
    "title": "Khan - The Internet",
    "cat": "Homework",
@@ -673,7 +741,7 @@
    "bucket": "zero"
   },
   {
-   "id": "p32",
+   "id": "p36",
    "cls": "AP CSP",
    "title": "Internet dilemmas",
    "cat": "Homework",
@@ -686,7 +754,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p33",
+   "id": "p37",
    "cls": "AP CSP",
    "title": "Video and Video notes",
    "cat": "Homework",
@@ -699,7 +767,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p34",
+   "id": "p38",
    "cls": "AP CSP",
    "title": "packets activity guide",
    "cat": "Homework",
@@ -712,7 +780,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p35",
+   "id": "p39",
    "cls": "AP CSP",
    "title": "code.org lesson 4 (routers) last 2 bubbles done",
    "cat": "Homework",
@@ -725,7 +793,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p36",
+   "id": "p40",
    "cls": "AP CSP",
    "title": "code.org lesson 3 bubbles - addressing",
    "cat": "Homework",
@@ -738,7 +806,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p37",
+   "id": "p41",
    "cls": "AP CSP",
    "title": " understanding question on building a network",
    "cat": "Homework",
@@ -751,7 +819,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p38",
+   "id": "p42",
    "cls": "AP CSP",
    "title": "Khan - lossy compression",
    "cat": "Homework",
@@ -764,7 +832,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p39",
+   "id": "p43",
    "cls": "AP CSP",
    "title": "Digital actors - with article annotated in Kami",
    "cat": "Homework",
@@ -777,7 +845,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p40",
+   "id": "p44",
    "cls": "AP CSP",
    "title": "Khan - lossless",
    "cat": "Homework",
@@ -790,7 +858,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p41",
+   "id": "p45",
    "cls": "AP CSP",
    "title": "lossy compression in code.org",
    "cat": "Homework",
@@ -803,7 +871,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p42",
+   "id": "p46",
    "cls": "AP CSP",
    "title": "CB quiz - data compression quiz",
    "cat": "Homework",
@@ -816,7 +884,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p43",
+   "id": "p47",
    "cls": "AP CSP",
    "title": "lossless compression",
    "cat": "Homework",
@@ -829,7 +897,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p44",
+   "id": "p48",
    "cls": "AP CSP",
    "title": "code.org color images",
    "cat": "Homework",
@@ -842,7 +910,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p45",
+   "id": "p49",
    "cls": "AP CSP",
    "title": "2.2 daily video 1",
    "cat": "Homework",
@@ -855,7 +923,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p46",
+   "id": "p50",
    "cls": "AP CSP",
    "title": "code.org-  1.5 overflow and rounding bubbles done",
    "cat": "Homework",
@@ -868,7 +936,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p47",
+   "id": "p51",
    "cls": "AP CSP",
    "title": "binary worksheet ",
    "cat": "Homework",
@@ -881,7 +949,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p48",
+   "id": "p52",
    "cls": "Algebra II",
    "title": "Ch. 3 Test",
    "cat": "Standards",
@@ -894,7 +962,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p49",
+   "id": "p53",
    "cls": "Algebra II",
    "title": "Ch. 3 Quiz #2",
    "cat": "Standards",
@@ -907,7 +975,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p50",
+   "id": "p54",
    "cls": "Algebra II",
    "title": "Ch. 3 Quiz #1",
    "cat": "Standards",
@@ -920,7 +988,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p51",
+   "id": "p55",
    "cls": "Algebra II",
    "title": "Ch. 2 Test",
    "cat": "Standards",
@@ -933,7 +1001,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p52",
+   "id": "p56",
    "cls": "Algebra II",
    "title": "Ch. 2 Quiz #1",
    "cat": "Standards",
@@ -946,7 +1014,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p53",
+   "id": "p57",
    "cls": "Algebra II",
    "title": "Ch. 1 Test",
    "cat": "Standards",
@@ -959,7 +1027,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p54",
+   "id": "p58",
    "cls": "Algebra II",
    "title": "Ch. 1 Quiz",
    "cat": "Standards",
@@ -972,7 +1040,7 @@
    "bucket": "ungraded"
   },
   {
-   "id": "p55",
+   "id": "p59",
    "cls": "Religion",
    "title": "Beatitudes Video Questions",
    "cat": "Classwork",
@@ -985,7 +1053,7 @@
    "bucket": "zero"
   },
   {
-   "id": "p56",
+   "id": "p60",
    "cls": "English 10",
    "title": "Cycle 9 Membean",
    "cat": "Membean/GrammarFlip",
@@ -998,7 +1066,7 @@
    "bucket": "falseflag"
   },
   {
-   "id": "p57",
+   "id": "p61",
    "cls": "English 10",
    "title": "TGG Ch. 4-6 Quiz",
    "cat": "Summative",
@@ -1011,7 +1079,7 @@
    "bucket": "lowscore"
   },
   {
-   "id": "p58",
+   "id": "p62",
    "cls": "English 10",
    "title": "GG Ch.1 annotations",
    "cat": "Formative",
@@ -1024,7 +1092,7 @@
    "bucket": "lowscore"
   },
   {
-   "id": "p59",
+   "id": "p63",
    "cls": "English 10",
    "title": "Book Check--GG",
    "cat": "Formative",
@@ -1037,7 +1105,7 @@
    "bucket": "zero"
   },
   {
-   "id": "p60",
+   "id": "p64",
    "cls": "English 10",
    "title": "SR Annotations",
    "cat": "Formative",
@@ -1050,7 +1118,7 @@
    "bucket": "lowscore"
   }
  ],
- "psGenerated": "2026-12-15T11:35:06.267Z",
+ "psGenerated": "2026-12-15T21:31:40.232Z",
  "trainers": [
   {
    "cls": "Chemistry",
