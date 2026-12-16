@@ -72,7 +72,7 @@ th{color:var(--dim);font-weight:500;font-size:12px}
 </head>
 <body>
 <header>
-<a class="back" href="./">&larr; Study Hub</a>
+<a class="back" href="https://jamesnark.github.io/ush-study/">&larr; Study Hub</a>
 <h1>Spanish II &middot; Semester 1 Final</h1>
 <div class="sub">Sra. Dishong / Sra. Anker &middot; Thu Dec 17 &middot; 100 pts &middot; spelling and accents count</div>
 <nav id="nav">
@@ -253,7 +253,7 @@ const pret=(v,i)=>base(v)+PRET[cls(v)][i];
 let uid=0;const nid=p=>p+'|'+(++uid)+'|'+Date.now();
 const ALLV=[];VOC.forEach(s=>s.items.forEach(it=>ALLV.push({k:s.k,s:s.s,es:it[0],en:it[1],pos:it[2],acc:it[3],note:it[4],core:it[5]})));
 function vAcc(w){const out=new Set(w.acc||[]);const m=w.es.match(/^(.*?)\s*\((.*)\)$/);
- if(m){out.add(m[1]);out.add(m[2].startsWith(m[1])?m[2]:m[1]+' '+m[2])}else if(/\/a$/.test(w.es)){out.add(w.es.replace('/a',''))}else out.add(w.es);return [...out]}
+ if(m){out.add(m[1]);out.add(m[2].startsWith(m[1])?m[2]:m[1]+' '+m[2])}else if(/\/a$/.test(w.es)){out.add(w.es.replace('/a',''));out.add(w.es.replace(/o\/a$/,'a'));out.add(w.es)}else out.add(w.es);return [...out]}
 function qVocType(w){return{id:'v|'+w.es,topic:'voc',type:'type',p:'<b>'+esc(w.en)+'</b><span class="hint">'+esc(w.s)+(w.pos==='n'?' &middot; include el / la':'')+'</span>',
  acc:vAcc(w),show:w.es,art:w.pos==='n',why:w.note?esc(w.note):''}}
 function qVocMC(w){const pool=ALLV.filter(x=>x.k===w.k&&x.en!==w.en);const d=shuf(pool).slice(0,3).map(x=>esc(x.en));
