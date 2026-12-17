@@ -43,7 +43,11 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent)}
 .ic{width:5in;height:3in;background:#fbfaf4;color:#1b2a4a;border-radius:4px;position:relative;overflow:hidden;
  box-shadow:0 2px 10px rgba(0,0,0,.4);padding:.12in .14in;font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;line-height:1.18}
 .ic:before{content:"";position:absolute;left:0;right:0;top:.42in;border-top:1px solid #e39a9a}
-#icB:before{display:none}
+#icB:before,#fcIcB:before{display:none}
+.ic .uh{font-weight:700;text-decoration:underline;margin:.04in 0 .01in}
+.ic .uh:first-child{margin-top:0}
+.ic .up{margin:0 0 .02in}
+#fcIcF .nm{font-size:14px;height:.32in;line-height:.32in;margin:0 0 .1in;overflow:hidden}.ic .up b.sep{font-weight:400;color:#7a86a8}
 .ic .lbl{position:absolute;right:6px;bottom:3px;font:9px -apple-system,sans-serif;color:#aaa}
 .ic .nm{font-weight:700;margin-bottom:.06in}
 .ic .ln{margin:0 0 .02in}
@@ -58,6 +62,9 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent)}
  body{background:#fff}
  header,main>section:not(#nc),#nc>*:not(.cards),.noprint{display:none!important}
  #nc{display:block!important}
+ body.pfc #nc{display:none!important}
+ body.pfc main>section#fc{display:block!important}
+ body.pfc #fc>*:not(.cards){display:none!important}
  .cards{display:block;margin:0}
  .ic{box-shadow:none;border-radius:0;page-break-after:always;margin:0}
  @page{size:5in 3in;margin:0}
@@ -101,7 +108,12 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent)}
 <section class="view" id="nc"></section>
 <section class="view" id="fc">
 <div class="note">The whole study guide on one card, in time order by unit. Copy it by hand (Wolf: one 3x5 card, both sides, handwritten, your name on it). About 650 words, so write small. If you run out of room, cut the colonization motives and the Loyalist/Patriot line first. Keep the map letters and the battle order.</div>
-<div class="row noprint"><button class="btn" id="fcCopy">Copy as text</button><span class="tiny" id="fcMsg"></span></div>
+<div class="card noprint"><h3>Card preview (real 3x5 size when printed)</h3><p class="tiny">Same handwritten-style preview as the Notecard tab. Text is shrunk until it fits, so the size tells you how small you'll have to write. The full text is below.</p>
+<div class="row"><button class="btn" id="fcCopy">Copy as text</button><button class="btn" id="fcPrint">Print at real size</button><span class="tiny" id="fcMsg"></span></div><div class="tiny" id="fcFit"></div></div>
+<div class="cards"><div class="ic" id="fcIcF"><div class="lns"></div><span class="lbl">FRONT</span></div><div class="ic" id="fcIcB"><div class="lns"></div><span class="lbl">BACK</span></div></div>
+<h3 style="margin:22px 0 8px">Full text</h3>
+<div id="fcTxt"></div>
+<div id="fcSrc" style="display:none">
 <div class="card fc" id="fcFront"><h3>FRONT</h3><p><b>James Narkiewicz</b></p>
 <h4>UNIT 1: COLONIZATION</h4><ul>
 <li><b>Why colonize:</b> religious freedom, land/opportunity (overpopulation; primogeniture = younger sons inherit nothing), wealth/trade (NW Passage), safe seas after Spanish Armada beaten</li>
@@ -172,6 +184,7 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent)}
 <li><b>Comp. of 1877:</b> Hayes becomes president IF federal troops leave South &rarr; Reconstruction ends</li>
 <li><b>Success:</b> 13/14/15th, schools, Black officeholders. <b>Failure:</b> no land, sharecropping, KKK/Black Codes, lost the vote, troops pulled</li>
 </ul></div>
+</div>
 </section>
 <section class="view" id="pr"></section>
 <section class="view" id="key"></section>
@@ -999,8 +1012,37 @@ document.addEventListener('keydown',e=>{
 
 /* ===================== FULL CARD ===================== */
 function drawFC(){
-  $("fcCopy").onclick=()=>{const txt=["fcFront","fcBack"].map(id=>{const el=$(id);return Array.from(el.querySelectorAll("h3,p,h4,li")).map(n=>(n.tagName==="LI"?"- ":n.tagName==="H4"?"\n":"")+n.textContent.trim()).join("\n")}).join("\n\n");
-    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>$("fcMsg").textContent="copied",()=>prompt("Copy this:",txt))};
+  if($("fc").dataset.built)return;$("fc").dataset.built=1;
+  /* source = the hidden static lists; split into front/back so both sides come out the same size */
+  const seq=[];let unit="";
+  ["fcFront","fcBack"].forEach(src=>$(src).querySelectorAll("p,h4,li").forEach(n=>{
+    if(n.tagName==="P")seq.push({t:"nm",h:n.innerHTML});
+    else if(n.tagName==="H4"){unit=n.innerHTML;seq.push({t:"uh",h:unit})}
+    else seq.push({t:"ln",h:n.innerHTML,u:unit})}));
+  const groups=items=>{const g=[];items.forEach((it,i)=>{
+      if(it.t==="nm")g.push({nm:it.h});
+      else if(it.t==="uh")g.push({u:it.h,ls:[]});
+      else{let last=g[g.length-1];if(!last||last.nm!=null){last={u:it.u+" (cont.)",ls:[]};g.push(last)}last.ls.push(it.h)}});return g};
+  const cardHTML=items=>groups(items).map(x=>x.nm!=null?"<div class=\"nm\">"+x.nm+"</div>":"<div class=\"uh\">"+x.u+"</div><div class=\"up\">"+x.ls.join(" <b class=\"sep\">&middot;</b> ")+"</div>").join("");
+  const fitFs=el=>{let lo=2,hi=16;for(let i=0;i<9;i++){const m=(lo+hi)/2;el.style.fontSize=m+"px";if(el.scrollHeight>el.clientHeight+1)hi=m;else lo=m}el.style.fontSize=lo+"px";return lo};
+  const F=$("fcIcF"),B=$("fcIcB"),FL=F.querySelector(".lns"),BL=B.querySelector(".lns");
+  let best=null;
+  for(let k=Math.floor(seq.length*.35);k<Math.ceil(seq.length*.7);k++){
+    if(seq[k-1].t==="uh")continue;
+    FL.innerHTML=cardHTML(seq.slice(0,k));BL.innerHTML=cardHTML(seq.slice(k));
+    const m=Math.min(fitFs(F),fitFs(B));if(!best||m>best.m)best={k,m};
+  }
+  const front=seq.slice(0,best.k),back=seq.slice(best.k);
+  FL.innerHTML=cardHTML(front);BL.innerHTML=cardHTML(back);
+  F.style.fontSize=B.style.fontSize=best.m+"px";
+  const pt=best.m*.75;
+  $("fcFit").innerHTML="Fits at about <b style=\"color:var(--ink)\">"+pt.toFixed(1)+" pt</b> text. "+(pt>=6.5?"Small but doable if you write neatly.":pt>=5?"Very small; you'll need tiny handwriting.":"Tiny. Cut the lines you already know if it's too hard to write.");
+  /* full text, split the same way as the card */
+  const txt=(title,items,id)=>"<div class=\"card fc\" id=\""+id+"\"><h3>"+title+"</h3>"+groups(items).map(x=>x.nm!=null?"<p><b>"+x.nm+"</b></p>":"<h4>"+x.u+"</h4><ul>"+x.ls.map(l=>"<li>"+l+"</li>").join("")+"</ul>").join("")+"</div>";
+  $("fcTxt").innerHTML=txt("FRONT",front,"fcTF")+txt("BACK",back,"fcTB");
+  $("fcCopy").onclick=()=>{const t=["fcTF","fcTB"].map(id=>Array.from($(id).querySelectorAll("h3,p,h4,li")).map(n=>(n.tagName==="LI"?"- ":n.tagName==="H4"?"\n":"")+n.textContent.trim()).join("\n")).join("\n\n");
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$("fcMsg").textContent="copied",()=>prompt("Copy this:",t))};
+  $("fcPrint").onclick=()=>{document.body.classList.add("pfc");window.print();setTimeout(()=>document.body.classList.remove("pfc"),500)};
 }
 
 /* ===================== BOOT ===================== */
