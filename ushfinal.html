@@ -847,7 +847,7 @@ function drawRD(){
     v.innerHTML='<div class="card"><h3>3 Rounds: Units 1&ndash;5, three times through</h3>'
      +'<p>Every practice question from Unit 1, then 2, 3, 4, 5 (<b>'+N+' questions</b> per round: '+perU.map((n,i)=>'U'+(i+1)+' '+n).join(', ')+'). Then the whole thing again, then a third time. Order is shuffled inside each unit every round.</p>'
      +'<p>Anything you <b>miss</b> or mark <b>iffy</b> ("I guessed") in <b>any</b> round goes on your Notecard list and stays there, even if you get it right later. Only topics you get right all 3 times stay off the card.</p>'
-     +'<p class="tiny">Keys: 1&ndash;4 pick an answer, I marks iffy, Enter / 5 / Tab goes to the next one. Your spot is saved, so you can close the page and pick up where you left off.</p>'
+     +'<p class="tiny">Keys: 1&ndash;4 pick an answer, I marks iffy, Enter, 5, Tab or Space goes to the next one. Your spot is saved, so you can close the page and pick up where you left off.</p>'
      +'<button class="btn primary" id="rdGo">Start round 1</button></div>';
     $('rdGo').onclick=rdStart;return;
   }
@@ -888,7 +888,7 @@ function drawRD(){
     qd.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(opts[j].ok)x.classList.add('right');if(rdCur.pick===j&&!opts[j].ok)x.classList.add('wrong')});
     $('rdRes').innerHTML=(q.why?'<div class="why">'+esc(q.why)+'</div>':'')
       +'<div class="qfoot">'+(ok?'<button class="btn sm'+(r==='iffy'?' primary':'')+'" id="rdIffy">'+(r==='iffy'?'Marked iffy (undo)':'I guessed &rarr; mark iffy')+'</button>':'<span class="logged" style="color:var(--bad)">Missed &middot; on your notecard list</span>')
-      +'<button class="btn primary" id="rdNextQ">Next (Enter / 5 / Tab)</button><span class="logged">'+(saveOK?'saved':'<b style="color:var(--bad)">not saved</b>')+'</span></div>';
+      +'<button class="btn primary" id="rdNextQ">Next (Enter, 5, Tab, Space)</button><span class="logged">'+(saveOK?'saved':'<b style="color:var(--bad)">not saved</b>')+'</span></div>';
     const g=$('rdIffy');
     if(g)g.onclick=()=>{const now=R.res[id][R.round-1]==='iffy'?'got':'iffy';R.res[id][R.round-1]=now;setRes(R.ent[id],now);showRes()};
     $('rdNextQ').onclick=()=>{R.pos++;save();drawRD()};
@@ -905,7 +905,7 @@ function drawRD(){
 document.addEventListener('keydown',e=>{
   if(!$('rd').classList.contains('on')||e.metaKey||e.ctrlKey||e.altKey)return;
   if(/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||''))return;
-  if(e.key==='Enter'||e.key==='5'||e.key==='Tab'){const b=$('rdNextQ')||$('rdNext')||$('rdGo');if(b){e.preventDefault();b.click()}return}
+  if(e.key==='Enter'||e.key==='5'||e.key==='Tab'||e.key===' '){const b=$('rdNextQ')||$('rdNext')||$('rdGo');if(b){e.preventDefault();b.click()}return}
   if(/^[1-4]$/.test(e.key)){const b=document.querySelectorAll('#rdQ .opt')[+e.key-1];if(b&&!b.disabled)b.click();return}
   if(e.key==='i'||e.key==='I'){const b=$('rdIffy');if(b)b.click()}
 });
