@@ -74,6 +74,7 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent)}
 .rdhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--dim)}.rdhead b{color:var(--ink)}
 .rdmk{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:2px}.rdmk .g{color:var(--good)}.rdmk .y{color:var(--warn)}.rdmk .r{color:var(--bad)}.rdmk .n{color:var(--dim)}
 .rdlist td{font-size:12.5px;vertical-align:top}
+.fc h4{margin:14px 0 6px;font-size:14px;letter-spacing:.4px;color:var(--accent)}.fc ul{margin:0;padding-left:18px}.fc li{margin:3px 0;font-size:13.5px;line-height:1.45}
 .hd{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:3px;vertical-align:middle}.hd.g{background:var(--good)}.hd.y{background:var(--warn)}.hd.r{background:var(--bad)}
 </style>
 </head>
@@ -87,6 +88,7 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent)}
     <button data-v="rd">3 Rounds</button>
     <button data-v="qz">Practice Test</button>
     <button data-v="nc">Notecard</button>
+    <button data-v="fc">Full Card</button>
     <button data-v="pr">Progress</button>
     <button data-v="key">Answer Key</button>
   </nav>
@@ -97,6 +99,80 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent)}
 <section class="view" id="rd"></section>
 <section class="view" id="qz"></section>
 <section class="view" id="nc"></section>
+<section class="view" id="fc">
+<div class="note">The whole study guide on one card, in time order by unit. Copy it by hand (Wolf: one 3x5 card, both sides, handwritten, your name on it). About 650 words, so write small. If you run out of room, cut the colonization motives and the Loyalist/Patriot line first. Keep the map letters and the battle order.</div>
+<div class="row noprint"><button class="btn" id="fcCopy">Copy as text</button><span class="tiny" id="fcMsg"></span></div>
+<div class="card fc" id="fcFront"><h3>FRONT</h3><p><b>James Narkiewicz</b></p>
+<h4>UNIT 1: COLONIZATION</h4><ul>
+<li><b>Why colonize:</b> religious freedom, land/opportunity (overpopulation; primogeniture = younger sons inherit nothing), wealth/trade (NW Passage), safe seas after Spanish Armada beaten</li>
+<li><b>St. Augustine 1565</b> = Spain, Florida, oldest surviving European settlement in US</li>
+<li><b>Jamestown 1607</b> = 1st successful ENGLISH colony (VA), Powhatan helped it survive. Roanoke = failed 1st try</li>
+<li><b>French</b> = FUR TRADE, Natives = trading partners, few settlers</li>
+<li><b>Puritans</b> = came for religious freedom (Mass. Bay, Winthrop "city upon a hill"), NOT tolerant of others</li>
+<li><b>Mercantilism:</b> exports &gt; imports; colonies send raw materials, buy mother country's finished goods</li>
+<li><b>New England:</b> rocky soil, cold &rarr; fishing/whaling, shipbuilding/trade; town meetings (direct democracy)</li>
+<li><b>Middle:</b> fertile, mild &rarr; "Breadbasket" (wheat, barley, rye); "Melting pot" = many nationalities + religious tolerance (Quakers)</li>
+<li><b>South:</b> warm, long season, disease &rarr; plantations, cash crops (tobacco, rice, indigo); enslaved Africans</li>
+</ul>
+<h4>UNIT 2: REVOLUTION &amp; FOUNDING</h4><ul>
+<li><b>French &amp; Indian War:</b> Britain vs France &rarr; Britain wins but in DEBT &rarr; taxes colonies</li>
+<li><b>Stamp Act</b> (taxed printed stuff) &rarr; Sons of Liberty (Sam Adams). Only colonists' OWN legislatures can tax = no taxation w/o representation</li>
+<li><b>Boston Massacre 1770:</b> crowd threw snowballs/sticks &rarr; soldiers fired, 5 killed &rarr; propaganda (Revere)</li>
+<li><b>Lexington &amp; Concord</b> (MA) = war starts</li>
+<li><b>Loyalists</b> (Tories) = loyal to King. <b>Patriots</b> = want independence</li>
+<li><b>Common Sense (Paine):</b> plain words for ORDINARY colonists; milk &rarr; meat = America outgrew Britain; "fallacious" = Loyalist argument is false <i>(short answer!)</i></li>
+<li><b>Declaration of Indep. 1776</b> (Jefferson): announces SEPARATION + explains causes</li>
+<li><b>Saratoga</b> = turning point, France joins. <b>Yorktown</b> (VA) = Cornwallis surrenders, war over. Treaty of Paris 1783</li>
+<li><b>Articles of Confederation</b> (1st govt): too weak, can't TAX or regulate TRADE; Shays' Rebellion proved it</li>
+<li><b>Constitutional Convention:</b> Philadelphia 1787; goal = REVISE Articles &rarr; wrote NEW Constitution</li>
+<li><b>Great Compromise:</b> VA Plan (by population) vs NJ Plan (equal) &rarr; Senate equal, House by population</li>
+<li><b>3/5 Compromise:</b> N vs S on counting enslaved &rarr; each = 3/5 of a person</li>
+<li><b>Anti-Federalists</b> (Patrick Henry): govt too strong, no bill of rights &rarr; <b>Bill of Rights</b> added (1st 10 amendments)</li>
+</ul>
+<h4>UNIT 3: JACKSON &amp; WESTWARD EXPANSION</h4><ul>
+<li><b>Manifest Destiny</b> = US destined to expand across whole continent</li>
+<li><b>Map A</b> 13 Colonies: independence, Treaty of Paris 1783</li>
+<li><b>Map B</b> Ohio River Valley (to Mississippi): Treaty of Paris 1783</li>
+<li><b>Map C</b> Louisiana Purchase: bought from France 1803, $15M</li>
+<li><b>Map D</b> Florida: from Spain, Adams-On&iacute;s Treaty 1819, $5M</li>
+<li><b>Missouri Comp. 1820</b> (Clay): MO slave, ME free, 36&deg;30' line = N free / S slave</li>
+<li><b>Monroe Doctrine 1823:</b> Europe, NO new colonies or interfering in W. Hemisphere; US stays out of Europe</li>
+<li><b>Jackson:</b> Indian Removal Act &rarr; Trail of Tears; Indian Territory = OKLAHOMA</li>
+<li><b>Map E</b> Texas: annexed 1845 (asked to join, NOT bought)</li>
+<li><b>Map F</b> Oregon: split w/ Britain at 49th parallel, 1846</li>
+<li><b>Mexican-American War:</b> Polk sends troops to disputed land (Rio Grande vs Nueces)</li>
+<li><b>Map G</b> Mexican Cession 1848: won in war, Treaty of Guadalupe-Hidalgo (Rio Grande border, US pays $15M)</li>
+<li><b>Map H</b> Gadsden Purchase: bought from Mexico 1853, $10M</li>
+</ul></div>
+<div class="card fc" id="fcBack"><h3>BACK</h3>
+<h4>UNIT 4: SLAVERY &amp; CIVIL WAR</h4><ul>
+<li><b>1619</b> = 1st enslaved Africans arrive in English Virginia</li>
+<li><b>Popular sovereignty</b> = settlers of a territory VOTE on slavery (Douglas)</li>
+<li><b>Comp. of 1850</b> (Clay): CA free, strict Fugitive Slave Act (escapees returned, no jury), pop. sov. in NM/UT, no slave trade in DC</li>
+<li><b>Bleeding Kansas:</b> Kansas-Nebraska Act &rarr; pop. sov. vote &rarr; pro vs anti-slavery settlers fight (John Brown)</li>
+<li><b>Sumner-Brooks:</b> Brooks (SC) canes Sumner in Senate &rarr; violence reaches Congress</li>
+<li><b>Dred Scott 1857:</b> enslaved NOT citizens; Congress can't ban slavery in territories &rarr; Missouri Comp. unconstitutional</li>
+<li><b>Election of 1860:</b> Lincoln wins w/ no Southern votes, opposes slavery spreading &rarr; <b>South Carolina secedes first</b> (secession = leaving the Union)</li>
+<li><b>Causes:</b> slavery &amp; its spread, states' rights, economic differences (tariffs), Lincoln elected</li>
+<li><b>Anaconda Plan:</b> blockade ports + take Mississippi &rarr; starve the South</li>
+<li><b>Battles in order:</b> Ft. Sumter (C, starts war) &rarr; Bull Run (C) &rarr; Shiloh (U) &rarr; 2nd Bull Run (C) &rarr; Antietam (U, BLOODIEST single day) &rarr; Gettysburg (U, turning pt, only big battle in North) &rarr; Vicksburg (U, takes Mississippi, splits South) &rarr; Sherman's March &rarr; Appomattox (Lee surrenders to Grant)</li>
+<li><b>Emancipation Proc.</b> (after Antietam): freed slaves ONLY in rebelling states, not border states; a "war measure"</li>
+</ul>
+<h4>UNIT 5: RECONSTRUCTION</h4><ul>
+<li><b>South rebuilt more:</b> war fought on its soil, Confederate money worthless, lost slave labor</li>
+<li><b>Lincoln's 10% Plan:</b> 10% of 1860 voters swear loyalty &rarr; new state constitution, rejoin (lenient)</li>
+<li><b>Lincoln killed &rarr; Andrew Johnson</b> (impeached). <b>Radical Republicans</b> = full rights + vote for Black Americans, harsh on South</li>
+<li><b>13th</b> = ends slavery</li>
+<li><b>Freedmen's Bureau:</b> food, clothes, medical care, SCHOOLS (no land)</li>
+<li><b>Black Codes:</b> Southern laws limiting where freedmen could work/live/travel</li>
+<li><b>KKK:</b> restore white supremacy, terrorize Black voters &amp; Republicans</li>
+<li><b>14th</b> = citizenship + equal protection. <b>15th</b> = Black men can vote</li>
+<li><b>Scalawags</b> = white SOUTHERN Republicans. <b>Carpetbaggers</b> = NORTHERNERS who moved South</li>
+<li><b>Sharecropping:</b> farm owner's land for share of crop; charges &gt; share &rarr; endless DEBT</li>
+<li><b>Comp. of 1877:</b> Hayes becomes president IF federal troops leave South &rarr; Reconstruction ends</li>
+<li><b>Success:</b> 13/14/15th, schools, Black officeholders. <b>Failure:</b> no land, sharecropping, KKK/Black Codes, lost the vote, troops pulled</li>
+</ul></div>
+</section>
 <section class="view" id="pr"></section>
 <section class="view" id="key"></section>
 </main>
@@ -537,7 +613,7 @@ function weight(k){return {new:3,miss:6,iffy:5,solid:.6,mastered:.15}[status(k)]
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));
-  ({sg:drawSG,rd:drawRD,qz:()=>{},nc:drawNC,pr:drawPR,key:drawKey})[b.dataset.v]();
+  ({sg:drawSG,rd:drawRD,qz:()=>{},nc:drawNC,fc:drawFC,pr:drawPR,key:drawKey})[b.dataset.v]();
   window.scrollTo(0,0);
 });
 function mapFor(x,reveal){return x.map?'<div class="mapsm">'+U3Map.render(reveal?{mode:'highlight',hi:x.map,letters:'hi'}:{mode:'highlight',hi:x.map,letters:false})+'</div>':''}
@@ -920,6 +996,12 @@ document.addEventListener('keydown',e=>{
   if(/^[1-4]$/.test(e.key)){const b=document.querySelectorAll('#rdQ .opt')[+e.key-1];if(b&&!b.disabled)b.click();return}
   if(e.key==='i'||e.key==='I'){const b=$('rdIffy');if(b)b.click()}
 });
+
+/* ===================== FULL CARD ===================== */
+function drawFC(){
+  $("fcCopy").onclick=()=>{const txt=["fcFront","fcBack"].map(id=>{const el=$(id);return Array.from(el.querySelectorAll("h3,p,h4,li")).map(n=>(n.tagName==="LI"?"- ":n.tagName==="H4"?"\n":"")+n.textContent.trim()).join("\n")}).join("\n\n");
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>$("fcMsg").textContent="copied",()=>prompt("Copy this:",txt))};
+}
 
 /* ===================== BOOT ===================== */
 load();
