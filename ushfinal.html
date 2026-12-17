@@ -71,6 +71,9 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent)}
 .qsrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:13px}
 .qsgrid{display:flex;gap:16px;flex-wrap:wrap}.qsgrid div{font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.4px}
 .qsgrid span{display:block;font-size:17px;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:600}
+.rdhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--dim)}.rdhead b{color:var(--ink)}
+.rdmk{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:2px}.rdmk .g{color:var(--good)}.rdmk .y{color:var(--warn)}.rdmk .r{color:var(--bad)}.rdmk .n{color:var(--dim)}
+.rdlist td{font-size:12.5px;vertical-align:top}
 .hd{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:3px;vertical-align:middle}.hd.g{background:var(--good)}.hd.y{background:var(--warn)}.hd.r{background:var(--bad)}
 </style>
 </head>
@@ -81,6 +84,7 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent)}
   <div class="sub">Katie Wolf &middot; Units 1&ndash;5 &middot; 60 multiple choice + 4 short answer &middot; Thu Dec 17, 8:30 AM (your exam schedule)</div>
   <nav>
     <button class="on" data-v="sg">Study Guide</button>
+    <button data-v="rd">3 Rounds</button>
     <button data-v="qz">Practice Test</button>
     <button data-v="nc">Notecard</button>
     <button data-v="pr">Progress</button>
@@ -90,6 +94,7 @@ textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent)}
 </header>
 <main>
 <section class="view on" id="sg"></section>
+<section class="view" id="rd"></section>
 <section class="view" id="qz"></section>
 <section class="view" id="nc"></section>
 <section class="view" id="pr"></section>
@@ -522,7 +527,7 @@ function counts(k){const h=hist(k);return {n:h.length,got:h.filter(e=>e.r==='got
 function onCard(k){
   const d=DB.drops[k];
   if(DB.pins[k])return true;
-  const s=status(k);if(s!=='miss'&&s!=='iffy')return false;
+  const s=status(k);if(s!=='miss'&&s!=='iffy'&&!rdFlagged().has(k))return false;
   if(d){const h=hist(k);const lastBad=[...h].reverse().find(e=>e.r!=='got');if(!lastBad||lastBad.t<=d)return false}
   return true;
 }
@@ -532,7 +537,7 @@ function weight(k){return {new:3,miss:6,iffy:5,solid:.6,mastered:.15}[status(k)]
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));
-  ({sg:drawSG,qz:()=>{},nc:drawNC,pr:drawPR,key:drawKey})[b.dataset.v]();
+  ({sg:drawSG,rd:drawRD,qz:()=>{},nc:drawNC,pr:drawPR,key:drawKey})[b.dataset.v]();
   window.scrollTo(0,0);
 });
 function mapFor(x,reveal){return x.map?'<div class="mapsm">'+U3Map.render(reveal?{mode:'highlight',hi:x.map,letters:'hi'}:{mode:'highlight',hi:x.map,letters:false})+'</div>':''}
@@ -740,7 +745,7 @@ function drawNC(){
    +'<div class="card"><h3>Your iffy list ('+items.length+')</h3><p class="tiny">Fills in automatically from anything you missed or marked iffy. Edit the wording to how you\'d write it, uncheck to leave it off the card, or &times; to remove it (it comes back if you miss it again).</p>'
    +(items.length?items.map((it,n)=>{const c=it.custom==null?counts(it.k):null;
       return '<div class="ncrow" data-n="'+n+'"><input type="checkbox" class="ncInc"'+(it.inc?' checked':'')+'><div><textarea class="ncTx" rows="2">'+esc(it.txt)+'</textarea>'
-      +'<div class="ncmeta">'+(c?esc(UNITS[BY[it.k].u])+' &middot; '+esc(BY[it.k].t)+' &middot; missed '+c.miss+', iffy '+c.iffy+', got '+c.got:'your own line')+'</div></div>'
+      +'<div class="ncmeta">'+(c?esc(UNITS[BY[it.k].u])+' &middot; '+esc(BY[it.k].t)+' &middot; missed '+c.miss+', iffy '+c.iffy+', got '+c.got+(rdFlagged().has(it.k)?' &middot; <span style="color:var(--warn)">from 3 Rounds</span>':''):'your own line')+'</div></div>'
       +'<div><div class="wc">'+words(it.txt)+' w</div><button class="btn sm ncDel" title="remove">&times;</button></div></div>'}).join('')
      :'<div class="empty">Nothing yet. Do the Study Guide or a Practice Test; anything you miss or mark iffy shows up here.</div>')
    +'<div class="row"><input type="text" id="ncAdd" placeholder="Add your own line (e.g. a date you keep forgetting)"><button class="btn" id="ncAddB">Add</button></div>'
@@ -786,7 +791,7 @@ function drawPR(){
    +'<div class="card"><h3>Topics</h3><table><tr><th>Topic</th><th>Status</th><th>Got / iffy / missed</th></tr>'
    +T.map(x=>{const c=counts(x.id);return '<tr><td>'+esc(x.t)+'</td><td>'+badge(x.id)+'</td><td>'+(c.n?c.got+' / '+c.iffy+' / '+c.miss:'&ndash;')+'</td></tr>'}).join('')+'</table></div>'
    +'<div class="card"><h3>Answer log (latest 60)</h3>'+(tot?'<table class="logt"><tr><th>When</th><th>Topic</th><th>Your answer</th><th>Result</th></tr>'
-   +L.slice(-60).reverse().map(e=>'<tr><td>'+new Date(e.t).toLocaleString([], {month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+'<br><span class="tiny">'+(e.m==='test'?'practice test':'study guide')+'</span></td><td>'+esc(BY[e.k]?BY[e.k].t:e.k)+'</td><td>'+esc(e.a||'(nothing typed)')+'</td><td class="r-'+e.r+'">'+({got:'got it',iffy:'iffy',miss:'missed'})[e.r]+'</td></tr>').join('')+'</table>':'<div class="empty">No answers yet.</div>')+'</div>'
+   +L.slice(-60).reverse().map(e=>'<tr><td>'+new Date(e.t).toLocaleString([], {month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+'<br><span class="tiny">'+(e.m==='test'?'practice test':e.m==='round'?'3 rounds':'study guide')+'</span></td><td>'+esc(BY[e.k]?BY[e.k].t:e.k)+'</td><td>'+esc(e.a||'(nothing typed)')+'</td><td class="r-'+e.r+'">'+({got:'got it',iffy:'iffy',miss:'missed'})[e.r]+'</td></tr>').join('')+'</table>':'<div class="empty">No answers yet.</div>')+'</div>'
    +'<div class="card"><h3>Backup / move to another device</h3><div class="row"><button class="btn" id="prDl">Download backup file</button><button class="btn" id="prCp">Copy backup code</button></div>'
    +'<div class="row"><textarea id="prIn" rows="3" placeholder="Paste a backup code here to restore (merges with what\'s on this device)"></textarea></div>'
    +'<div class="row"><button class="btn" id="prRs">Restore from pasted code</button><label class="btn">Restore from file<input type="file" id="prF" accept=".json,application/json" style="display:none"></label><span class="tiny" id="prMsg"></span></div>'
@@ -810,6 +815,100 @@ function drawKey(){
   v.innerHTML='<p class="tiny">The whole study guide filled in, in packet order. Items tagged "not in Wolf\'s slides" come from standard US history facts, since her slides don\'t cover them.</p>'
    +[1,2,3,4,5,6].map(u=>'<div class="card"><h3>'+UNITS[u]+'</h3>'+(u===3?U3Map.render({mode:'color'}):'')+T.filter(x=>x.u===u).map(x=>'<div class="keyitem"><h4>'+esc(x.t)+(x.x?'<span class="src">not in Wolf\'s slides</span>':'')+'</h4><div class="tiny" style="margin-bottom:5px">'+(x.sa?'':x.p)+'</div><div class="ans" style="border:0;padding:0;margin:0">'+x.a+'</div></div>').join('')+'</div>').join('');
 }
+
+/* ===================== 3 ROUNDS ===================== */
+/* Every multiple-choice question from Units 1-5, in unit order (shuffled inside each unit), three times through.
+   Any topic missed or marked iffy in ANY round goes on the Notecard list, even if a later round gets it right. */
+const RQ=(function(){
+  const out=MC.map((m,i)=>({id:'mc'+i,k:m[0],q:esc(m[1]),right:m[2],wrong:m[3],why:m[4]}));
+  mapQs().forEach((q,i)=>{q.id='map-'+q.k+'-'+(i%2);out.push(q)});
+  return out.filter(q=>BY[q.k]&&BY[q.k].u>=1&&BY[q.k].u<=5);
+})();
+const RQBY={};RQ.forEach(q=>RQBY[q.id]=q);
+const RDN=3;
+let rdCur=null;
+function rdFlagged(){
+  const s=new Set(),R=DB&&DB.rounds;if(!R)return s;
+  for(const id in R.res){const q=RQBY[id];if(q&&R.res[id].some(r=>r==='miss'||r==='iffy'))s.add(q.k)}
+  return s;
+}
+function rdOrder(){const byU={};RQ.forEach(q=>{const u=BY[q.k].u;(byU[u]=byU[u]||[]).push(q.id)});return [1,2,3,4,5].flatMap(u=>shuf(byU[u]||[]))}
+function rdStart(){
+  /* starting over: keep anything already flagged on the notecard by pinning it */
+  rdFlagged().forEach(k=>{DB.pins[k]=1;delete DB.drops[k]});
+  DB.rounds={round:1,pos:0,order:rdOrder(),res:{},ent:{},started:Date.now()};save();rdCur=null;drawRD();
+}
+function rdMarks(id){const a=(DB.rounds.res[id]||[]);let s='';for(let i=0;i<RDN;i++){const r=a[i];s+=r==='got'?'<span class="g">&#10003;</span>':r==='iffy'?'<span class="y">~</span>':r==='miss'?'<span class="r">&#10007;</span>':'<span class="n">&middot;</span>'}return '<span class="rdmk">'+s+'</span>'}
+function rdRoundScore(n){const R=DB.rounds;let got=0,iffy=0,miss=0;R.order.forEach(id=>{const r=(R.res[id]||[])[n-1];if(r==='got')got++;else if(r==='iffy')iffy++;else if(r==='miss')miss++});return {got,iffy,miss}}
+function drawRD(){
+  const v=$('rd'),R=DB.rounds,N=RQ.length;
+  const perU=[1,2,3,4,5].map(u=>RQ.filter(q=>BY[q.k].u===u).length);
+  if(!R){
+    v.innerHTML='<div class="card"><h3>3 Rounds: Units 1&ndash;5, three times through</h3>'
+     +'<p>Every practice question from Unit 1, then 2, 3, 4, 5 (<b>'+N+' questions</b> per round: '+perU.map((n,i)=>'U'+(i+1)+' '+n).join(', ')+'). Then the whole thing again, then a third time. Order is shuffled inside each unit every round.</p>'
+     +'<p>Anything you <b>miss</b> or mark <b>iffy</b> ("I guessed") in <b>any</b> round goes on your Notecard list and stays there, even if you get it right later. Only topics you get right all 3 times stay off the card.</p>'
+     +'<p class="tiny">Keys: 1&ndash;4 pick an answer, I marks iffy, Enter goes to the next one. Your spot is saved, so you can close the page and pick up where you left off.</p>'
+     +'<button class="btn primary" id="rdGo">Start round 1</button></div>';
+    $('rdGo').onclick=rdStart;return;
+  }
+  const fl=rdFlagged().size;
+  if(R.pos>=R.order.length){
+    const sc=rdRoundScore(R.round);
+    if(R.round<RDN){
+      v.innerHTML='<div class="card"><h3>Round '+R.round+' of '+RDN+' done: '+sc.got+' / '+N+' right</h3>'
+       +'<p>'+sc.miss+' missed &middot; '+sc.iffy+' iffy &middot; <b>'+fl+'</b> topic'+(fl===1?'':'s')+' on your notecard list from rounds so far.</p>'
+       +'<div class="row"><button class="btn primary" id="rdNext">Start round '+(R.round+1)+'</button><button class="btn" id="rdNC">Peek at Notecard list</button></div></div>';
+      $('rdNext').onclick=()=>{R.round++;R.pos=0;R.order=rdOrder();save();rdCur=null;drawRD();window.scrollTo(0,0)};
+    }else{
+      const bad=RQ.filter(q=>(R.res[q.id]||[]).some(r=>r!=='got'));
+      const perfect=N-bad.length;
+      v.innerHTML='<div class="card"><h3>All 3 rounds done</h3>'
+       +'<p><b style="color:var(--good)">'+perfect+' / '+N+'</b> questions right all 3 times. <b style="color:var(--warn)">'+fl+'</b> topic'+(fl===1?'':'s')+' went on your notecard list.</p>'
+       +'<p class="tiny">Round scores: '+[1,2,3].map(n=>{const s=rdRoundScore(n);return 'R'+n+' '+s.got+'/'+N}).join(' &middot; ')+'</p>'
+       +'<div class="row"><button class="btn primary" id="rdNC">Open Notecard</button><button class="btn" id="rdAgain">Start 3 new rounds</button></div></div>'
+       +(bad.length?'<div class="card"><h3>Questions that weren\'t right all 3 times ('+bad.length+')</h3><table class="rdlist"><tr><th>R1 R2 R3</th><th>Question</th><th>Answer</th></tr>'
+         +bad.map(q=>'<tr><td>'+rdMarks(q.id)+'</td><td><span class="tiny">'+esc(BY[q.k].t)+'</span><br>'+q.q+'</td><td>'+esc(q.right)+'</td></tr>').join('')+'</table></div>':'');
+      $('rdAgain').onclick=()=>{if(confirm('Start 3 fresh rounds? Topics already flagged stay on your notecard.'))rdStart()};
+    }
+    const nc=$('rdNC');if(nc)nc.onclick=()=>document.querySelector('nav button[data-v="nc"]').click();
+    return;
+  }
+  const id=R.order[R.pos],q=RQBY[id],u=BY[q.k].u;
+  if(!rdCur||rdCur.id!==id){rdCur={id,opts:shuf([{l:q.right,ok:1}].concat(q.wrong.map(w=>({l:w,ok:0})))),done:false}}
+  const opts=rdCur.opts,pct=R.pos/R.order.length*100;
+  v.innerHTML='<div class="card" style="padding-bottom:10px"><div class="rdhead"><span><b>Round '+R.round+' of '+RDN+'</b> &middot; '+esc(UNITS[u])+'</span><span>Question <b>'+(R.pos+1)+'</b> of '+N+' &middot; '+fl+' on notecard</span></div>'
+     +'<div class="meter"><i style="width:'+pct+'%"></i></div></div>'
+     +'<div class="q" id="rdQ">'+statBtn(q.k)+'<div class="tag">'+esc(BY[q.k].t)+' &nbsp;'+(R.round>1?'earlier rounds: '+rdMarks(id):'')+'</div><h4>'+q.q+'</h4>'+(q.fig?'<div class="mapsm">'+q.fig+'</div>':'')
+     +opts.map((o,j)=>'<button class="opt" data-j="'+j+'">'+(j+1)+'. '+esc(o.l)+'</button>').join('')+'<div class="qres" id="rdRes"></div></div>'
+     +'<div class="row" style="margin-top:18px"><button class="btn sm" id="rdReset">Restart 3 rounds</button></div>';
+  $('rdReset').onclick=()=>{if(confirm('Restart from round 1? Topics already flagged stay on your notecard.'))rdStart()};
+  const qd=$('rdQ');
+  const showRes=()=>{
+    const r=(R.res[id]||[])[R.round-1],ok=r!=='miss';
+    qd.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(opts[j].ok)x.classList.add('right');if(rdCur.pick===j&&!opts[j].ok)x.classList.add('wrong')});
+    $('rdRes').innerHTML=(q.why?'<div class="why">'+esc(q.why)+'</div>':'')
+      +'<div class="qfoot">'+(ok?'<button class="btn sm'+(r==='iffy'?' primary':'')+'" id="rdIffy">'+(r==='iffy'?'Marked iffy (undo)':'I guessed &rarr; mark iffy')+'</button>':'<span class="logged" style="color:var(--bad)">Missed &middot; on your notecard list</span>')
+      +'<button class="btn primary" id="rdNextQ">Next (Enter)</button><span class="logged">'+(saveOK?'saved':'<b style="color:var(--bad)">not saved</b>')+'</span></div>';
+    const g=$('rdIffy');
+    if(g)g.onclick=()=>{const now=R.res[id][R.round-1]==='iffy'?'got':'iffy';R.res[id][R.round-1]=now;setRes(R.ent[id],now);showRes()};
+    $('rdNextQ').onclick=()=>{R.pos++;save();drawRD()};
+  };
+  qd.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(rdCur.done)return;rdCur.done=true;rdCur.pick=+b.dataset.j;
+    const ok=!!opts[rdCur.pick].ok,r=ok?'got':'miss';
+    R.res[id]=R.res[id]||[];R.res[id][R.round-1]=r;
+    R.ent[id]=record(q.k,'round',strip(q.q),opts[rdCur.pick].l,r);
+    showRes();
+  });
+  if(rdCur.done)showRes();
+}
+document.addEventListener('keydown',e=>{
+  if(!$('rd').classList.contains('on')||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||''))return;
+  if(e.key==='Enter'){const b=$('rdNextQ')||$('rdNext')||$('rdGo');if(b){e.preventDefault();b.click()}return}
+  if(/^[1-4]$/.test(e.key)){const b=document.querySelectorAll('#rdQ .opt')[+e.key-1];if(b&&!b.disabled)b.click();return}
+  if(e.key==='i'||e.key==='I'){const b=$('rdIffy');if(b)b.click()}
+});
 
 /* ===================== BOOT ===================== */
 load();
