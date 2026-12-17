@@ -735,17 +735,25 @@ function ncItems(){
   return items;
 }
 function drawNC(){
-  const v=$('nc'),items=ncItems(),bud=BUD[DB.budget]||BUD.small;
+  const v=$('nc'),allItems=ncItems(),bud=BUD[DB.budget]||BUD.small;
+  const NCF={all:'Everything flagged',r2:'Wrong or iffy in 2+ rounds',r3:'Wrong or iffy in all 3 rounds',miss:'Actually missed (drop iffy-only)',miss2:'Missed 2+ times (any mode)'};
+  const fv=NCF[DB.ncF]?DB.ncF:'all';
+  const passF=it=>{if(it.custom!=null||fv==='all')return true;const c=counts(it.k);
+    if(fv==='r2')return rdBad(it.k)>=2;if(fv==='r3')return rdBad(it.k)>=3;if(fv==='miss')return c.miss>0;if(fv==='miss2')return c.miss>=2;return true};
+  const items=allItems.filter(passF),hidN=allItems.length-items.length;
   const inc=items.filter(i=>i.inc&&i.txt.trim()),total=inc.reduce((s,i)=>s+words(i.txt),0)+2;
   const cap=bud.side*2,pct=Math.min(100,total/cap*100);
   v.innerHTML='<div class="note">Wolf\'s rules (Classroom post, Dec 9): <b>one 3in x 5in notecard</b>, <b>both sides OK</b>, <b>must be handwritten</b>, <b>your name on it</b>.</div>'
    +'<div class="card"><h3>How much fits</h3><div class="bar" style="margin:0 0 6px"><select id="ncB">'+Object.keys(BUD).map(b=>'<option value="'+b+'"'+(b===DB.budget?' selected':'')+'>'+BUD[b].l+' &mdash; ~'+BUD[b].side+' words/side, ~'+BUD[b].side*2+' total</option>').join('')+'</select></div>'
    +'<div class="meter"><i class="'+(total>cap?'bad':total>cap*.85?'warn':'')+'" style="width:'+pct+'%"></i></div>'
    +'<div class="tiny"><b style="color:var(--ink);font-size:13px">'+total+'</b> of ~'+cap+' words used (incl. your name)'+(total>cap?' &mdash; <b style="color:var(--bad)">over; trim or uncheck some lines</b>':'')+'. Abbreviations (Comp., Const., &rarr;, w/, b/c) stretch this a lot.</div></div>'
-   +'<div class="card"><h3>Your iffy list ('+items.length+')</h3><p class="tiny">Fills in automatically from anything you missed or marked iffy. Edit the wording to how you\'d write it, uncheck to leave it off the card, or &times; to remove it (it comes back if you miss it again).</p>'
+   +'<div class="card"><h3>Your iffy list ('+(hidN?items.length+' of '+allItems.length:items.length)+')</h3>'
+   +'<div class="bar" style="margin:0 0 6px"><label class="tiny" style="margin-right:6px">Show</label><select id="ncF">'+Object.keys(NCF).map(f=>'<option value="'+f+'"'+(f===fv?' selected':'')+'>'+NCF[f]+'</option>').join('')+'</select></div>'
+   +(hidN?'<p class="tiny" style="color:var(--warn)">Filter is hiding '+hidN+' line'+(hidN===1?'':'s')+' from the list and the card.'+((fv==='r2'||fv==='r3')&&DB.rounds&&DB.rounds.round<(fv==='r3'?3:2)?' (You haven\'t done enough rounds for this filter yet, so it will fill in as you go.)':'')+'</p>':'')
+   +'<p class="tiny">Fills in automatically from anything you missed or marked iffy. Edit the wording to how you\'d write it, uncheck to leave it off the card, or &times; to remove it (it comes back if you miss it again).</p>'
    +(items.length?items.map((it,n)=>{const c=it.custom==null?counts(it.k):null;
       return '<div class="ncrow" data-n="'+n+'"><input type="checkbox" class="ncInc"'+(it.inc?' checked':'')+'><div><textarea class="ncTx" rows="2">'+esc(it.txt)+'</textarea>'
-      +'<div class="ncmeta">'+(c?esc(UNITS[BY[it.k].u])+' &middot; '+esc(BY[it.k].t)+' &middot; missed '+c.miss+', iffy '+c.iffy+', got '+c.got+(rdFlagged().has(it.k)?' &middot; <span style="color:var(--warn)">from 3 Rounds</span>':''):'your own line')+'</div></div>'
+      +'<div class="ncmeta">'+(c?esc(UNITS[BY[it.k].u])+' &middot; '+esc(BY[it.k].t)+' &middot; missed '+c.miss+', iffy '+c.iffy+', got '+c.got+(rdFlagged().has(it.k)?' &middot; <span style="color:var(--warn)">3 Rounds: wrong/iffy in '+rdBad(it.k)+' of '+(DB.rounds?Math.min(DB.rounds.round,RDN):0)+'</span>':''):'your own line')+'</div></div>'
       +'<div><div class="wc">'+words(it.txt)+' w</div><button class="btn sm ncDel" title="remove">&times;</button></div></div>'}).join('')
      :'<div class="empty">Nothing yet. Do the Study Guide or a Practice Test; anything you miss or mark iffy shows up here.</div>')
    +'<div class="row"><input type="text" id="ncAdd" placeholder="Add your own line (e.g. a date you keep forgetting)"><button class="btn" id="ncAddB">Add</button></div>'
@@ -754,6 +762,7 @@ function drawNC(){
    +'<div class="row"><button class="btn" id="ncCopy">Copy as text</button><button class="btn" id="ncPrint">Print at real size</button><span class="tiny" id="ncMsg"></span></div><div class="tiny" id="ncFit"></div></div>'
    +'<div class="cards"><div class="ic" id="icF"><div class="nm">James Narkiewicz</div><div class="lns"></div><span class="lbl">FRONT</span></div><div class="ic" id="icB"><div class="lns"></div><span class="lbl">BACK</span></div></div>';
   $('ncB').onchange=()=>{DB.budget=$('ncB').value;save();drawNC()};
+  $('ncF').onchange=()=>{DB.ncF=$('ncF').value;save();drawNC()};
   v.querySelectorAll('.ncrow').forEach(r=>{
     const it=items[+r.dataset.n];
     r.querySelector('.ncInc').onchange=e=>{
@@ -832,6 +841,8 @@ function rdFlagged(){
   for(const id in R.res){const q=RQBY[id];if(q&&R.res[id].some(r=>r==='miss'||r==='iffy'))s.add(q.k)}
   return s;
 }
+/* how many rounds (0-3) had at least one miss/iffy on this topic */
+function rdBad(k){const R=DB.rounds;if(!R)return 0;let n=0;for(let r=0;r<RDN;r++){if(RQ.some(q=>q.k===k&&R.res[q.id]&&(R.res[q.id][r]==='miss'||R.res[q.id][r]==='iffy')))n++}return n}
 function rdOrder(){const byU={};RQ.forEach(q=>{const u=BY[q.k].u;(byU[u]=byU[u]||[]).push(q.id)});return [1,2,3,4,5].flatMap(u=>shuf(byU[u]||[]))}
 function rdStart(){
   /* starting over: keep anything already flagged on the notecard by pinning it */
