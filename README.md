@@ -1,2 +1,2 @@
 # ush-study
-Study Hub
+US History Unit 1+2 study trainer

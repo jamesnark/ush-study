@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Spanish II Semester 1 Final</title>
+<style>
+:root{--bg:#0f1115;--panel:#171a21;--panel2:#1e222b;--line:#2a2f3a;--ink:#e8eaf0;--dim:#9aa3b2;
+--good:#3ecf8e;--warn:#ffb020;--bad:#ff5c5c;--accent:#ff8a3d;--accent-ink:#1a0f05}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}
+header{padding:calc(12px + env(safe-area-inset-top)) 18px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(15,17,21,.97);backdrop-filter:blur(12px);z-index:20}
+header:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--accent)}
+.back{display:inline-block;font-size:12px;color:var(--dim);text-decoration:none;margin-bottom:8px}
+h1{margin:0;font-size:17px;letter-spacing:-.25px}
+.sub{color:var(--dim);font-size:12px;margin-top:3px}
+nav{display:flex;gap:6px;margin-top:13px;overflow-x:auto}
+nav::-webkit-scrollbar{display:none}
+nav button{background:var(--panel);border:1px solid var(--line);color:var(--dim);padding:7px 14px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:500;white-space:nowrap;flex-shrink:0}
+nav button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+main{max-width:840px;margin:0 auto;padding:20px 16px 120px}
+.view{display:none}.view.on{display:block}
+a{color:var(--accent)}
+h2{font-size:16px;margin:22px 0 10px}
+h3{font-size:14px;margin:0 0 8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.btn{background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:7px 12px;border-radius:8px;font-size:13px;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.sm{padding:4px 10px;font-size:12px}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--dim);padding:5px 11px;border-radius:20px;font-size:12px;cursor:pointer}
+.chip.on{border-color:var(--accent);color:var(--ink);background:rgba(255,138,61,.14)}
+.prog{height:5px;background:var(--panel2);border-radius:3px;overflow:hidden;margin:6px 0 14px}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.tag{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--dim);margin-bottom:8px}
+.q{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.q.ok{border-color:rgba(62,207,142,.6)}.q.no{border-color:rgba(255,92,92,.6)}
+.prompt{font-size:16px;margin-bottom:12px}
+.prompt .hint{display:block;color:var(--dim);font-size:13px;margin-top:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input.ans{flex:1;min-width:200px;background:var(--bg);border:1px solid var(--line);color:var(--ink);padding:10px 12px;border-radius:8px;font-size:16px;font-family:inherit}
+input.ans:focus{outline:none;border-color:var(--accent)}
+.choices{display:grid;gap:8px}
+.choices button{text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:10px 12px;border-radius:8px;font-size:15px;cursor:pointer;font-family:inherit}
+.choices button.right{border-color:var(--good);background:rgba(62,207,142,.12)}
+.choices button.wrong{border-color:var(--bad);background:rgba(255,92,92,.12)}
+.fb{margin-top:10px;font-size:14px}
+.fb .res{font-weight:600}
+.fb .res.ok{color:var(--good)}.fb .res.no{color:var(--bad)}.fb .res.mid{color:var(--warn)}
+.fb .why{color:var(--dim);margin-top:4px}
+.fb .ansline{margin-top:4px}
+.kw{display:inline-block;margin:3px 4px 0 0;padding:2px 8px;border-radius:12px;font-size:12px}
+.kw.y{background:rgba(62,207,142,.15);color:var(--good)}.kw.n{background:rgba(255,92,92,.15);color:var(--bad)}
+.accbar{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:6px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(15,17,21,.97);border-top:1px solid var(--line);z-index:30}
+.accbar button{min-width:38px;padding:8px 0;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:8px;font-size:17px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{color:var(--dim);font-weight:500;font-size:12px}
+.dim{color:var(--dim)}.small{font-size:13px}
+.flash{min-height:180px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:24px;cursor:pointer;user-select:none}
+.flash small{display:block;font-size:13px;color:var(--dim);margin-top:8px}
+.stat{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-size:14px;align-items:center}
+.big{font-size:34px;font-weight:700}
+.step{display:flex;gap:12px;margin-bottom:10px}
+.step b.n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-size:13px}
+.given{color:var(--dim)}
+.secnote{color:var(--dim);font-size:13px;margin:-4px 0 10px}
+</style>
+</head>
+<body>
+<header>
+<a class="back" href="https://jamesnark.github.io/ush-study/">&larr; Study Hub</a>
+<h1>Spanish II &middot; Semester 1 Final</h1>
+<div class="sub">Sra. Dishong / Sra. Anker &middot; Thu Dec 17 &middot; 100 pts &middot; spelling and accents count</div>
+<nav id="nav">
+<button data-v="start" class="on">Start here</button>
+<button data-v="guide">Study guide</button>
+<button data-v="drill">Drills</button>
+<button data-v="vocab">Vocab</button>
+<button data-v="exam">Practice exam</button>
+<button data-v="cheat">Cheat sheet</button>
+</nav>
+</header>
+<main>
+
+<section class="view on" id="v-start">
+<div class="card">
+<h3>What's on the exam</h3>
+<p class="small">From Sra. Dishong's study guide and instructions in Classroom: multiple choice, fill-in-the-blank, short answer, and English &rarr; Spanish translation. Every question is 1 point, 100 total. <b>Spelling and accent marks count.</b> Pencil only. Extended time is 2 h 15 min.</p>
+<p class="small">You need about <b>73%</b> to keep your B- (80.7 now). 80%+ is a safe cushion.</p>
+</div>
+<div class="card">
+<h3>Tonight's plan (about 2 hours)</h3>
+<div class="step"><b class="n">1</b><div><b>Cheat sheet (15 min).</b> Read every rule once. Don't memorize yet, just see what the 10 topics are.</div></div>
+<div class="step"><b class="n">2</b><div><b>Study guide (40 min).</b> Do every question from her guide. The real exam is built from these same topics, so this is the highest-value step.</div></div>
+<div class="step"><b class="n">3</b><div><b>Drills on your weak topics (25 min).</b> Pick the topics with the lowest % below and drill until you get 5 in a row. Then hit "Redo my misses".</div></div>
+<div class="step"><b class="n">4</b><div><b>Vocab (30 min).</b> Type it, English &rarr; Spanish, with articles. Start with Unit 2 (house, kitchen, furniture), since that's newest and it's what the translations use.</div></div>
+<div class="step"><b class="n">5</b><div><b>Practice exam (25 min).</b> Aim for 80%+. If you get under 73%, drill the topics it lists and take it again.</div></div>
+<div class="step"><b class="n">6</b><div><b>Tomorrow morning:</b> 10 min of "Redo my misses" before US History.</div></div>
+</div>
+<div class="card">
+<h3>Your progress</h3>
+<div id="progbox"></div>
+<div class="bar" style="margin-top:12px"><button class="btn sm" id="resetbtn">Reset all progress</button></div>
+</div>
+</section>
+
+<section class="view" id="v-guide">
+<div class="card small">Every question from <b>Spanish II - Final Exam Study Guide</b>, in her order. Type your answer and press Enter. <span id="guidecount" class="dim"></span></div>
+<div id="guidebox"></div>
+</section>
+
+<section class="view" id="v-drill">
+<div class="card">
+<div class="tag">Pick topics</div>
+<div class="bar" id="drillchips"></div>
+<div class="bar"><button class="btn sm" id="drillall">All</button><button class="btn sm" id="drillnone">None</button><button class="btn" id="drillmiss">Redo my misses</button><span class="dim small" id="streak"></span></div>
+</div>
+<div id="drillbox"></div>
+</section>
+
+<section class="view" id="v-vocab">
+<div class="card">
+<div class="tag">Vocab sets (from LingCo, as listed on the study guide)</div>
+<div class="bar" id="vchips"></div>
+<div class="bar"><button class="btn sm" id="vall">All</button><button class="btn sm" id="vu1">Unit 1</button><button class="btn sm" id="vu2">Unit 2 + translation words</button>
+<label class="small dim"><input type="checkbox" id="vcore"> LingCo words only</label></div>
+<div class="bar"><button class="chip on" data-m="type">Type it (EN &rarr; ES)</button><button class="chip" data-m="mc">Multiple choice (ES &rarr; EN)</button><button class="chip" data-m="flash">Flashcards</button><button class="chip" data-m="list">Word list</button></div>
+</div>
+<div id="vbox"></div>
+</section>
+
+<section class="view" id="v-exam">
+<div id="exambox"></div>
+</section>
+
+<section class="view" id="v-cheat">
+<div id="cheatbox"></div>
+</section>
+
+</main>
+<div class="accbar" id="accbar"></div>
+
+<script>
+const VOC=[{"k":"tec","s":"U1: La tecnología","items":[["el celular","cell phone","n",["el celular","el teléfono celular","el móvil","el teléfono"],"LingCo: Latin America. In Spain: el móvil. The class worksheet just says el teléfono.",1],["la tableta","tablet","n",null,null,1],["el teléfono inteligente","smartphone","n",null,null,1],["la computadora portátil","laptop","n",null,null,1],["el altavoz","speaker","n",null,null,1],["el teclado","keyboard","n",null,null,1],["la pantalla (táctil)","(touch) screen","n",["la pantalla táctil","la pantalla"],null,1],["el cargador","charger","n",null,null,1],["la aplicación","app","n",["la aplicación","la app"],"The class worksheet uses la app.",1],["la red social","social media","n",["la red social","las redes sociales"],null,1],["la cuenta","account","n",null,null,1],["el mensaje","message","n",null,"From the class worksheet (Aug 19).",0],["textear","to text","v",null,"From the class worksheet.",0],["el chat","chat","n",null,"From the class worksheet.",0],["la contraseña","password","n",null,"From the class worksheet; also all over the Sep 16-24 seguridad slides.",0],["los audífonos","headphones","n",["los audífonos","los auriculares"],"Slides accept both: los auriculares / los audífonos.",0],["el ratón","mouse","n",null,"From the class worksheet.",0],["la impresora","printer","n",null,"From the class worksheet.",0]]},{"k":"act","s":"U1: Actividades en línea","items":[["llamar","to call","v",null,null,1],["enviar mensajes","to send messages","v",["enviar mensajes","mandar mensajes"],"The worksheet says mandar mensajes. Both are right.",1],["enviar correos","to send emails","v",["enviar correos","mandar correos","enviar correos electrónicos","mandar correos electrónicos"],"Worksheet: mandar correos electrónicos.",1],["descargar","to download","v",null,null,1],["subir","to upload","v",null,"Also means to climb (subir una montaña).",1],["iniciar sesión","to log in","v",null,null,1],["buscar información","to search for information","v",null,null,1],["abrir","to open","v",null,null,1],["cerrar","to close","v",null,null,1],["compartir","to share","v",null,null,1],["chatear","to chat","v",null,null,1],["grabar videos","to record videos","v",null,null,1],["seguir","to follow","v",null,null,1],["comentar","to comment","v",null,null,1],["navegar en la red","to browse the web","v",["navegar en la red","navegar el internet","navegar en internet","navegar la red","navegar en el internet"],"Worksheet: navegar en la red. Aug 21 slides: navegar el Internet.",0]]},{"k":"cua","s":"U1: ¿Cuándo?","items":[["ahora","now","adv",null,null,1],["después (de)","later / after","adv",["después","después de"],"LingCo: después = later, después de = after. Después de cenar = after eating dinner.",1],["antes (de)","before / beforehand","adv",["antes","antes de"],"LingCo: antes = beforehand, antes de = before. Antes de acostarme = before going to bed.",1],["a menudo","often","adv",null,null,1],["cada","every","adj",null,null,1],["normalmente","usually","adv",null,null,1],["por lo general","in general","adv",["por lo general","generalmente"],null,1],["frecuentemente","frequently","adv",null,null,1],["siempre","always","adv",null,null,1],["a veces","sometimes","adv",null,null,1],["nunca","never","adv",null,null,1],["generalmente","generally","adv",["generalmente","por lo general"],"From the class worksheet.",0],["más tarde","later (on)","adv",["más tarde","después"],"From the class worksheet.",0],["de antemano","in advance","adv",null,"The worksheet lists de antemano for beforehand.",0],["de vez en cuando","from time to time","adv",null,"Aug 31 slides.",0],["cada día","every day","adv",null,"Aug 31 slides.",0],["casi nunca","almost never","adv",null,"Aug 27 slides.",0]]},{"k":"seg","s":"U1: La seguridad digital","items":[["la privacidad","privacy","n",null,null,1],["actualizar","to update","v",null,null,1],["mantener","to maintain","v",null,"Conjugates like tener: mantengo, mantienes...",1],["proteger","to protect","v",null,null,1],["ajustar","to adjust","v",null,null,1],["revisar","to review","v",null,null,1],["evitar","to avoid","v",null,null,1],["la autenticación de dos factores","two-factor authentication","n",null,"Sep 16 slides: activar la autenticación de dos factores.",0],["el wifi público","public wifi","n",null,"Sep 16 slides: evitar el wifi público.",0],["desconocido/a","unknown","adj",["desconocido","desconocida","desconocidos","desconocidas"],"Sep 16 reading: enlaces desconocidos = unknown links.",0]]},{"k":"red","s":"U1: Las redes sociales","items":[["publicar","to publish / post","v",null,null,1],["borrar","to delete / erase","v",null,null,1],["etiquetar","to tag","v",null,null,1],["añadir","to add","v",null,null,1],["el contenido","content","n",null,null,1],["el comentario","comment","n",null,null,1],["el perfil","profile","n",null,null,1],["el filtro","filter","n",null,null,1],["el enlace","link","n",null,null,1],["el anuncio","ad","n",null,null,1],["la búsqueda","search","n",null,null,1],["el acoso en línea","cyberbullying","n",null,null,1],["seguro/a","safe","adj",["seguro","segura"],null,1]]},{"k":"cas","s":"U2: Las partes de la casa","items":[["la terraza","terrace / patio","n",null,"The Nov 13 slide translates it as Patio; the LingCo book says terrace.",1],["el sótano","basement","n",null,null,1],["el jardín","garden / yard","n",null,null,1],["el garaje","garage","n",null,null,1],["el balcón","balcony","n",null,null,1],["el ático","attic","n",["el ático","la buhardilla"],"The book also gives la buhardilla.",1],["la sala de estar","living room","n",["la sala de estar","la sala"],null,1],["el comedor","dining room","n",null,null,1],["la cocina","kitchen","n",null,"Also means cooking.",1],["el pasillo","hallway","n",null,null,1],["el espacio","space / room","n",["el espacio","el cuarto"],"Book: el cuarto, el espacio = room.",1],["la habitación","bedroom","n",["la habitación","el dormitorio","el cuarto"],"Nota cultural: la habitación = el dormitorio = el cuarto.",1],["el despacho","study / office","n",null,null,1],["la lavandería","laundry room","n",null,null,1],["el baño","bathroom","n",null,"Cuarto por cuarto, Parte 1.",0],["el apartamento","apartment","n",["el apartamento","el departamento","el piso"],"Nota cultural: el apartamento = el departamento = el piso (Spain).",0],["la casa","house","n",null,null,0],["la planta baja","ground floor","n",null,"Nota cultural: the ground level is la planta baja.",0],["el primer piso","first floor above ground","n",null,"El primer piso is what we call the second floor in the US.",0],["la piscina","swimming pool","n",["la piscina","la alberca"],"Mexico: la alberca.",0],["el patio","patio","n",null,null,0],["el estacionamiento","parking / car spot","n",null,"Book: el garaje/estacionamiento.",0]]},{"k":"coc","s":"U2: En la cocina","items":[["la batidora","blender","n",null,null,1],["el lavaplatos","dishwasher","n",null,null,1],["el refrigerador","refrigerator","n",["el refrigerador","la nevera"],null,1],["el microondas","microwave","n",null,null,1],["el horno","oven","n",null,null,1],["la estufa","stove","n",null,null,1],["el fregadero","sink","n",null,null,1],["la lavadora","washing machine","n",null,null,1],["la cafetera","coffee maker","n",null,"From the Lección 2 reading.",0]]},{"k":"mue","s":"U2: Los muebles","items":[["los muebles","furniture","n",null,null,1],["el sofá","sofa","n",null,null,1],["la cama","bed","n",null,null,1],["la mesa","table","n",null,null,1],["la cómoda","dresser","n",null,null,1],["el estante","bookshelf","n",null,null,1],["el armario","wardrobe / closet","n",null,null,1],["la lámpara","lamp","n",null,null,1],["la mesita de noche","nightstand","n",null,null,1],["el espejo","mirror","n",null,null,1],["la televisión","television","n",null,null,1],["la silla","chair","n",null,"From the Lección 2 word bank.",0],["el escritorio","desk","n",null,"From the Lección 2 word bank.",0]]},{"k":"trx","s":"Words for the translation section","items":[["la chimenea","fireplace","n",null,"Guide #X-4.",0],["el sillón","armchair","n",["el sillón","los sillones"],"Plural: los sillones (no accent).",0],["el árbol","tree","n",["el árbol","los árboles"],"Plural: los árboles.",0],["la flor","flower","n",["la flor","las flores"],"Plural: las flores.",0],["el coche","car","n",["el coche","el carro","el auto"],"el carro is also fine.",0],["el verano","summer","n",null,"en el verano = in the summer",0],["espacioso","spacious","adj",["espacioso","espaciosa"],"Match the noun: el despacho es espacioso, la casa es espaciosa.",0],["luminoso","bright / luminous","adj",["luminoso","luminosa"],"la sala es luminosa",0],["acogedor","cozy","adj",["acogedor","acogedora"],null,0],["ideal","ideal","adj",null,"Goes after the noun: mi casa ideal",0],["muchos","many / lots of","adj",["muchos","muchas","mucho","mucha"],"muchos árboles, muchas flores",0],["hay","there is / there are","v",null,null,0]]}];
+(function(){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+/* ============ storage ============ */
+const LS='spafinal.v1';
+let ST;try{ST=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){ST={}}
+ST.t=ST.t||{};ST.miss=ST.miss||{};ST.guide=ST.guide||{};ST.exams=ST.exams||[];
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}};
+function rec(q,ok){const t=ST.t[q.topic]=ST.t[q.topic]||{r:0,w:0};ok?t.r++:t.w++;
+ if(ok)delete ST.miss[q.id];else ST.miss[q.id]=q;save();}
+
+/* ============ topics ============ */
+const TOP={voc:'Vocabulary',qw:'Question words',se:'Ser vs. estar',stem:'Stem-changing verbs',prog:'Present progressive',
+ dem:'Demonstrative adjectives',dop:'Direct object pronouns',cmd:'Informal commands',pret:'Preterite (regular)',tr:'Translation'};
+const TOPK=Object.keys(TOP);
+
+/* ============ checking ============ */
+const norm=s=>String(s).toLowerCase().replace(/[¡!¿?.,;:"“”()]/g,' ').replace(/\s+/g,' ').trim();
+const deacc=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function lev(a,b){const m=a.length,n=b.length;let p=Array(n+1).fill(0).map((_,i)=>i);
+ for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+const ARTRE=/^(el|la|los|las|un|una|unos|unas) /;
+function check(inp,acc,art){const a=norm(inp);if(!a)return{k:'blank'};const A=acc.map(norm);
+ if(A.includes(a))return{k:'ok'};
+ if(A.map(deacc).includes(deacc(a)))return{k:'accent'};
+ if(art){const na=x=>x.replace(ARTRE,'');if(A.some(x=>na(x)===na(a)))return{k:'article'}
+  if(A.some(x=>deacc(na(x))===deacc(na(a))))return{k:'article'}}
+ let best=0;A.forEach(x=>{const s=1-lev(a,x)/Math.max(a.length,x.length);if(s>best)best=s});return{k:'no',sim:best}}
+function kwcheck(inp,kws){const a=' '+norm(inp)+' ';return kws.map(alts=>({w:alts[0],y:alts.some(x=>a.includes(' '+norm(x)+' '))}))}
+
+/* ============ accent bar ============ */
+let lastInp=null;
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('input.ans'))lastInp=e.target});
+['á','é','í','ó','ú','ñ','ü','¿','¡'].forEach(ch=>{const b=document.createElement('button');b.textContent=ch;
+ b.addEventListener('mousedown',e=>e.preventDefault());
+ b.onclick=()=>{const i=lastInp;if(!i||!document.body.contains(i))return;const s=i.selectionStart??i.value.length,e2=i.selectionEnd??s;
+  i.value=i.value.slice(0,s)+ch+i.value.slice(e2);i.focus();i.setSelectionRange(s+1,s+1)};$('accbar').appendChild(b)});
+
+/* ============ question card ============ */
+/* q: {id,topic,type:'type'|'mc'|'tr',p,acc,show,why,art,choices,ans,kws,pts} */
+function card(q,host,done,opts){opts=opts||{};
+ const el=document.createElement('div');el.className='q';
+ el.innerHTML='<div class="tag">'+esc(opts.tag||TOP[q.topic])+'</div><div class="prompt">'+q.p+'</div>';
+ let answered=false;const fb=document.createElement('div');fb.className='fb';
+ const finish=(ok,html,score)=>{if(answered)return;answered=true;el.classList.add(ok?'ok':'no');fb.innerHTML=html;
+  if(!opts.norec)rec(q,ok);done&&done(ok,score==null?(ok?1:0):score)};
+ if(q.type==='mc'){const box=document.createElement('div');box.className='choices';
+  const ch=q.shuffled||(q.shuffled=shuf(q.choices));
+  ch.forEach(c=>{const b=document.createElement('button');b.innerHTML=c;b.onclick=()=>{if(answered)return;
+   const ok=c===q.ans;[...box.children].forEach(x=>{if(x.innerHTML===q.ans)x.classList.add('right')});if(!ok)b.classList.add('wrong');
+   finish(ok,'<div class="res '+(ok?'ok':'no')+'">'+(ok?'Correct':'Not quite')+'</div>'+(q.why?'<div class="why">'+q.why+'</div>':''))};box.appendChild(b)});
+  el.appendChild(box)}
+ else{const row=document.createElement('div');row.className='row';
+  const inp=document.createElement('input');inp.className='ans';inp.autocomplete='off';inp.autocapitalize='off';inp.spellcheck=false;inp.setAttribute('autocorrect','off');
+  inp.placeholder=q.type==='tr'?'Write it in Spanish':'Type your answer';
+  const cb=document.createElement('button');cb.className='btn primary';cb.textContent='Check';
+  const sb=document.createElement('button');sb.className='btn';sb.textContent='Show';
+  row.append(inp,cb,sb);el.appendChild(row);
+  const go=()=>{if(answered){opts.onNext&&opts.onNext();return}
+   if(q.type==='tr'){if(!norm(inp.value)){inp.focus();return}const r=check(inp.value,q.acc||[]);const k=kwcheck(inp.value,q.kws);const got=k.filter(x=>x.y).length;
+    const ok=r.k==='ok'||got===k.length;
+    finish(ok,'<div class="res '+(ok?'ok':(got?'mid':'no'))+'">'+(ok?'All the key parts are right':'Got '+got+' of '+k.length+' key parts')+'</div>'+
+     '<div>'+k.map(x=>'<span class="kw '+(x.y?'y':'n')+'">'+(x.y?'&#10003; ':'&#10007; ')+esc(x.w)+'</span>').join('')+'</div>'+
+     '<div class="ansline">Model answer: <b>'+esc(q.show)+'</b></div>'+(q.why?'<div class="why">'+q.why+'</div>':''),(q.pts||1)*got/k.length);inp.readOnly=true;return}
+   const r=check(inp.value,q.acc,q.art);if(r.k==='blank'){inp.focus();return}
+   const ok=r.k==='ok';let msg;
+   if(ok)msg='<div class="res ok">Correct</div>';
+   else if(r.k==='accent')msg='<div class="res mid">Accent mark is off. On the exam that is marked wrong.</div>';
+   else if(r.k==='article')msg='<div class="res mid">Right word, wrong or missing article (el / la / los / las).</div>';
+   else msg='<div class="res no">Not quite'+(r.sim>0.5?' ('+Math.round(r.sim*100)+'% close)':'')+'</div>';
+   finish(ok,msg+(ok&&q.acc.length<2?'':'<div class="ansline">Answer: <b>'+esc(q.show||q.acc[0])+'</b></div>')+(q.why?'<div class="why">'+q.why+'</div>':''));inp.readOnly=true};
+  cb.onclick=go;inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go()}});
+  sb.onclick=()=>{if(answered){opts.onNext&&opts.onNext();return}inp.readOnly=true;
+   finish(false,'<div class="res no">Shown</div><div class="ansline">Answer: <b>'+esc(q.show||(q.acc&&q.acc[0]))+'</b></div>'+(q.why?'<div class="why">'+q.why+'</div>':''),0)};
+  el._focus=()=>inp.focus()}
+ el.appendChild(fb);host.appendChild(el);return el}
+
+/* ============ grammar data ============ */
+const SUBJ=[['yo','I'],['tú','you'],['él','he'],['ella','she'],['usted','you (formal)'],['nosotros','we'],['vosotros','you all (Spain)'],['ellos','they'],['ellas','they (f)'],['ustedes','you all']];
+const SIDX={yo:0,'tú':1,'él':2,ella:2,usted:2,nosotros:3,vosotros:4,ellos:5,ellas:5,ustedes:5};
+const SER=['soy','eres','es','somos','sois','son'],ESTAR=['estoy','estás','está','estamos','estáis','están'];
+const END={ar:['o','as','a','amos','áis','an'],er:['o','es','e','emos','éis','en'],ir:['o','es','e','imos','ís','en']};
+const PRET={ar:['é','aste','ó','amos','asteis','aron'],er:['í','iste','ió','imos','isteis','ieron'],ir:['í','iste','ió','imos','isteis','ieron']};
+const cls=v=>v.slice(-2),base=v=>v.slice(0,-2);
+const STEM=[['entender','to understand','e>ie'],['querer','to want','e>ie'],['pensar','to think','e>ie'],['preferir','to prefer','e>ie'],['empezar','to start','e>ie'],['cerrar','to close','e>ie'],['perder','to lose','e>ie'],
+ ['recordar','to remember','o>ue'],['poder','to be able to','o>ue'],['dormir','to sleep','o>ue'],['volver','to return','o>ue'],['encontrar','to find','o>ue'],['almorzar','to eat lunch','o>ue'],['contar','to count / to tell','o>ue'],['jugar','to play','u>ue'],
+ ['decir','to say / to tell','e>i','digo'],['pedir','to ask for','e>i'],['servir','to serve','e>i'],['repetir','to repeat','e>i'],['seguir','to follow','e>i','sigo']];
+function chStem(v){const b=base(v[0]),[f,t]=v[2].split('>'),i=b.lastIndexOf(f);return b.slice(0,i)+t+b.slice(i+1)}
+function stemConj(v,i){if(i===0&&v[3])return v[3];return (i===3||i===4?base(v[0]):chStem(v))+END[cls(v[0])][i]}
+const REG=[['hablar','to speak','speaking','spoke'],['estudiar','to study','studying','studied'],['trabajar','to work','working','worked'],['bailar','to dance','dancing','danced'],
+ ['escuchar','to listen','listening','listened'],['limpiar','to clean','cleaning','cleaned'],['cantar','to sing','singing','sang'],['mirar','to watch','watching','watched'],
+ ['nadar','to swim','swimming','swam'],['caminar','to walk','walking','walked'],['celebrar','to celebrate','celebrating','celebrated'],['llamar','to call','calling','called'],
+ ['comentar','to comment','commenting','commented'],['borrar','to delete','deleting','deleted'],['etiquetar','to tag','tagging','tagged'],['cocinar','to cook','cooking','cooked'],
+ ['comer','to eat','eating','ate'],['beber','to drink','drinking','drank'],['aprender','to learn','learning','learned'],['correr','to run','running','ran'],['vender','to sell','selling','sold'],
+ ['vivir','to live','living','lived'],['escribir','to write','writing','wrote'],['abrir','to open','opening','opened'],['compartir','to share','sharing','shared'],
+ ['subir','to upload','uploading','uploaded'],['recibir','to receive','receiving','received'],['decidir','to decide','deciding','decided'],['añadir','to add','adding','added']];
+const part=v=>base(v)+(cls(v)==='ar'?'ando':'iendo');
+const pret=(v,i)=>base(v)+PRET[cls(v)][i];
+
+/* ============ generators ============ */
+let uid=0;const nid=p=>p+'|'+(++uid)+'|'+Date.now();
+const ALLV=[];VOC.forEach(s=>s.items.forEach(it=>ALLV.push({k:s.k,s:s.s,es:it[0],en:it[1],pos:it[2],acc:it[3],note:it[4],core:it[5]})));
+function vAcc(w){const out=new Set(w.acc||[]);const m=w.es.match(/^(.*?)\s*\((.*)\)$/);
+ if(m){out.add(m[1]);out.add(m[2].startsWith(m[1])?m[2]:m[1]+' '+m[2])}else if(/\/a$/.test(w.es)){out.add(w.es.replace('/a',''));out.add(w.es.replace(/o\/a$/,'a'));out.add(w.es)}else out.add(w.es);return [...out]}
+function qVocType(w){return{id:'v|'+w.es,topic:'voc',type:'type',p:'<b>'+esc(w.en)+'</b><span class="hint">'+esc(w.s)+(w.pos==='n'?' &middot; include el / la':'')+'</span>',
+ acc:vAcc(w),show:w.es,art:w.pos==='n',why:w.note?esc(w.note):''}}
+function qVocMC(w){const pool=ALLV.filter(x=>x.k===w.k&&x.en!==w.en);const d=shuf(pool).slice(0,3).map(x=>esc(x.en));
+ return{id:'vm|'+w.es,topic:'voc',type:'mc',p:'What does <b>'+esc(w.es)+'</b> mean?',choices:[esc(w.en),...d],ans:esc(w.en),why:w.note?esc(w.note):''}}
+
+const QWS=[['¿Quién es tu amigo?','Who is your friend?'],['¿Por qué corres?','Why are you running?'],['¿Qué comes para el almuerzo?','What do you eat for lunch?'],
+ ['¿Dónde está tu casa?','Where is your house?'],['¿Cuáles clases son tus favoritas?','Which classes are your favorites?'],['¿Cuándo es el examen?','When is the exam?'],
+ ['¿Cómo estás hoy?','How are you today?'],['¿Cuántos hermanos tienes?','How many siblings do you have?'],['¿Cuánto cuesta el celular?','How much does the cell phone cost?'],
+ ['¿Adónde vas después de clase?','Where are you going after class?'],['¿De dónde es tu familia?','Where is your family from?'],['¿Quiénes son tus amigos?','Who are your friends?'],
+ ['¿Cuál es tu contraseña?','What is your password?'],['¿Cómo es tu habitación?','What is your bedroom like?'],['¿Cuándo publicas fotos?','When do you post photos?'],
+ ['¿Por qué no subes el video?',"Why don't you upload the video?"],['¿Qué hay en la cocina?','What is there in the kitchen?'],['¿Cuántas sillas hay en el comedor?','How many chairs are there in the dining room?']];
+const QWW=[['quién','who'],['quiénes','who (plural)'],['qué','what'],['dónde','where'],['adónde','to where'],['de dónde','from where'],['cuándo','when'],['por qué','why'],['cómo','how'],['cuál','which / what (one)'],['cuáles','which (plural)'],['cuánto','how much'],['cuántos','how many']];
+function qQW(){if(Math.random()<.6){const s=rnd(QWS);const d=shuf(QWS.filter(x=>x!==s)).slice(0,3).map(x=>esc(x[1]));
+  return{id:'qw|'+s[0],topic:'qw',type:'mc',p:'What does this mean?<br><b>'+esc(s[0])+'</b>',choices:[esc(s[1]),...d],ans:esc(s[1])}}
+ const w=rnd(QWW);return{id:'qww|'+w[0],topic:'qw',type:'type',p:'Question word for <b>'+esc(w[1])+'</b>',acc:[w[0]],why:'Question words always have an accent. Por qué (two words, accent) = why. Porque (one word) = because.'}}
+
+const SEB=[['Patricia ___ preocupada hoy.',2,'e','feelings / emotions right now'],['Mis amigos y yo ___ muy atléticos.',3,'s','description / personality'],
+ ['Mi familia ___ del estado de Washington originalmente.',2,'s','origin (where someone is from)'],['Mis padres ___ inteligentes y trabajadores.',5,'s','characteristics'],
+ ['La universidad a la que ella asiste ___ en Denver.',2,'e','location'],['Yo ___ cansado después de la clase.',0,'e','condition right now'],['Tú ___ muy simpático.',1,'s','personality'],
+ ['La cocina ___ al lado del comedor.',2,'e','location'],['Hoy ___ el 17 de diciembre.',2,'s','date'],['___ las once de la mañana.',5,'s','time of day (son las...)'],
+ ['Nosotros ___ estudiando para el examen.',3,'e','present progressive always uses estar'],['Ella ___ mi profesora de español.',2,'s','occupation / relationship'],
+ ['Los estudiantes ___ nerviosos hoy.',5,'e','emotion right now'],['La casa ___ grande y moderna.',2,'s','description'],['¿Dónde ___ mis audífonos?',5,'e','location'],
+ ['Vosotros ___ de España.',4,'s','origin'],['Mi hermano ___ enfermo hoy.',2,'e','health / condition'],['El sofá ___ de cuero (leather).',2,'s','material (what it is made of)'],
+ ['Tú ___ en el sótano.',1,'e','location'],['Yo ___ estudiante en Brebeuf.',0,'s','identity / occupation'],['Las ventanas ___ abiertas.',5,'e','condition'],
+ ['Mi perro ___ muy contento hoy.',2,'e','emotion right now'],['Nosotros ___ de Indiana.',3,'s','origin'],['¿Cómo ___ tú hoy?',1,'e','how someone is feeling']];
+function qSE(b){b=b||rnd(SEB);const f=(b[2]==='s'?SER:ESTAR)[b[1]];
+ return{id:'se|'+b[0],topic:'se',type:'type',p:esc(b[0]).replace('___','<b>______</b>')+'<span class="hint">Pick ser or estar and conjugate it.</span>',acc:[f],
+  why:(b[2]==='s'?'SER':'ESTAR')+': '+b[3]+'.'}}
+
+function qStem(v,i){v=v||rnd(STEM);if(i==null)i=rnd([0,1,2,3,4,5]);const sj=i===2?rnd(['él','ella','usted']):i===5?rnd(['ellos','ellas','ustedes']):['yo','tú','','nosotros','vosotros'][i];
+ const f=stemConj(v,i);return{id:'st|'+v[0]+'|'+i,topic:'stem',type:'type',p:'<b>'+v[0].toUpperCase()+'</b> ('+esc(v[1])+', '+v[2].toUpperCase()+') &middot; <b>'+sj+'</b>',acc:[f],
+  why:(i===3||i===4?'Nosotros and vosotros never change the stem.':'The stem changes '+v[2]+' in every form except nosotros and vosotros.')+(v[3]?' Yo form is irregular: '+v[3]+'.':'')}}
+
+const PSUBJ=[['Raquel',2,'is'],['Mi mamá',2,'is'],['Nosotros',3,'are'],['Tú',1,'are'],['Yo',0,'am'],['Los candidatos',5,'are'],['Vosotros',4,'are'],['Mis amigos',5,'are'],['Ustedes',5,'are'],['Ella',2,'is']];
+function qProg(){if(Math.random()<.35){const v=rnd(REG);return{id:'pp|'+v[0],topic:'prog',type:'type',p:'Present participle of <b>'+v[0].toUpperCase()+'</b> ('+v[1]+')',acc:[part(v[0])],
+  why:'-AR &rarr; -ando. -ER / -IR &rarr; -iendo.'}}
+ const v=rnd(REG),s=rnd(PSUBJ),ans=ESTAR[s[1]]+' '+part(v[0]);
+ return{id:'ps|'+v[0]+'|'+s[0],topic:'prog',type:'type',p:esc(s[0])+' <b>('+s[2]+' '+v[2]+')</b><span class="hint">Write estar + present participle.</span>',
+  acc:[ans,s[0].toLowerCase()+' '+ans],show:s[0]+' '+ans,why:'ESTAR ('+ESTAR[s[1]]+') + '+part(v[0])+'.'}}
+
+const DEM={n:[['este','esta'],['estos','estas']],m:[['ese','esa'],['esos','esas']],f:[['aquel','aquella'],['aquellos','aquellas']]};
+const DEMN=[['gato','m',0,'cat'],['casa','f',0,'house'],['zapatos','m',1,'shoes'],['libros','m',1,'books'],['árboles','m',1,'trees'],['mesa','f',0,'table'],['sofá','m',0,'sofa'],
+ ['lámpara','f',0,'lamp'],['ventanas','f',1,'windows'],['perro','m',0,'dog'],['sillas','f',1,'chairs'],['celular','m',0,'cell phone'],['computadora','f',0,'computer'],['flores','f',1,'flowers'],
+ ['espejo','m',0,'mirror'],['cama','f',0,'bed'],['estantes','m',1,'shelves'],['puertas','f',1,'doors'],['cocina','f',0,'kitchen'],['cargador','m',0,'charger'],['aplicaciones','f',1,'apps'],['garaje','m',0,'garage']];
+function qDem(){const n=rnd(DEMN),d=rnd(['n','m','f']);const w=DEM[d][n[2]][n[1]==='m'?0:1];
+ const en=(d==='n'?(n[2]?'These':'This'):(n[2]?'Those':'That'))+' '+n[3]+(d==='f'?' over there':'');
+ return{id:'dm|'+n[0]+'|'+d,topic:'dem',type:'type',p:'<b>'+en+'</b>',acc:[w+' '+n[0]],
+  why:'this/these = este, esta, estos, estas &middot; that/those = ese, esa, esos, esas &middot; that/those over there = aquel, aquella, aquellos, aquellas. "'+n[0]+'" is '+(n[1]==='m'?'masculine':'feminine')+(n[2]?' plural':' singular')+'.'}}
+
+const DOPB=[['Ella','dice','la verdad'],['Mi mamá','hace','el pastel'],['El supermercado','vende','las naranjas'],['El jugador','patea','la pelota'],['Tú','ganas','todos los juegos'],
+ ['Yo','tengo','el libro'],['Nosotros','compramos','los muebles'],['Mi papá','limpia','la cocina'],['Ellos','miran','la televisión'],['Yo','uso','la computadora portátil'],
+ ['Mis amigos','publican','las fotos'],['Ella','borra','los comentarios'],['Nosotros','abrimos','las ventanas'],['Yo','busco','el cargador'],['Mi hermano','lava','los platos'],
+ ['Tú','necesitas','la contraseña'],['Ustedes','venden','la casa'],['Yo','leo','los mensajes'],['Él','cierra','la puerta'],['Mi abuela','descarga','la aplicación'],['Tú','actualizas','el perfil'],['Ellas','comparten','los enlaces']];
+const DOPR={el:'lo',la:'la',los:'los',las:'las',todos:'los'};
+function qDop(b){b=b||rnd(DOPB);const pr=DOPR[b[2].split(' ')[0]];const ans=b[0]+' '+pr+' '+b[1];const acc=[ans];if(b[2].startsWith('todos'))acc.push(ans+' todos');
+ return{id:'do|'+b.join(' '),topic:'dop',type:'type',p:esc(b[0]+' '+b[1]+' '+b[2])+' &gt;&gt;&gt;<span class="hint">Replace the direct object with a pronoun.</span>',acc,show:ans,
+  why:'"'+b[2]+'" &rarr; <b>'+pr+'</b>. The pronoun goes right before the conjugated verb. el &rarr; lo, la &rarr; la, los &rarr; los, las &rarr; las.'}}
+
+const CMDV=[['limpiar','tu habitación'],['comer','el pastel'],['correr','rápidamente'],['escuchar','la conversación'],['trabajar','duro'],['bailar','en la fiesta'],['hablar','con tu hermano'],
+ ['estudiar','para el examen'],['beber','el agua'],['escribir','la carta'],['abrir','la ventana'],['compartir','la foto'],['subir','el video'],['borrar','el comentario'],
+ ['cerrar','la puerta','cierr'],['volver','a casa','vuelv'],['dormir','ocho horas','duerm'],['pedir','ayuda','pid'],['leer','el libro'],['vender','tu celular'],['llamar','a tu abuela'],['contestar','el teléfono'],['etiquetar','a tus amigos'],['añadir','sal']];
+function cmdForms(c){const st=c[2]||base(c[0]),ar=cls(c[0])==='ar';return[st+(ar?'a':'e'),'no '+st+(ar?'es':'as')]}
+function qCmd(c,dir){c=c||rnd(CMDV);if(dir==null)dir=Math.random()<.5?0:1;const [a,n]=cmdForms(c);
+ const from=dir===0?a:n,to=dir===0?n:a;const acc=[to+' '+c[1],to];if(c[1]==='rápidamente')acc.push(to+' rapidamente');
+ return{id:'cm|'+c[0]+'|'+dir,topic:'cmd',type:'type',p:'<b>¡'+esc(cap(from)+' '+c[1])+'!</b> &gt;&gt;&gt;<span class="hint">Make it '+(dir===0?'negative':'affirmative')+'.</span>',acc,show:'¡'+cap(to)+' '+c[1]+'!',
+  why:'Affirmative tú = the él form ('+a+'). Negative = no + swap the vowel and add -s: -ar &rarr; -es, -er/-ir &rarr; -as ('+n+').'}}
+
+const PRS=[['Nosotros',3,'we'],['Mi hermana',2,'my sister'],['Ustedes',5,'you all'],['Tú',1,'you'],['Mis amigas',5,'my friends'],['Yo',0,'I'],['Vosotros',4,'you all (Spain)'],['Ella',2,'she'],['Ellos',5,'they'],['Mi papá',2,'my dad']];
+function qPret(){const v=rnd(REG.filter(x=>!(/(car|gar|zar)$/.test(x[0])))),s=rnd(PRS);const f=pret(v[0],s[1]);
+ return{id:'pr|'+v[0]+'|'+s[1],topic:'pret',type:'type',p:esc(s[0])+' ______ ('+v[0]+')<span class="hint">Preterite: '+s[2]+' '+v[3]+'</span>',acc:[f],
+  why:(cls(v[0])==='ar'?'-AR: é, aste, ó, amos, asteis, aron':'-ER / -IR: í, iste, ió, imos, isteis, ieron')+'.'+(s[1]===3?' Nosotros looks the same as the present for -ar and -ir verbs.':'')}}
+
+const TRB=[
+['My ideal house has three bedrooms and three bathrooms.','Mi casa ideal tiene tres habitaciones y tres baños.',[['mi casa ideal'],['tiene'],['tres habitaciones','tres dormitorios','tres cuartos'],['tres baños']]],
+['The study is spacious with many shelves for books.','El despacho es espacioso con muchos estantes para libros.',[['el despacho'],['es espacioso'],['con muchos estantes'],['para libros','para los libros']]],
+['The house has a big garage for two cars.','La casa tiene un garaje grande para dos coches.',[['la casa tiene'],['un garaje grande','un gran garaje'],['para dos coches','para dos carros','para dos autos']]],
+['The living room is luminous and has two sofas, three armchairs, and a fireplace.','La sala de estar es luminosa y tiene dos sofás, tres sillones y una chimenea.',[['la sala de estar','la sala'],['es luminosa'],['tiene dos sofás'],['tres sillones'],['una chimenea']]],
+['The garden is very big with lots of trees and flowers in the summer.','El jardín es muy grande con muchos árboles y flores en el verano.',[['el jardín'],['es muy grande'],['con muchos árboles'],['flores'],['en el verano']]],
+['The kitchen has a refrigerator, a stove, and a microwave.','La cocina tiene un refrigerador, una estufa y un microondas.',[['la cocina'],['tiene'],['un refrigerador'],['una estufa'],['un microondas']]],
+['My bedroom is small but cozy.','Mi habitación es pequeña pero acogedora.',[['mi habitación','mi dormitorio','mi cuarto'],['es pequeña','es pequeño'],['pero'],['acogedora','acogedor']]],
+['There is a mirror and a lamp in the hallway.','Hay un espejo y una lámpara en el pasillo.',[['hay'],['un espejo'],['una lámpara'],['en el pasillo']]],
+['The dining room has a table and six chairs.','El comedor tiene una mesa y seis sillas.',[['el comedor'],['tiene'],['una mesa'],['seis sillas']]],
+['The apartment has a balcony and a terrace.','El apartamento tiene un balcón y una terraza.',[['el apartamento'],['tiene'],['un balcón'],['una terraza']]],
+['The basement is dark and has a big television.','El sótano es oscuro y tiene una televisión grande.',[['el sótano'],['es oscuro'],['tiene'],['una televisión grande','un televisor grande','una gran televisión']]],
+['The laundry room has a washing machine.','La lavandería tiene una lavadora.',[['la lavandería'],['tiene'],['una lavadora']]],
+['My bedroom has a bed, a dresser, and a nightstand.','Mi habitación tiene una cama, una cómoda y una mesita de noche.',[['mi habitación','mi dormitorio','mi cuarto'],['una cama'],['una cómoda'],['una mesita de noche']]],
+['The house has an attic and a basement.','La casa tiene un ático y un sótano.',[['la casa tiene'],['un ático'],['un sótano']]]];
+function qTr(b,pts){b=b||rnd(TRB);return{id:'tr|'+b[0],topic:'tr',type:'tr',p:'<b>'+esc(b[0])+'</b>',acc:[b[1]],kws:b[2],show:b[1],pts:pts||1,
+ why:'Adjectives go after the noun and match it (la sala es luminosa, el despacho es espacioso). Use tiene for "has" and hay for "there is / are".'}}
+
+function vocPick(){const pool=ALLV.filter(w=>w.core||w.k==='trx');return rnd(pool)}
+const GEN={voc:()=>Math.random()<.65?qVocType(vocPick()):qVocMC(vocPick()),qw:qQW,se:()=>qSE(),stem:()=>qStem(),prog:qProg,dem:qDem,dop:()=>qDop(),cmd:()=>qCmd(),pret:qPret,tr:()=>qTr()};
+
+/* ============ nav ============ */
+const views={};
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+function show(v){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));views[v]&&views[v]();window.scrollTo(0,0)}
+
+/* ============ start / progress ============ */
+function renderProgress(){const box=$('progbox');let h='<div class="stat">';
+ TOPK.forEach(k=>{const t=ST.t[k]||{r:0,w:0},n=t.r+t.w,p=n?Math.round(100*t.r/n):null;
+  h+='<div>'+TOP[k]+' <span class="dim small">'+(n?n+' done':'not started')+'</span><div class="prog"><i style="width:'+(p||0)+'%;background:'+(p==null?'var(--line)':p>=80?'var(--good)':p>=65?'var(--warn)':'var(--bad)')+'"></i></div></div><div class="small">'+(p==null?'&ndash;':p+'%')+'</div>'});
+ h+='</div>';const g=Object.keys(ST.guide).length;h+='<p class="small">Study guide: <b>'+g+' / '+GUIDE_N+'</b> right &middot; Misses to redo: <b>'+Object.keys(ST.miss).length+'</b>'+
+  (ST.exams.length?' &middot; Practice exams: '+ST.exams.map(x=>x+'%').join(', '):'')+'</p>';box.innerHTML=h}
+views.start=renderProgress;
+$('resetbtn').onclick=()=>{if(confirm('Reset all progress on this device?')){ST={t:{},miss:{},guide:{},exams:[]};save();renderProgress()}};
+
+/* ============ study guide ============ */
+const G=[];
+G.push({h:'I. LingCo vocabulary units',note:'Unidad 1 (Mi vida digital): La tecnología, Actividades en línea, ¿Cuándo?, La seguridad digital, Las redes sociales. Unidad 2 (La vivienda): Las partes de la casa, En la cocina, Los muebles. Practice these in the Vocab tab.',qs:[]});
+G.push({h:'II. Las palabras interrogativas / Question words',note:'What do the following sentences mean?',qs:QWS.slice(0,5).map(s=>{const d=shuf(QWS.slice(5)).slice(0,3).map(x=>esc(x[1]));
+ return{id:'g|qw|'+s[0],topic:'qw',type:'mc',p:'<b>'+esc(s[0])+'</b>',choices:[esc(s[1]),...d],ans:esc(s[1])}})});
+G.push({h:'III. Ser y estar',note:'Decide SER or ESTAR, then conjugate.',qs:SEB.slice(0,5).map(b=>Object.assign(qSE(b),{id:'g|se|'+b[0]}))});
+const chart=(v,miss)=>miss.map(i=>Object.assign(qStem(v,i),{id:'g|st|'+v[0]+'|'+i,p:'<b>'+v[0].toUpperCase()+'</b> ('+v[2].toUpperCase()+') &middot; <b>'+['yo','tú','usted / él / ella','nosotros/as','vosotros/as','ustedes / ellos / ellas'][i]+'</b>'+
+ '<span class="hint">Given on the guide: '+[0,1,2,3,4,5].filter(x=>!miss.includes(x)).map(x=>['yo','tú','él','nosotros','vosotros','ellos'][x]+' '+stemConj(v,x)).join(', ')+'</span>'}));
+const SV=k=>STEM.find(v=>v[0]===k);
+G.push({h:'IV. Verbos con cambio de raíz / Stem-changing verbs',note:'Fill in the missing forms of each chart.',qs:[...chart(SV('entender'),[1,3,5]),...chart(SV('recordar'),[0,2,4]),...chart(SV('decir'),[3,4,5])]});
+const PG=[['Raquel','estudiar',2,'is studying'],['Nosotros','correr',3,'are running'],['Tú no me','escuchar',1,'are listening'],['Los candidatos','celebrar',5,'are celebrating'],['¿Vosotros','vivir',4,'are living']];
+G.push({h:'V. El presente progresivo',note:'Present participles, then estar + participle.',qs:[...['trabajar','aprender','escribir'].map(v=>({id:'g|pp|'+v,topic:'prog',type:'type',p:'<b>'+v.toUpperCase()+'</b> &rarr; present participle',acc:[part(v)],why:'-AR &rarr; -ando. -ER / -IR &rarr; -iendo.'})),
+ ...PG.map(x=>{const a=ESTAR[x[2]]+' '+part(x[1]);const full=x[0]+' '+a+(x[0][0]==='¿'?' en Madrid?':'');
+  return{id:'g|ps|'+x[1],topic:'prog',type:'type',p:esc(x[0])+' <b>('+x[3]+')</b>'+(x[0][0]==='¿'?' en Madrid?':'')+'<span class="hint">Write the full sentence or just the verb part.</span>',
+  acc:[a,norm(full),norm(full).replace(/ en madrid$/,''),'no me '+a],show:full,why:'ESTAR ('+ESTAR[x[2]]+') + '+part(x[1])+'.'}})]});
+const GD=[['This cat','este gato'],['That house over there','aquella casa'],['Those shoes','esos zapatos'],['These books','estos libros'],['Those trees over there','aquellos árboles']];
+G.push({h:'VI. Los adjetivos demostrativos',note:'Write in Spanish.',qs:GD.map(x=>({id:'g|dm|'+x[0],topic:'dem',type:'type',p:'<b>'+x[0]+'</b>',acc:[x[1]],why:'este/esta/estos/estas = this/these &middot; ese/esa/esos/esas = that/those &middot; aquel/aquella/aquellos/aquellas = over there.'}))});
+G.push({h:'VII. Los pronombres de objeto directo',note:'Replace the direct object with a pronoun. (Yo tengo el libro >>> Yo lo tengo)',qs:DOPB.slice(0,5).map(b=>Object.assign(qDop(b),{id:'g|do|'+b[2]}))});
+const GC=[[CMDV[0],0],[CMDV[1],1],[CMDV[2],0],[CMDV[3],0],[CMDV[4],0]];
+G.push({h:'VIII. Los mandatos informales',note:'Affirmative &rarr; negative, negative &rarr; affirmative. (¡Baila! >>> ¡No bailes!)',qs:GC.map(x=>Object.assign(qCmd(x[0],x[1]),{id:'g|cm|'+x[0][0]}))});
+const GP=[['Nosotros','vivir',3,'cerca de la biblioteca.'],['Mi hermana','estudiar',2,'la biología en la universidad.'],['¿Ustedes','hablar',5,'italiano durante las vacaciones en Italia?'],['¿Tú','aprender',1,'a jugar a ajedrez el verano pasado?'],['Mis amigas','comer',5,'la cena con mi familia y yo.']];
+G.push({h:'IX. Regular verbs in the preterite',note:'Conjugate the verb in parentheses.',qs:GP.map(x=>({id:'g|pr|'+x[1],topic:'pret',type:'type',p:esc(x[0])+' ______ ('+x[1]+') '+esc(x[3]),acc:[pret(x[1],x[2])],
+ why:(cls(x[1])==='ar'?'-AR: é, aste, ó, amos, asteis, aron':'-ER / -IR: í, iste, ió, imos, isteis, ieron')+'.'}))});
+G.push({h:'X. Escribir en español / Translation',note:'Translate into Spanish. It checks the key parts; compare the rest with the model answer.',qs:TRB.slice(0,5).map(b=>Object.assign(qTr(b),{id:'g|tr|'+b[0]}))});
+const GUIDE_N=G.reduce((a,s)=>a+s.qs.length,0);
+let guideBuilt=false;
+views.guide=()=>{const upd=()=>{$('guidecount').textContent=Object.keys(ST.guide).length+' / '+GUIDE_N+' right so far.'};upd();if(guideBuilt)return;guideBuilt=true;
+ const box=$('guidebox');G.forEach(s=>{const h=document.createElement('h2');h.innerHTML=s.h;box.appendChild(h);const n=document.createElement('div');n.className='secnote';n.innerHTML=s.note;box.appendChild(n);
+  if(!s.qs.length){const b=document.createElement('button');b.className='btn';b.textContent='Go to Vocab';b.onclick=()=>show('vocab');box.appendChild(b)}
+  s.qs.forEach((q,i)=>{const el=card(q,box,ok=>{if(ok)ST.guide[q.id]=1;save();upd()},{tag:(i+1)+'',onNext:()=>{let nx=el.nextElementSibling;while(nx&&!nx._focus)nx=nx.nextElementSibling;nx&&nx._focus()}})})})};
+
+/* ============ drills ============ */
+let dsel=new Set(TOPK),missMode=false,streak=0;
+function drawChips(){const c=$('drillchips');c.innerHTML='';TOPK.forEach(k=>{const b=document.createElement('button');b.className='chip'+(dsel.has(k)?' on':'');b.textContent=TOP[k];
+ b.onclick=()=>{dsel.has(k)?dsel.delete(k):dsel.add(k);missMode=false;drawChips();nextDrill()};c.appendChild(b)});
+ $('drillmiss').textContent='Redo my misses ('+Object.keys(ST.miss).length+')'}
+function nextDrill(){const box=$('drillbox');box.innerHTML='';let q;
+ if(missMode){const m=Object.values(ST.miss);if(!m.length){missMode=false;box.innerHTML='<div class="card">No misses left. Nice.</div>';drawChips();return}q=JSON.parse(JSON.stringify(rnd(m)));delete q.shuffled}
+ else{if(!dsel.size){box.innerHTML='<div class="card dim">Pick at least one topic.</div>';return}q=GEN[rnd([...dsel])]()}
+ const el=card(q,box,ok=>{streak=ok?streak+1:0;$('streak').textContent=streak>1?streak+' in a row':'';drawChips();
+  const nb=document.createElement('button');nb.className='btn primary';nb.textContent='Next (Enter)';nb.style.marginTop='10px';nb.onclick=nextDrill;el.appendChild(nb);
+  if(q.type==='mc')nb.focus()},{tag:(missMode?'Redo miss · ':'')+TOP[q.topic],onNext:nextDrill});el._focus&&el._focus()}
+$('drillall').onclick=()=>{dsel=new Set(TOPK);missMode=false;drawChips();nextDrill()};
+$('drillnone').onclick=()=>{dsel=new Set();drawChips();nextDrill()};
+$('drillmiss').onclick=()=>{missMode=true;nextDrill()};
+let drillBuilt=false;views.drill=()=>{drawChips();if(!drillBuilt){drillBuilt=true;nextDrill()}};
+
+/* ============ vocab ============ */
+let vsel=new Set(VOC.map(s=>s.k)),vmode='type',vdeck=[],vi=0,vflipEn=true;
+function vpool(){return ALLV.filter(w=>vsel.has(w.k)&&(!$('vcore').checked||w.core||w.k==='trx'))}
+function drawV(){const c=$('vchips');c.innerHTML='';VOC.forEach(s=>{const n=s.items.length;const b=document.createElement('button');b.className='chip'+(vsel.has(s.k)?' on':'');b.textContent=s.s+' ('+n+')';
+ b.onclick=()=>{vsel.has(s.k)?vsel.delete(s.k):vsel.add(s.k);drawV();startV()};c.appendChild(b)})}
+function startV(){vdeck=shuf(vpool());vi=0;renderV()}
+function renderV(){const box=$('vbox');box.innerHTML='';
+ if(vmode==='list'){let h='';VOC.filter(s=>vsel.has(s.k)).forEach(s=>{h+='<div class="card"><h3>'+esc(s.s)+'</h3><table>';s.items.filter(it=>!$('vcore').checked||it[5]||s.k==='trx').forEach(it=>{h+='<tr><td><b>'+esc(it[0])+'</b></td><td>'+esc(it[1])+'</td><td class="dim small">'+(it[5]?'LingCo':'class / book')+(it[4]?' &middot; '+esc(it[4]):'')+'</td></tr>'});h+='</table></div>'});box.innerHTML=h||'<div class="card dim">Pick a set.</div>';return}
+ if(!vdeck.length){box.innerHTML='<div class="card dim">Pick a set.</div>';return}
+ if(vi>=vdeck.length){box.innerHTML='<div class="card">Done with this round. <button class="btn primary" id="vagain">Go again</button></div>';$('vagain').onclick=startV;return}
+ const w=vdeck[vi];const head=document.createElement('div');head.className='small dim';head.textContent=(vi+1)+' / '+vdeck.length;box.appendChild(head);
+ const pb=document.createElement('div');pb.className='prog';pb.innerHTML='<i style="width:'+(100*vi/vdeck.length)+'%"></i>';box.appendChild(pb);
+ if(vmode==='flash'){const f=document.createElement('div');f.className='card flash';let back=false;
+  const draw=()=>{f.innerHTML=back?'<div>'+esc(vflipEn?w.es:w.en)+'<small>'+esc(vflipEn?w.en:w.es)+(w.note?' &middot; '+esc(w.note):'')+'</small></div>':'<div>'+esc(vflipEn?w.en:w.es)+'<small>tap to flip</small></div>'};
+  draw();f.onclick=()=>{back=!back;draw()};box.appendChild(f);
+  const r=document.createElement('div');r.className='bar';r.innerHTML='<button class="btn" id="vagain2">Again</button><button class="btn primary" id="vgot">Got it</button><button class="btn sm" id="vdir">Front: '+(vflipEn?'English':'Spanish')+'</button>';box.appendChild(r);
+  $('vgot').onclick=()=>{vi++;renderV()};$('vagain2').onclick=()=>{vdeck.push(w);vi++;renderV()};$('vdir').onclick=()=>{vflipEn=!vflipEn;renderV()};return}
+ const q=vmode==='mc'?qVocMC(w):qVocType(w);
+ const adv=()=>{vi++;renderV()};
+ const el=card(q,box,ok=>{if(!ok)vdeck.push(w);const nb=document.createElement('button');nb.className='btn primary';nb.textContent='Next (Enter)';nb.style.marginTop='10px';nb.onclick=adv;el.appendChild(nb);if(q.type==='mc')nb.focus()},{tag:w.s,onNext:adv});
+ el._focus&&el._focus()}
+document.querySelectorAll('#v-vocab [data-m]').forEach(b=>b.onclick=()=>{vmode=b.dataset.m;document.querySelectorAll('#v-vocab [data-m]').forEach(x=>x.classList.toggle('on',x===b));startV()});
+$('vall').onclick=()=>{vsel=new Set(VOC.map(s=>s.k));drawV();startV()};
+$('vu1').onclick=()=>{vsel=new Set(['tec','act','cua','seg','red']);drawV();startV()};
+$('vu2').onclick=()=>{vsel=new Set(['cas','coc','mue','trx']);drawV();startV()};
+$('vcore').onchange=startV;
+let vBuilt=false;views.vocab=()=>{if(!vBuilt){vBuilt=true;drawV();startV()}};
+
+/* ============ practice exam ============ */
+const EXAMPLAN=[['voc',10],['qw',4],['se',5],['stem',5],['prog',5],['dem',4],['dop',4],['cmd',4],['pret',5],['tr',3]];
+let EX=null;
+function buildExam(){const qs=[];const seen=new Set();
+ EXAMPLAN.forEach(([k,n])=>{let tries=0;while(qs.filter(q=>q.topic===k).length<n&&tries<200){tries++;const q=k==='tr'?qTr(null,3):GEN[k]();if(seen.has(q.id))continue;seen.add(q.id);qs.push(q)}});
+ return{qs,i:0,pts:0,max:qs.reduce((a,q)=>a+(q.pts||1),0),by:{}}}
+function examIntro(){$('exambox').innerHTML='<div class="card"><h3>Practice exam</h3><p class="small">'+EXAMPLAN.reduce((a,x)=>a+x[1],0)+' questions in the same formats as the real one: vocab, question words, ser/estar, stem-changers, progressive, demonstratives, direct object pronouns, commands, preterite, and 3 translations (worth 3 points each, partial credit for each key part). Accents count, just like the real exam.</p><p class="small">Goal: <b>80%+</b>. You need about 73% on the real one to keep your B-.</p><button class="btn primary" id="exgo">Start</button></div>';
+ $('exgo').onclick=()=>{EX=buildExam();examStep()}}
+function examStep(){const box=$('exambox');box.innerHTML='';
+ if(EX.i>=EX.qs.length){const p=Math.round(100*EX.pts/EX.max);ST.exams.push(p);save();
+  let h='<div class="card"><div class="tag">Your score</div><div class="big" style="color:'+(p>=80?'var(--good)':p>=73?'var(--warn)':'var(--bad)')+'">'+p+'%</div><p class="small">'+(Math.round(EX.pts*10)/10)+' / '+EX.max+' points. '+
+   (p>=80?'That keeps your B- with room to spare.':p>=73?'Right around what you need. Drill the weak topics below and try again.':'Below the 73% you need. Drill the topics below, then take it again.')+'</p><table><tr><th>Topic</th><th>Score</th></tr>';
+  const weak=[];Object.entries(EX.by).forEach(([k,v])=>{const pp=Math.round(100*v[0]/v[1]);if(pp<80)weak.push(k);h+='<tr><td>'+TOP[k]+'</td><td style="color:'+(pp>=80?'var(--good)':pp>=60?'var(--warn)':'var(--bad)')+'">'+(Math.round(v[0]*10)/10)+' / '+v[1]+'</td></tr>'});
+  h+='</table><div class="bar" style="margin-top:12px">'+(weak.length?'<button class="btn primary" id="exweak">Drill my weak topics</button>':'')+'<button class="btn" id="exagain">New practice exam</button></div></div>';box.innerHTML=h;
+  $('exagain').onclick=()=>{EX=buildExam();examStep()};if(weak.length)$('exweak').onclick=()=>{dsel=new Set(weak);missMode=false;show('drill');drawChips();nextDrill()};return}
+ const q=EX.qs[EX.i];const hd=document.createElement('div');hd.className='small dim';hd.textContent='Question '+(EX.i+1)+' of '+EX.qs.length+' · '+(Math.round(EX.pts*10)/10)+' pts so far';box.appendChild(hd);
+ const pb=document.createElement('div');pb.className='prog';pb.innerHTML='<i style="width:'+(100*EX.i/EX.qs.length)+'%"></i>';box.appendChild(pb);
+ const adv=()=>{EX.i++;examStep()};
+ const el=card(q,box,(ok,sc)=>{const w=q.pts||1;const s=q.type==='tr'?sc:(ok?w:0);EX.pts+=s;const b=EX.by[q.topic]=EX.by[q.topic]||[0,0];b[0]+=s;b[1]+=w;
+  const nb=document.createElement('button');nb.className='btn primary';nb.textContent=EX.i+1<EX.qs.length?'Next (Enter)':'See my score';nb.style.marginTop='10px';nb.onclick=adv;el.appendChild(nb);if(q.type==='mc')nb.focus()},
+  {tag:TOP[q.topic]+(q.pts>1?' · '+q.pts+' pts':''),onNext:adv});el._focus&&el._focus()}
+views.exam=()=>{if(!EX)examIntro()};
+
+/* ============ cheat sheet ============ */
+function stemTable(v){return '<tr><td><b>'+v[0]+'</b> <span class="dim">'+v[2]+'</span></td>'+[0,1,2,3,4,5].map(i=>'<td>'+stemConj(v,i)+'</td>').join('')+'</tr>'}
+$('cheatbox').innerHTML=
+'<div class="card"><h3>II. Question words (always have accents)</h3><table>'+QWW.map(w=>'<tr><td><b>'+w[0]+'</b></td><td>'+w[1]+'</td></tr>').join('')+'</table><p class="small dim">¿Por qué? = why. Porque = because. ¿Qué? + noun often means "which" (¿Qué aplicación usas?).</p></div>'+
+'<div class="card"><h3>III. Ser vs. estar</h3><table><tr><th>SER (permanent-ish)</th><th>ESTAR (location and condition)</th></tr><tr><td>Description, personality, origin, occupation, date, time, material, relationships</td><td>Location, feelings/emotions, health, conditions right now, the present progressive</td></tr>'+
+'<tr><td>soy, eres, es, somos, sois, son</td><td>estoy, estás, está, estamos, estáis, están</td></tr></table><p class="small dim">Trick: "How you feel and where you are, that\'s when you use estar."</p></div>'+
+'<div class="card"><h3>IV. Stem-changing verbs ("boot" verbs)</h3><p class="small">The stem changes in every form <b>except nosotros and vosotros</b>. Endings stay regular.</p><div style="overflow-x:auto"><table><tr><th></th><th>yo</th><th>tú</th><th>él</th><th>nosotros</th><th>vosotros</th><th>ellos</th></tr>'+
+ ['entender','recordar','decir','pedir','dormir','jugar'].map(k=>stemTable(STEM.find(v=>v[0]===k))).join('')+'</table></div><p class="small dim">decir and seguir have irregular yo forms: digo, sigo.</p></div>'+
+'<div class="card"><h3>V. Present progressive (is ___ing)</h3><p class="small"><b>estar + present participle.</b> -AR &rarr; <b>-ando</b> (trabajando). -ER / -IR &rarr; <b>-iendo</b> (aprendiendo, escribiendo).</p><p class="small">Raquel está estudiando. Nosotros estamos corriendo. Tú no me estás escuchando. ¿Vosotros estáis viviendo en Madrid?</p></div>'+
+'<div class="card"><h3>VI. Demonstrative adjectives</h3><table><tr><th></th><th>masc.</th><th>fem.</th><th>masc. pl.</th><th>fem. pl.</th></tr><tr><td>this / these</td><td>este</td><td>esta</td><td>estos</td><td>estas</td></tr><tr><td>that / those</td><td>ese</td><td>esa</td><td>esos</td><td>esas</td></tr><tr><td>over there</td><td>aquel</td><td>aquella</td><td>aquellos</td><td>aquellas</td></tr></table><p class="small dim">"This and these have t\'s." Match the noun: aquellos árboles, esas sillas.</p></div>'+
+'<div class="card"><h3>VII. Direct object pronouns</h3><p class="small">Replace the thing receiving the action. <b>el &rarr; lo, la &rarr; la, los &rarr; los, las &rarr; las.</b> The pronoun goes <b>right before the conjugated verb</b>.</p><p class="small">Ella dice la verdad &rarr; Ella <b>la</b> dice. Mi mamá hace el pastel &rarr; Mi mamá <b>lo</b> hace. El supermercado vende las naranjas &rarr; El supermercado <b>las</b> vende.</p><p class="small dim">Also: me, te, nos, os (me, you, us, you all).</p></div>'+
+'<div class="card"><h3>VIII. Informal (tú) commands</h3><table><tr><th></th><th>-AR</th><th>-ER / -IR</th></tr><tr><td>Affirmative = él form</td><td>¡Limpia!</td><td>¡Come! ¡Escribe!</td></tr><tr><td>Negative = no + swap vowel + s</td><td>¡No limpies!</td><td>¡No comas! ¡No escribas!</td></tr></table><p class="small">Stem-changers keep the change: ¡Cierra! / ¡No cierres! ¡Duerme! / ¡No duermas!</p><p class="small dim">Irregulars seen in class: ser &rarr; ¡Sé!, decir &rarr; ¡Di! (also haz, ve, pon, sal, ten, ven).</p></div>'+
+'<div class="card"><h3>IX. Regular preterite (past tense)</h3><table><tr><th></th><th>-AR (hablar)</th><th>-ER / -IR (comer, vivir)</th></tr>'+[0,1,2,3,4,5].map(i=>'<tr><td>'+['yo','tú','él / ella / usted','nosotros','vosotros','ellos / ustedes'][i]+'</td><td>habl<b>'+PRET.ar[i]+'</b></td><td>com<b>'+PRET.er[i]+'</b> / viv<b>'+PRET.ir[i]+'</b></td></tr>').join('')+'</table><p class="small dim">Watch the accents on yo and él: hablé, habló, comí, comió. Nosotros (hablamos, vivimos) looks the same as the present.</p></div>'+
+'<div class="card"><h3>X. Translation tips (house descriptions)</h3><p class="small">has = <b>tiene</b> &middot; there is / are = <b>hay</b> &middot; adjective after the noun and matching it: <b>la sala es luminosa</b>, <b>el despacho es espacioso</b>, <b>muchos árboles</b>, <b>muchas flores</b>. Plurals: sofá &rarr; sofás, sillón &rarr; sillones, árbol &rarr; árboles, flor &rarr; flores, baño &rarr; baños.</p>'+
+'<p class="small">'+TRB.slice(0,5).map(b=>esc(b[0])+'<br><b>'+esc(b[1])+'</b>').join('<br><br>')+'</p></div>'+
+'<div class="card"><h3>Exam-day tips from her instructions</h3><p class="small">Read every instruction. Use the exam itself as a resource, since there\'s a lot of correct Spanish on it. Do the easiest sections first. Don\'t leave anything blank. Check accents before you turn it in.</p></div>';
+
+renderProgress();
+})();
+</script>
+</body>
+</html>

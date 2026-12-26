@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>US History Semester 1 Final</title>
+<link rel="stylesheet" href="trainer.css?v=1">
+<style>
+:root{--accent:#ff8a5b;--accent-ink:#2b1005}
+.savebar{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--dim);margin-top:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--good);display:inline-block}
+.dot.bad{background:var(--bad)}
+.badge{font-size:10.5px;padding:2px 8px;border-radius:20px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+.badge.new{background:#2a2f3a;color:var(--dim)}.badge.solid{background:rgba(62,207,142,.15);color:var(--good)}
+.badge.iffy{background:rgba(255,176,32,.15);color:var(--warn)}.badge.miss{background:rgba(255,92,92,.15);color:var(--bad)}
+.gcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.gprompt{font-size:15px;color:#dfe3ea;margin:10px 0 12px}
+textarea,input[type=text]{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:9px 11px;font:14px/1.45 inherit;font-family:inherit}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent)}
+.ans{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px;color:#cdd4e0}
+.ans ul,.ans ol{margin:6px 0;padding-left:20px}.ans li{margin:3px 0}
+.yours{background:var(--panel2);border-radius:8px;padding:8px 11px;font-size:13px;color:var(--dim);margin-top:10px;white-space:pre-wrap}
+.grade{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.grade .btn{flex:1;min-width:92px;padding:10px;font-weight:600}
+.g-got{border-color:var(--good)!important;color:var(--good)}.g-iffy{border-color:var(--warn)!important;color:var(--warn)}.g-miss{border-color:var(--bad)!important;color:var(--bad)}
+.g-got.on{background:var(--good);color:#06291a}.g-iffy.on{background:var(--warn);color:#2b1d00}.g-miss.on{background:var(--bad);color:#2b0606}
+.src{font-size:10.5px;padding:1px 7px;border-radius:20px;background:rgba(255,176,32,.14);color:var(--warn);margin-left:6px}
+.u3map{display:block;width:100%;height:auto;max-width:620px;margin:8px auto}
+.mapsm .u3map{max-width:460px}
+.qfoot{display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap}
+.logged{font-size:11.5px;color:var(--dim)}
+.ncrow{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
+.ncrow input[type=checkbox]{margin-top:10px;width:16px;height:16px;accent-color:var(--accent)}
+.ncrow textarea{font-size:13px;min-height:38px;resize:vertical}
+.ncmeta{font-size:11px;color:var(--dim);margin-top:3px}
+.wc{font-size:11px;color:var(--dim);white-space:nowrap;padding-top:9px}
+.meter{height:10px;border-radius:6px;background:var(--panel2);overflow:hidden;margin:8px 0 4px}
+.meter i{display:block;height:100%;background:var(--good);transition:width .2s}
+.meter i.warn{background:var(--warn)}.meter i.bad{background:var(--bad)}
+.cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.ic{width:5in;height:3in;background:#fbfaf4;color:#1b2a4a;border-radius:4px;position:relative;overflow:hidden;
+ box-shadow:0 2px 10px rgba(0,0,0,.4);padding:.12in .14in;font-family:"Bradley Hand","Segoe Print","Comic Sans MS",cursive;line-height:1.18}
+.ic:before{content:"";position:absolute;left:0;right:0;top:.42in;border-top:1px solid #e39a9a}
+#icB:before,#fcIcB:before{display:none}
+.ic .uh{font-weight:700;text-decoration:underline;margin:.04in 0 .01in}
+.ic .uh:first-child{margin-top:0}
+.ic .up{margin:0 0 .02in}
+#fcIcF .nm{font-size:14px;height:.32in;line-height:.32in;margin:0 0 .1in;overflow:hidden}.ic .up b.sep{font-weight:400;color:#7a86a8}
+.ic .lbl{position:absolute;right:6px;bottom:3px;font:9px -apple-system,sans-serif;color:#aaa}
+.ic .nm{font-weight:700;margin-bottom:.06in}
+.ic .ln{margin:0 0 .02in}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:12px;background:var(--panel2);color:var(--dim);margin:2px}
+.unitgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+.unitgrid div{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px;font-size:12.5px}
+.unitgrid b{display:block;font-size:13.5px;margin-bottom:4px}
+.logt td{font-size:12px}.logt td.r-got{color:var(--good)}.logt td.r-iffy{color:var(--warn)}.logt td.r-miss{color:var(--bad)}
+.keyitem{border-bottom:1px solid var(--line);padding:12px 0}
+.keyitem h4{margin:0 0 4px;font-size:14.5px}
+@media print{
+ body{background:#fff}
+ header,main>section:not(#nc),#nc>*:not(.cards),.noprint{display:none!important}
+ #nc{display:block!important}
+ body.pfc #nc{display:none!important}
+ body.pfc main>section#fc{display:block!important}
+ body.pfc #fc>*:not(.cards){display:none!important}
+ .cards{display:block;margin:0}
+ .ic{box-shadow:none;border-radius:0;page-break-after:always;margin:0}
+ @page{size:5in 3in;margin:0}
+}
+
+.badge.mastered{background:rgba(62,207,142,.28);color:var(--good);font-weight:700}
+.q,.gcard{position:relative}.q h4,.gcard .term{padding-right:34px}.q .tag,.gcard .tag{padding-right:34px}
+.qstatbtn{position:absolute;top:10px;right:10px;background:none;border:1px solid var(--line);color:var(--dim);border-radius:7px;width:28px;height:28px;cursor:pointer;font-size:14px;line-height:1;padding:0}
+.qstatbtn:hover,.qstatbtn.on{border-color:var(--accent);color:var(--accent)}
+.qspanel{display:none;background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin:8px 0 10px}.qspanel.open{display:block}
+.qsrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:13px}
+.qsgrid{display:flex;gap:16px;flex-wrap:wrap}.qsgrid div{font-size:10.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.4px}
+.qsgrid span{display:block;font-size:17px;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:600}
+.rdhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--dim)}.rdhead b{color:var(--ink)}
+.rdmk{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:2px}.rdmk .g{color:var(--good)}.rdmk .y{color:var(--warn)}.rdmk .r{color:var(--bad)}.rdmk .n{color:var(--dim)}
+.rdlist td{font-size:12.5px;vertical-align:top}
+.fc h4{margin:14px 0 6px;font-size:14px;letter-spacing:.4px;color:var(--accent)}.fc ul{margin:0;padding-left:18px}.fc li{margin:3px 0;font-size:13.5px;line-height:1.45}
+.hd{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:3px;vertical-align:middle}.hd.g{background:var(--good)}.hd.y{background:var(--warn)}.hd.r{background:var(--bad)}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="index.html">&larr; Study Hub</a>
+  <h1>US History &mdash; Semester 1 Final</h1>
+  <div class="sub">Katie Wolf &middot; Units 1&ndash;5 &middot; 60 multiple choice + 4 short answer &middot; Thu Dec 17, 8:30 AM (your exam schedule)</div>
+  <nav>
+    <button class="on" data-v="sg">Study Guide</button>
+    <button data-v="rd">3 Rounds</button>
+    <button data-v="qz">Practice Test</button>
+    <button data-v="nc">Notecard</button>
+    <button data-v="fc">Full Card</button>
+    <button data-v="pr">Progress</button>
+    <button data-v="key">Answer Key</button>
+  </nav>
+  <div class="savebar"><span class="dot" id="sdot"></span><span id="stext">Loading...</span></div>
+</header>
+<main>
+<section class="view on" id="sg"></section>
+<section class="view" id="rd"></section>
+<section class="view" id="qz"></section>
+<section class="view" id="nc"></section>
+<section class="view" id="fc">
+<div class="note">The whole study guide on one card, in time order by unit. Copy it by hand (Wolf: one 3x5 card, both sides, handwritten, your name on it). About 650 words, so write small. If you run out of room, cut the colonization motives and the Loyalist/Patriot line first. Keep the map letters and the battle order.</div>
+<div class="card noprint"><h3>Card preview (real 3x5 size when printed)</h3><p class="tiny">Same handwritten-style preview as the Notecard tab. Text is shrunk until it fits, so the size tells you how small you'll have to write. The full text is below.</p>
+<div class="row"><button class="btn" id="fcCopy">Copy as text</button><button class="btn" id="fcPrint">Print at real size</button><span class="tiny" id="fcMsg"></span></div><div class="tiny" id="fcFit"></div></div>
+<div class="cards"><div class="ic" id="fcIcF"><div class="lns"></div><span class="lbl">FRONT</span></div><div class="ic" id="fcIcB"><div class="lns"></div><span class="lbl">BACK</span></div></div>
+<h3 style="margin:22px 0 8px">Full text</h3>
+<div id="fcTxt"></div>
+<div id="fcSrc" style="display:none">
+<div class="card fc" id="fcFront"><h3>FRONT</h3><p><b>James Narkiewicz</b></p>
+<h4>UNIT 1: COLONIZATION</h4><ul>
+<li><b>Why colonize:</b> religious freedom, land/opportunity (overpopulation; primogeniture = younger sons inherit nothing), wealth/trade (NW Passage), safe seas after Spanish Armada beaten</li>
+<li><b>St. Augustine 1565</b> = Spain, Florida, oldest surviving European settlement in US</li>
+<li><b>Jamestown 1607</b> = 1st successful ENGLISH colony (VA), Powhatan helped it survive. Roanoke = failed 1st try</li>
+<li><b>French</b> = FUR TRADE, Natives = trading partners, few settlers</li>
+<li><b>Puritans</b> = came for religious freedom (Mass. Bay, Winthrop "city upon a hill"), NOT tolerant of others</li>
+<li><b>Mercantilism:</b> exports &gt; imports; colonies send raw materials, buy mother country's finished goods</li>
+<li><b>New England:</b> rocky soil, cold &rarr; fishing/whaling, shipbuilding/trade; town meetings (direct democracy)</li>
+<li><b>Middle:</b> fertile, mild &rarr; "Breadbasket" (wheat, barley, rye); "Melting pot" = many nationalities + religious tolerance (Quakers)</li>
+<li><b>South:</b> warm, long season, disease &rarr; plantations, cash crops (tobacco, rice, indigo); enslaved Africans</li>
+</ul>
+<h4>UNIT 2: REVOLUTION &amp; FOUNDING</h4><ul>
+<li><b>French &amp; Indian War:</b> Britain vs France &rarr; Britain wins but in DEBT &rarr; taxes colonies</li>
+<li><b>Stamp Act</b> (taxed printed stuff) &rarr; Sons of Liberty (Sam Adams). Only colonists' OWN legislatures can tax = no taxation w/o representation</li>
+<li><b>Boston Massacre 1770:</b> crowd threw snowballs/sticks &rarr; soldiers fired, 5 killed &rarr; propaganda (Revere)</li>
+<li><b>Lexington &amp; Concord</b> (MA) = war starts</li>
+<li><b>Loyalists</b> (Tories) = loyal to King. <b>Patriots</b> = want independence</li>
+<li><b>Common Sense (Paine):</b> plain words for ORDINARY colonists; milk &rarr; meat = America outgrew Britain; "fallacious" = Loyalist argument is false <i>(short answer!)</i></li>
+<li><b>Declaration of Indep. 1776</b> (Jefferson): announces SEPARATION + explains causes</li>
+<li><b>Saratoga</b> = turning point, France joins. <b>Yorktown</b> (VA) = Cornwallis surrenders, war over. Treaty of Paris 1783</li>
+<li><b>Articles of Confederation</b> (1st govt): too weak, can't TAX or regulate TRADE; Shays' Rebellion proved it</li>
+<li><b>Constitutional Convention:</b> Philadelphia 1787; goal = REVISE Articles &rarr; wrote NEW Constitution</li>
+<li><b>Great Compromise:</b> VA Plan (by population) vs NJ Plan (equal) &rarr; Senate equal, House by population</li>
+<li><b>3/5 Compromise:</b> N vs S on counting enslaved &rarr; each = 3/5 of a person</li>
+<li><b>Anti-Federalists</b> (Patrick Henry): govt too strong, no bill of rights &rarr; <b>Bill of Rights</b> added (1st 10 amendments)</li>
+</ul>
+<h4>UNIT 3: JACKSON &amp; WESTWARD EXPANSION</h4><ul>
+<li><b>Manifest Destiny</b> = US destined to expand across whole continent</li>
+<li><b>Map A</b> 13 Colonies: independence, Treaty of Paris 1783</li>
+<li><b>Map B</b> Ohio River Valley (to Mississippi): Treaty of Paris 1783</li>
+<li><b>Map C</b> Louisiana Purchase: bought from France 1803, $15M</li>
+<li><b>Map D</b> Florida: from Spain, Adams-On&iacute;s Treaty 1819, $5M</li>
+<li><b>Missouri Comp. 1820</b> (Clay): MO slave, ME free, 36&deg;30' line = N free / S slave</li>
+<li><b>Monroe Doctrine 1823:</b> Europe, NO new colonies or interfering in W. Hemisphere; US stays out of Europe</li>
+<li><b>Jackson:</b> Indian Removal Act &rarr; Trail of Tears; Indian Territory = OKLAHOMA</li>
+<li><b>Map E</b> Texas: annexed 1845 (asked to join, NOT bought)</li>
+<li><b>Map F</b> Oregon: split w/ Britain at 49th parallel, 1846</li>
+<li><b>Mexican-American War:</b> Polk sends troops to disputed land (Rio Grande vs Nueces)</li>
+<li><b>Map G</b> Mexican Cession 1848: won in war, Treaty of Guadalupe-Hidalgo (Rio Grande border, US pays $15M)</li>
+<li><b>Map H</b> Gadsden Purchase: bought from Mexico 1853, $10M</li>
+</ul></div>
+<div class="card fc" id="fcBack"><h3>BACK</h3>
+<h4>UNIT 4: SLAVERY &amp; CIVIL WAR</h4><ul>
+<li><b>1619</b> = 1st enslaved Africans arrive in English Virginia</li>
+<li><b>Popular sovereignty</b> = settlers of a territory VOTE on slavery (Douglas)</li>
+<li><b>Comp. of 1850</b> (Clay): CA free, strict Fugitive Slave Act (escapees returned, no jury), pop. sov. in NM/UT, no slave trade in DC</li>
+<li><b>Bleeding Kansas:</b> Kansas-Nebraska Act &rarr; pop. sov. vote &rarr; pro vs anti-slavery settlers fight (John Brown)</li>
+<li><b>Sumner-Brooks:</b> Brooks (SC) canes Sumner in Senate &rarr; violence reaches Congress</li>
+<li><b>Dred Scott 1857:</b> enslaved NOT citizens; Congress can't ban slavery in territories &rarr; Missouri Comp. unconstitutional</li>
+<li><b>Election of 1860:</b> Lincoln wins w/ no Southern votes, opposes slavery spreading &rarr; <b>South Carolina secedes first</b> (secession = leaving the Union)</li>
+<li><b>Causes:</b> slavery &amp; its spread, states' rights, economic differences (tariffs), Lincoln elected</li>
+<li><b>Anaconda Plan:</b> blockade ports + take Mississippi &rarr; starve the South</li>
+<li><b>Battles in order:</b> Ft. Sumter (C, starts war) &rarr; Bull Run (C) &rarr; Shiloh (U) &rarr; 2nd Bull Run (C) &rarr; Antietam (U, BLOODIEST single day) &rarr; Gettysburg (U, turning pt, only big battle in North) &rarr; Vicksburg (U, takes Mississippi, splits South) &rarr; Sherman's March &rarr; Appomattox (Lee surrenders to Grant)</li>
+<li><b>Emancipation Proc.</b> (after Antietam): freed slaves ONLY in rebelling states, not border states; a "war measure"</li>
+</ul>
+<h4>UNIT 5: RECONSTRUCTION</h4><ul>
+<li><b>South rebuilt more:</b> war fought on its soil, Confederate money worthless, lost slave labor</li>
+<li><b>Lincoln's 10% Plan:</b> 10% of 1860 voters swear loyalty &rarr; new state constitution, rejoin (lenient)</li>
+<li><b>Lincoln killed &rarr; Andrew Johnson</b> (impeached). <b>Radical Republicans</b> = full rights + vote for Black Americans, harsh on South</li>
+<li><b>13th</b> = ends slavery</li>
+<li><b>Freedmen's Bureau:</b> food, clothes, medical care, SCHOOLS (no land)</li>
+<li><b>Black Codes:</b> Southern laws limiting where freedmen could work/live/travel</li>
+<li><b>KKK:</b> restore white supremacy, terrorize Black voters &amp; Republicans</li>
+<li><b>14th</b> = citizenship + equal protection. <b>15th</b> = Black men can vote</li>
+<li><b>Scalawags</b> = white SOUTHERN Republicans. <b>Carpetbaggers</b> = NORTHERNERS who moved South</li>
+<li><b>Sharecropping:</b> farm owner's land for share of crop; charges &gt; share &rarr; endless DEBT</li>
+<li><b>Comp. of 1877:</b> Hayes becomes president IF federal troops leave South &rarr; Reconstruction ends</li>
+<li><b>Success:</b> 13/14/15th, schools, Black officeholders. <b>Failure:</b> no land, sharecropping, KKK/Black Codes, lost the vote, troops pulled</li>
+</ul></div>
+</div>
+</section>
+<section class="view" id="pr"></section>
+<section class="view" id="key"></section>
+</main>
+<script src="u3map.js?v=2"></script>
+<script>
+/* US History Semester 1 Final - content, built from Wolf's "Fall 2026 US History Final Study Guide" packet
+   and her Unit 1-5 slides. x:1 = answer is not in her slides (standard textbook fact). */
+window.UF = (function(){
+const T = [
+/* ======================= UNIT 1 ======================= */
+{id:"u1-staug",u:1,t:"St. Augustine (1565)",
+ p:"Founded by ______ in present-day Florida; significant because it is the ______ in the United States.",
+ a:`Founded by <b>Spain</b> (Pedro Menéndez de Avilés). It is the <b>oldest surviving European settlement</b> in the US (established 1565 in Florida).`,
+ c:"St. Augustine 1565 = Spain, Florida, oldest surviving settlement in US"},
+{id:"u1-jame",u:1,t:"Jamestown (1607)",
+ p:"It was the first successful ______ colony in North America, surviving thanks to help from the ______ clan.",
+ a:`The first successful <b>English</b> colony (Virginia). It survived thanks to help from the <b>Powhatan</b>.<br><span class="tiny">Wolf's slide says 1608; the guide (and every textbook) says 1607. Go with 1607. Roanoke was England's first <i>attempt</i>, and it failed.</span>`,
+ c:"Jamestown 1607 = 1st successful ENGLISH colony (VA), helped by Powhatan. Roanoke = failed 1st try"},
+{id:"u1-puritans",u:1,t:"Puritans",
+ p:"Came to America primarily in search of ______.",
+ a:`<b>Religious freedom</b> (to practice their own faith). Massachusetts Bay Colony, John Winthrop, "city upon a hill." Ironically they were <b>not tolerant</b> of other religions; church and state cooperated.`,
+ c:"Puritans = religious freedom (Mass. Bay, Winthrop 'city upon a hill'), not tolerant of others"},
+{id:"u1-motives",u:1,t:"European colonization motives",
+ p:"List three major reasons Europeans settled in the American colonies.",
+ a:`Any three of these (from Wolf's slide):<ul><li><b>Religious freedom</b> (Protestant Reformation)</li><li><b>Opportunity: land and space</b> (overpopulation and a poor economy at home; Law of Primogeniture meant younger sons inherited nothing)</li><li><b>Wealth / trade</b> (gold, a Northwest Passage to Asia)</li><li><b>Safe seas</b> after England defeated the Spanish Armada</li></ul>Quick version: <b>God, gold, glory/land</b>.`,
+ c:"Why colonize: religious freedom, land/opportunity (overpop, primogeniture), wealth/trade (NW Passage), safe seas (Armada)"},
+{id:"u1-french",u:1,t:"French colonization",
+ p:"The French settled mainly across Canada and the Great Lakes, focusing their economy on the ______.",
+ a:`The <b>fur trade</b>. Native Americans were valued <b>trading partners</b> (not exploited like under Spain). Champlain founded Quebec in 1608. Few French settlers came.`,
+ c:"French = FUR TRADE, Natives = trading partners, Quebec 1608, few settlers"},
+{id:"u1-merc",u:1,t:"Mercantilism",
+ p:"A nation achieves a favorable balance of trade when the value of ______ is greater than the value of ______, using colonies to achieve this goal.",
+ a:`<b>Exports</b> greater than <b>imports</b>. Colonies send <b>raw materials</b> to the mother country and buy its <b>finished (factory-made) goods</b>.`,
+ c:"Mercantilism: EXPORTS > IMPORTS; colonies send raw materials, buy finished goods"},
+{id:"u1-ne",u:1,t:"New England Colonies",
+ p:"Why was farming difficult, and what two industries did they rely on? Who settled here, and what was their society like?",
+ a:`<b>Geography/economy:</b> <b>rocky soil</b> and long cold winters made farming unproductive, so they relied on <b>fishing/whaling</b> and <b>shipbuilding/sea trade</b> (also lumber, furs). City: Boston.<br><b>Society:</b> settled by <b>Puritans</b> (and Pilgrims) seeking religious freedom; religion was central and <b>not tolerant</b>; <b>town meetings</b> = direct democracy; large families; first school law (Mass. Bay). <b>Labor:</b> small family farms, little slavery.`,
+ c:"New Eng: rocky soil/cold -> fishing/whaling + shipbuilding/trade; Puritans, strict religion, town meetings"},
+{id:"u1-mid",u:1,t:"Middle Colonies",
+ p:"Describe the geography and main economic activities. Why is this region called the \"melting pot\"?",
+ a:`<b>Geography:</b> <b>rich fertile soil</b>, mild climate, long growing season, rivers (Hudson, Delaware), good harbors. NY, PA, NJ, DE.<br><b>Economy:</b> the <b>"Breadbasket"</b> colonies: grain (<b>wheat, barley, rye</b>), livestock, trade through seaports (Philadelphia, New York), manufacturing/iron works.<br><b>Melting pot:</b> settlers from <b>many countries</b> (Dutch, Scandinavians, Germans, Scots, Irish, English) and <b>religious tolerance</b> (Quakers, Lutherans, Jews, etc.).`,
+ c:"Middle: fertile soil, mild -> 'Breadbasket' grain; MELTING POT = many nationalities + religious tolerance (Quakers)"},
+{id:"u1-south",u:1,t:"Southern Colonies",
+ p:"Describe the geography and cash-crop economy. What economic & labor system did this region use?",
+ a:`<b>Geography:</b> warm climate, <b>long growing season</b>, fertile soil, rivers, swamps (disease killed many colonists).<br><b>Economy:</b> large <b>plantations</b> growing <b>cash crops</b>: <b>tobacco, rice</b>, indigo (later cotton). Little manufacturing; traded with Britain.<br><b>Labor system:</b> the <b>plantation system</b> relying on <b>enslaved Africans</b> (plus indentured servants early on). Religion mattered less; focus on profit.`,
+ c:"South: warm, long season -> plantations, cash crops (tobacco, rice, indigo); labor = enslaved Africans"},
+
+/* ======================= UNIT 2 ======================= */
+{id:"u2-fiw",u:2,t:"French and Indian War (1754-1763)",
+ p:"Fought between ______ and ______ for control of North America.",
+ a:`<b>Great Britain</b> and <b>France</b> (each with Native American allies), over the Ohio River Valley and North America. Also called the <b>Seven Years' War</b>. Britain won and kicked France out of North America, but was left with <b>huge war debt</b>, so it started <b>taxing the colonies</b>.`,
+ c:"F&I War 1754-63: Britain vs France -> Britain wins but in DEBT -> taxes colonies"},
+{id:"u2-stamp",u:2,t:"Stamp Act (1765) & Sons of Liberty",
+ p:"The Sons of Liberty formed in direct response to the ______. When the Stamp Act Congress said taxes could only be imposed \"by their respective legislatures,\" what conclusion were they making about who has the power to tax?",
+ a:`The <b>Stamp Act</b> (1765: tax on all printed material, like newspapers and legal documents). The Sons of Liberty (Samuel Adams) boycotted, tarred and feathered tax collectors, and later did the Boston Tea Party.<br><b>Conclusion:</b> only the colonists' <b>own elected colonial legislatures</b> can tax them, <b>not Parliament</b>, since they have no representatives there. = <b>"No taxation without representation."</b>`,
+ c:"Stamp Act 1765 (printed stuff) -> Sons of Liberty (Sam Adams). Only colonists' OWN legislatures can tax = no taxation w/o representation"},
+{id:"u2-loypat",u:2,t:"Loyalists vs. Patriots",x:1,
+ p:"Compare and contrast Loyalists and Patriots (beliefs about British rule, independence, and the king).",
+ a:`<b>Loyalists (Tories):</b> stayed <b>loyal to King George III</b> and Britain, <b>opposed independence</b>, thought British rule was legitimate (often officials, wealthy merchants, Anglicans).<br><b>Patriots:</b> <b>rejected British rule</b> and the king's authority, wanted <b>independence</b> (e.g., Sons of Liberty, Washington, Adams).<br><b>Same:</b> both were colonists living in America; both sides fought in the war.`,
+ c:"Loyalists (Tories) = loyal to King, against independence. Patriots = reject King, want independence. Both colonists"},
+{id:"u2-massacre",u:2,t:"Boston Massacre (March 5, 1770)",
+ p:"Describe what happened during this event in Boston.",
+ a:`A crowd of colonists <b>taunted British soldiers and threw snowballs, ice and sticks</b> at them; the soldiers <b>fired into the crowd, killing five colonists</b> (including Crispus Attucks). Accounts differ by perspective (colonist sources blame the soldiers; others say the crowd started it). Patriots used it as <b>propaganda</b> (Paul Revere's engraving), pushing the colonies closer to revolution.`,
+ c:"Boston Massacre 3/5/1770: colonists threw snowballs/ice, British soldiers fired, 5 killed -> propaganda (Revere)"},
+{id:"u2-doi",u:2,t:"Declaration of Independence (1776)",
+ p:"In its opening paragraph (\"dissolve the Political Bands... declare the Causes which impel them to the Separation\"), what does the document announce the colonies want to do?",
+ a:`The colonies want to <b>break away (separate) from Great Britain</b> and become an independent nation, and they will <b>explain the reasons (causes)</b> for doing it. Written by <b>Thomas Jefferson</b>, approved <b>July 4, 1776</b>; lists the misdeeds of King George III.`,
+ c:"Dec. of Indep. (Jefferson, 7/4/1776): announces SEPARATION from Britain + will explain the causes"},
+{id:"u2-lex",u:2,t:"Battle that began the Revolution",
+ p:"Battle in April 1775 that marked the beginning of the American Revolution:",
+ a:`<b>Lexington and Concord</b> (Massachusetts), April 1775. Paul Revere's midnight ride.`,
+ c:"Start: Lexington & Concord (MA) Apr 1775"},
+{id:"u2-york",u:2,t:"Final battle of the Revolution",
+ p:"Final battle in 1781 where General Cornwallis surrendered to Washington (\"world turned upside down\"):",
+ a:`<b>Yorktown, Virginia</b> (October 1781). Cornwallis surrendered his entire army; the French navy helped. War formally ended with the <b>Treaty of Paris (1783)</b>. (Saratoga, 1777, was the <i>turning point</i> that brought France in.)`,
+ c:"End: Yorktown VA 1781 (Cornwallis surrenders). Saratoga 1777 = turning pt, France joins. Treaty of Paris 1783"},
+{id:"u2-aoc",u:2,t:"Articles of Confederation",
+ p:"Which came first, Articles or Constitution? What was the greatest weakness (commerce, taxes, strength of national government)?",
+ a:`The <b>Articles came first</b> (first U.S. constitution, 1781). Created a <b>weak central government</b> with most power left to the states.<br><b>Could NOT:</b> <b>collect taxes</b>, <b>regulate trade/commerce</b>, enforce laws, or issue one currency. Amendments needed all 13 states. <b>Shays' Rebellion</b> (1786-87) proved it was too weak and led to the Constitutional Convention.`,
+ c:"Articles FIRST: weak central govt, can't TAX or regulate TRADE/enforce laws; Shays' Rebellion showed weakness"},
+{id:"u2-conv",u:2,t:"Constitutional Convention (1787)",
+ p:"Location, original goal, and actual outcome:",
+ a:`<b>Philadelphia</b>, May-September <b>1787</b>. Original goal: <b>revise (fix) the Articles of Confederation</b>. Actual outcome: they threw them out and <b>wrote a brand-new Constitution</b>. 55 delegates; Washington presided; Madison = "Father of the Constitution."`,
+ c:"Const. Convention: Philadelphia 1787; goal = REVISE Articles, outcome = NEW Constitution"},
+{id:"u2-great",u:2,t:"The Great Compromise",
+ p:"What disagreement did it solve, and how?",
+ a:`<b>How states would be represented in Congress.</b> Large states wanted representation by <b>population</b> (Virginia Plan); small states wanted <b>equal</b> votes per state (New Jersey Plan).<br>Solution (from <b>Connecticut</b>): a <b>two-house (bicameral) Congress</b>: <b>Senate = equal</b> (2 per state), <b>House = by population</b>.`,
+ c:"Great Comp (Connecticut): VA plan (population) vs NJ plan (equal) -> Senate equal, House by population"},
+{id:"u2-35",u:2,t:"Three-Fifths Compromise",
+ p:"What disagreement did it solve, and how?",
+ a:`North vs. South over <b>whether enslaved people counted toward a state's population</b> (which decides seats in the House, and taxes). The South wanted them counted; the North didn't. Compromise: <b>each enslaved person counted as 3/5 of a person</b>.`,
+ c:"3/5 Comp: N vs S on counting enslaved for population/House seats -> each = 3/5 person"},
+{id:"u2-anti",u:2,t:"Anti-Federalists & Bill of Rights",
+ p:"Why did Anti-Federalists oppose the Constitution, and what was added to win ratification?",
+ a:`They feared the national government would be <b>too strong</b> and states would lose power; there was <b>no bill of rights</b> protecting basic freedoms; a president could be re-elected over and over (like a king). Leaders: Patrick Henry, Sam Adams.<br>The <b>Bill of Rights</b> (first 10 amendments, 1791) was added because of them. (Federalists Hamilton, Madison, Jay wrote the Federalist Papers.)`,
+ c:"Anti-Feds (P. Henry): govt too strong, NO bill of rights -> Bill of Rights added (1st 10 amend., 1791)"},
+
+/* ======================= UNIT 3 ======================= */
+{id:"u3-A",u:3,map:"A",t:"Region A"},{id:"u3-B",u:3,map:"B",t:"Region B"},{id:"u3-C",u:3,map:"C",t:"Region C"},{id:"u3-D",u:3,map:"D",t:"Region D"},
+{id:"u3-E",u:3,map:"E",t:"Region E"},{id:"u3-F",u:3,map:"F",t:"Region F"},{id:"u3-G",u:3,map:"G",t:"Region G"},{id:"u3-H",u:3,map:"H",t:"Region H"},
+{id:"u3-md",u:3,t:"Manifest Destiny",
+ p:"Define Manifest Destiny.",
+ a:`The belief that it was America's <b>God-given duty/destiny to expand west across the whole continent</b>, "to settle the continent, conquer and prosper" (Wolf's slide). Pictured in John Gast's <i>American Progress</i>. A long-term cause of the Mexican-American War.`,
+ c:"Manifest Destiny = US's duty/destiny to expand across continent (settle, conquer, prosper)"},
+{id:"u3-monroe",u:3,t:"Monroe Doctrine (1823)",
+ p:"What warning did this U.S. policy issue to European powers?",
+ a:`<b>Europe may not create new colonies in the Western Hemisphere</b> or interfere with nations there; if they tried, the US would treat it as a <b>hostile act</b>. In return the US would stay out of European affairs and not bother existing European colonies.`,
+ c:"Monroe Doctrine 1823: Europe, NO new colonies/interference in W. Hemisphere = hostile act; US stays out of Europe"},
+{id:"u3-maw",u:3,t:"Mexican-American War & Treaty of Guadalupe-Hidalgo",
+ p:"What sparked the Mexican-American War, and what did the Treaty of Guadalupe-Hidalgo say?",
+ a:`<b>Spark:</b> a <b>border dispute</b> after Texas annexation: the US said the border was the <b>Rio Grande</b>, Mexico said the <b>Nueces River</b>. President <b>James K. Polk sent troops</b> into the disputed land; Mexican troops crossed and fighting began (1846). Long-term causes: Manifest Destiny, Mexican anger over Texas.<br><b>Treaty (1848):</b> Mexico <b>recognized the Rio Grande border</b> / Texas annexation and <b>gave up California and the Southwest (Mexican Cession)</b>; the US <b>paid $15 million</b>.`,
+ c:"Mex-Am War 1846-48: Polk sends troops to disputed Rio Grande vs Nueces border. Guadalupe-Hidalgo: Rio Grande border, Mex. Cession, US pays $15M"},
+{id:"u3-mc",u:3,t:"Missouri Compromise (1820)",
+ p:"Created by Kentucky Senator ______ (\"the Great Compromiser\"). List its four major parts.",
+ a:`<b>Henry Clay.</b><ol><li><b>Missouri</b> admitted as a <b>slave state</b></li><li><b>Maine</b> admitted as a <b>free state</b></li><li><b>36°30′ line</b> across the Louisiana Purchase: <b>north = free, south = slave</b></li><li>States enter in <b>pairs</b> (one free, one slave) to keep the Senate balanced</li></ol>`,
+ c:"Missouri Comp 1820 (Clay): MO slave, ME free, 36°30' (N free/S slave), admit in pairs"},
+{id:"u3-jackson",u:3,t:"Jackson & Native American policy",
+ p:"What was the end result of Jackson's policies toward southeastern tribes? What modern-day state made up most of Indian Territory?",
+ a:`The <b>Indian Removal Act (1830)</b> led to the <b>forced removal</b> of the Cherokee, Choctaw, Chickasaw, Creek and Seminole west of the Mississippi on the <b>Trail of Tears</b>, where thousands died. Jackson ignored the Supreme Court (Worcester v. Georgia, 1832).<br>Indian Territory = mostly <b>Oklahoma</b>.`,
+ c:"Jackson: Indian Removal Act 1830 -> forced west on Trail of Tears (5 tribes); Indian Territory = OKLAHOMA"},
+
+/* ======================= UNIT 4 ======================= */
+{id:"u4-1619",u:4,t:"1619",x:1,
+ p:"What is the significance of this year in terms of slavery in the United States?",
+ a:`The <b>first enslaved Africans arrived in the English colony of Virginia</b> (Point Comfort, near Jamestown): the beginning of slavery in English North America. (Wolf's slide adds: the first African slave in the Americas reached Hispaniola in 1501.)`,
+ c:"1619 = 1st enslaved Africans arrive in English Virginia (Jamestown area)"},
+{id:"u4-popsov",u:4,t:"Popular Sovereignty",
+ p:"Define this principle.",
+ a:`Letting the <b>people (settlers) of a territory vote to decide whether to allow slavery</b> there, instead of Congress deciding. Supported by Stephen Douglas; used in the Compromise of 1850 and the Kansas-Nebraska Act.`,
+ c:"Popular sovereignty = settlers of a territory VOTE on slavery (Douglas)"},
+{id:"u4-c1850",u:4,t:"Compromise of 1850 (Henry Clay)",
+ p:"List the major parts of this compromise.",
+ a:`<ul><li><b>California admitted as a free state</b></li><li>A new, stricter <b>Fugitive Slave Act</b> (escaped slaves must be returned; no trial; fines for helping)</li><li><b>Popular sovereignty</b> in the rest of the Mexican Cession (New Mexico and Utah territories)</li><li><b>Slave trade banned in Washington, D.C.</b> (slavery itself still allowed there)</li></ul><span class="tiny">Also settled the Texas border/debt; the slide names the first three plus the D.C. issue.</span>`,
+ c:"Comp of 1850 (Clay): CA free, strict Fugitive Slave Act, pop. sovereignty in NM/UT, no slave TRADE in DC"},
+{id:"u4-bk",u:4,t:"Bleeding Kansas",
+ p:"Briefly note how this event increased conflict.",
+ a:`The <b>Kansas-Nebraska Act (1854)</b> let Kansas decide slavery by <b>popular sovereignty</b>, so pro- and anti-slavery settlers rushed in. Missouri "<b>border ruffians</b>" voted illegally; violence broke out (John Brown's Pottawatomie killings). It showed popular sovereignty led to <b>bloodshed</b>, not peace.`,
+ c:"Bleeding Kansas: Kansas-Nebraska Act -> pop. sov. vote -> border ruffians, violence (John Brown)"},
+{id:"u4-sb",u:4,t:"Sumner-Brooks Incident (1856)",
+ p:"Briefly note how this event increased conflict.",
+ a:`Senator <b>Charles Sumner</b> (MA, antislavery) gave "The Crime Against Kansas" speech insulting the South and Senator Andrew Butler. <b>Preston Brooks</b> (SC, Butler's relative) <b>beat Sumner with a cane on the Senate floor</b>. Violence had reached Congress: the North was outraged, the South celebrated Brooks.`,
+ c:"Sumner-Brooks 1856: Brooks (SC) canes Sumner in Senate after 'Crime Against Kansas' -> violence reaches Congress"},
+{id:"u4-dred",u:4,t:"Dred Scott Decision (1857)",
+ p:"What did the Dred Scott decision rule?",
+ a:`Dred Scott, enslaved, sued for freedom after living in free territory. The Supreme Court ruled: <b>enslaved people were not citizens</b> (couldn't sue), and <b>Congress could not ban slavery in ANY territory</b>, so the <b>Missouri Compromise was unconstitutional</b>. The North was furious.`,
+ c:"Dred Scott 1857: slaves NOT citizens; Congress can't ban slavery in territories -> Missouri Comp unconstitutional"},
+{id:"u4-1860",u:4,t:"Election of 1860 & Secession",
+ p:"Define secession. What did the 1860 electoral map reflect, and why did Lincoln's election threaten pro-slavery Southerners?",
+ a:`<b>Secession</b> = a state <b>formally withdrawing from the Union</b>.<br>The map showed a country <b>split by section</b>: Lincoln won the <b>North</b> (free states) and almost nothing in the South. He won with ~<b>40% of the popular vote</b> but ~60% of the electoral vote, so the South saw it could be outvoted entirely. Lincoln's <b>Republicans opposed spreading slavery</b> into the territories, so Southerners feared slavery would be limited and eventually ended. <b>South Carolina seceded first (Dec 20, 1860)</b>, then formed the Confederacy (Jefferson Davis).`,
+ c:"Secession = leaving Union. 1860 map = North vs South split; Lincoln won w/ no South (40% pop.), opposed slavery's spread -> SC secedes 12/20/1860"},
+{id:"u4-causes",u:4,t:"Civil War causes",
+ p:"List 3 long-term causes and identify the immediate battle that started the war.",
+ a:`<b>Long-term:</b> <b>slavery</b> (its spread into territories, abolition); <b>states' rights vs. federal power</b> (political differences); <b>economic differences</b> (tariffs, the South's need for slavery); emotionalism (Uncle Tom's Cabin, etc.); Lincoln's election.<br><b>Spark:</b> <b>Fort Sumter</b>, South Carolina, <b>April 12, 1861</b>: the Confederates fired on the Union fort.`,
+ c:"CW causes: slavery/its spread, states' rights vs federal, economic diffs (tariffs), Lincoln elected. Spark = Ft. Sumter (SC) 4/12/1861"},
+{id:"u4-anaconda",u:4,t:"Anaconda Plan",
+ p:"Describe the North's three-part strategy and its goal.",
+ a:`General <b>Winfield Scott's</b> plan to squeeze the South like an anaconda:<ol><li><b>Blockade</b> Southern ports (naval blockade of the coast)</li><li><b>Control the Mississippi River</b> (split the Confederacy in two)</li><li><b>Starve the Confederacy of supplies</b> (and eventually attack/capture Richmond)</li></ol><b>Goal:</b> strangle the South's economy and force it back into the Union. Drawback: slow.`,
+ c:"Anaconda (W. Scott): blockade ports + take Mississippi + starve South of supplies -> squeeze South back into Union"},
+{id:"u4-antietam",u:4,t:"Battle of Antietam (Sept 17, 1862)",
+ p:"Why is this battle significant in U.S. military history?",
+ a:`The <b>bloodiest single day</b> of fighting in American history. It was the <b>first major Union victory in the East</b>, which gave Lincoln the chance to issue the <b>Emancipation Proclamation</b>.`,
+ c:"Antietam 9/17/1862: BLOODIEST SINGLE DAY in US history; Union win -> Emancipation Proclamation"},
+{id:"u4-ep",u:4,t:"Emancipation Proclamation (1862/1863)",
+ p:"Which states did it apply to, and what phrase shows Lincoln's careful consideration?",
+ a:`It freed enslaved people <b>only in the Confederate states "in rebellion"</b> against the Union, <b>not</b> in the loyal border states (MD, DE, KY, MO) or Union-held areas. Announced after Antietam (Sept 1862), effective <b>Jan 1, 1863</b>. It redefined the war as a fight against slavery and kept Britain out.<br><b>Phrase:</b> Lincoln calls it "<b>a fit and necessary war measure</b>" and closes "sincerely believed to be an act of justice... I invoke <b>the considerate judgment of mankind</b>, and the gracious favor of Almighty God."<br><span class="tiny">Wolf's slides don't name the phrase; "considerate judgment of mankind" is the one that literally matches "careful consideration." Know both.</span>`,
+ x:1,
+ c:"Emancipation Proc. (1/1/1863): only states IN REBELLION, not border states; 'fit & necessary war measure', 'considerate judgment of mankind'"},
+{id:"u4-battles",u:4,t:"Major Civil War battles, in order",
+ p:"List the major battles in chronological order (opening battle to final surrender), with year and key outcome.",
+ a:`<ol><li><b>Fort Sumter</b> (Apr 1861) - Confederates take it; war begins</li><li><b>First Bull Run / Manassas</b> (Jul 1861) - Confederate win; no quick war</li><li><b>Shiloh</b> (Apr 1862) - Union win (West)</li><li><b>Second Bull Run</b> (Aug 1862) - Confederate win</li><li><b>Antietam</b> (Sep 1862) - Union; bloodiest day; leads to Emancipation Proc.</li><li><b>Gettysburg</b> (Jul 1-3, 1863) - Union; turning point in East; only major battle in North</li><li><b>Vicksburg</b> (May-Jul 4, 1863) - Union (Grant); controls Mississippi, splits Confederacy</li><li><b>Sherman's March to the Sea</b> (Nov-Dec 1864) - total war through Georgia/Atlanta</li><li><b>Appomattox Court House</b> (Apr 9, 1865) - Lee surrenders to Grant</li></ol>`,
+ c:"Battles: Sumter 4/61 (C) > Bull Run 7/61 (C) > Shiloh 4/62 (U) > 2nd Bull Run 8/62 (C) > Antietam 9/62 (U) > Gettysburg 7/63 (U, turning pt) > Vicksburg 7/63 (U, Mississippi) > Sherman's March 64 > Appomattox 4/9/65"},
+
+/* ======================= UNIT 5 ======================= */
+{id:"u5-rebuild",u:5,t:"Why the South had to rebuild more",
+ p:"List three reasons (war location, investors/banks, loss of slavery).",
+ a:`<ul><li><b>War location:</b> most fighting happened <b>on Southern soil</b>, so homes, farms, railroads (9,000 miles), bridges and roads were destroyed.</li><li><b>Investors/banks:</b> anyone who invested in the South <b>lost everything</b>; Confederate money and bonds became worthless.</li><li><b>Loss of slavery:</b> the South's whole <b>labor system</b> was gone (planters lost ~$3 billion in slave "property") and they couldn't pay workers.</li></ul>Also: 1/5 of Southern white men died.`,
+ c:"South rebuild: war fought on S. soil (destroyed), investors/Confed. money worthless, lost slave labor system"},
+{id:"u5-10",u:5,t:"Lincoln's 10% Plan",
+ p:"Explain how a former Confederate state could form a new state constitution under Lincoln's plan.",
+ a:`Once <b>10% of the state's 1860 voters swore an oath of loyalty</b> to the Union (and accepted emancipation), the state could <b>hold a convention, write a new state constitution, form a new government and rejoin</b> the Union. Pardons for Confederates except high officials. Radicals called it <b>too lenient</b>.`,
+ c:"10% Plan: 10% of 1860 voters swear loyalty -> new state constitution, rejoin. Lenient"},
+{id:"u5-radicals",u:5,t:"Andrew Johnson & Radical Republicans",
+ p:"Who became president after Lincoln's assassination in 1865? Why were the Radical Republicans considered radical?",
+ a:`<b>Andrew Johnson</b> (Democrat from Tennessee, Lincoln's VP; later impeached, saved by one vote).<br><b>Radical Republicans</b> wanted <b>full civil rights and voting rights for Black Americans</b> (equality, very radical for the time), a <b>harsh Reconstruction</b> that punished the South, and <b>Congress</b> (not the president) in control. They passed the Civil Rights Act of 1866, 14th and 15th Amendments, and the Reconstruction Act of 1867.`,
+ c:"Lincoln -> Andrew JOHNSON (impeached). Radical Reps = full rights + vote for Black Americans, harsh on South, Congress in charge"},
+{id:"u5-13",u:5,t:"13th Amendment",
+ p:"What did the 13th Amendment accomplish?",
+ a:`<b>Abolished slavery</b> everywhere in the US (1865).`,
+ c:"13th = abolished slavery (1865)"},
+{id:"u5-14",u:5,t:"14th Amendment",
+ p:"What did the 14th Amendment accomplish?",
+ a:`<b>Citizenship</b> for everyone born in the US (including freedmen) and <b>equal protection of the laws</b> / due process (1868).`,
+ c:"14th = citizenship + equal protection (1868)"},
+{id:"u5-15",u:5,t:"15th Amendment",
+ p:"What did the 15th Amendment accomplish?",
+ a:`Gave <b>Black men the right to vote</b>: voting can't be denied because of race (1870).`,
+ c:"15th = Black men can vote / no race barrier (1870)"},
+{id:"u5-scal",u:5,t:"Scalawags",
+ p:"Define scalawags.",
+ a:`<b>White Southerners who supported the Republicans</b> / Reconstruction (often small farmers, or people who opposed secession). Other Southern whites saw them as traitors.`,
+ c:"Scalawags = white SOUTHERN Republicans"},
+{id:"u5-carp",u:5,t:"Carpetbaggers",
+ p:"Define carpetbaggers.",
+ a:`<b>Northerners (Republicans) who moved to the South</b> after the war: teachers, businessmen, Freedmen's Bureau officials, politicians. Southerners accused them of coming to grab money/power; named after cheap carpet-fabric suitcases.`,
+ c:"Carpetbaggers = NORTHERNERS who moved South after war"},
+{id:"u5-fb",u:5,t:"Freedmen's Bureau",
+ p:"Who did it assist, and what services did it provide?",
+ a:`Helped <b>freedmen (formerly enslaved people)</b> and poor whites in the South. Provided <b>food, clothing, medical care</b>, and built <b>schools</b> (education), helped with jobs/labor contracts. Did <b>not</b> give them land.`,
+ c:"Freedmen's Bureau: helped freedmen w/ food, clothes, medical care, SCHOOLS (no land)"},
+{id:"u5-kkk",u:5,t:"Ku Klux Klan (KKK)",
+ p:"Formed in 1866 in Tennessee; what was its main goal?",
+ a:`To <b>restore white supremacy</b>: terrorize Black Americans (and their white Republican allies) to stop them from voting and using their new rights, and drive Republicans from power. Answered by the Enforcement Act (1870).`,
+ c:"KKK (1866, TN): restore WHITE SUPREMACY, terrorize Black voters/Republicans"},
+{id:"u5-bc",u:5,t:"Black Codes",
+ p:"What were Black Codes, and how did Southern states use them to restrict formerly enslaved people?",
+ a:`<b>Laws passed by Southern states (1865-66)</b> to <b>limit the freedom of freedmen</b> and keep them as cheap labor: restricted where they could <b>work, live, travel, and own property</b>; required labor contracts; vagrancy laws could jail those without jobs. Congress answered with the Civil Rights Act of 1866 and the 14th Amendment.`,
+ c:"Black Codes: Southern laws limiting where freedmen could work/live/travel/own property; keep them cheap labor"},
+{id:"u5-share",u:5,t:"Sharecropping",
+ p:"How did sharecropping work, and why did it trap many freedmen and poor farmers in a cycle of debt?",
+ a:`A landowner let a farmer work a piece of land and gave <b>credit for seed, tools, housing and food</b>; at harvest the farmer paid the owner a <b>share of the crop (often half)</b>. After paying back the charges, the sharecropper usually <b>owed more than his share was worth</b>, so he ended in <b>debt</b> and <b>couldn't leave</b> until it was paid, year after year.`,
+ c:"Sharecropping: work owner's land, pay share of crop (~half); credit charges > share -> endless DEBT, can't leave"},
+{id:"u5-1877",u:5,t:"Compromise of 1877",
+ p:"What did it do about the contested 1876 election and federal troops, and how did it end Reconstruction?",
+ a:`The 1876 election (<b>Hayes</b>, Republican, vs. <b>Tilden</b>, Democrat) was disputed (FL, LA, SC). Democrats agreed to let <b>Hayes become president</b> if the <b>federal troops were withdrawn from the South</b> (plus money for Southern projects and a Southerner in the cabinet). With no troops protecting Black Southerners, white Democrats retook control, <b>ending Reconstruction</b>.`,
+ c:"Comp. of 1877: Hayes (R) becomes pres. IF federal troops leave South -> ends Reconstruction"},
+{id:"u5-sf",u:5,t:"Successes and failures of Reconstruction",
+ p:"List at least two major successes and two major failures.",
+ a:`<b>Successes:</b> Union restored and the South rebuilt; <b>13th, 14th, 15th Amendments</b>; <b>Freedmen's Bureau</b> schools/aid; first Black officeholders; public school systems in the South.<br><b>Failures:</b> freedmen got <b>no land</b> and most stayed poor (<b>sharecropping</b> debt); <b>Black Codes</b> and the <b>KKK</b>; Black Southerners <b>lost the vote</b> again; racism continued; the <b>Compromise of 1877</b> pulled out troops and abandoned them.`,
+ c:"Recon. success: 13/14/15th, Freedmen's Bureau schools, Black officeholders. Failures: no land, sharecropping, KKK/Black Codes, lost vote, Comp. of 1877"},
+
+/* ======================= SHORT ANSWER ======================= */
+{id:"sa-paine",u:6,sa:1,t:"Short Answer: Thomas Paine, Common Sense (1776)",
+ p:`<blockquote style="margin:0 0 10px;padding:8px 12px;border-left:3px solid var(--line);color:#cdd4e0;font-style:italic">"I have heard it asserted by some, that as America hath flourished under her former connection with Great-Britain, that the same connection is necessary towards her future happiness... Nothing can be more fallacious than this kind of argument. We may as well assert that because a child has thrived upon milk, that it is never to have meat..."</blockquote>Why did Paine choose simple, everyday language and metaphors instead of complex legal arguments about British tax laws? What words, phrases, or imagery push readers to support the Revolution and see Britain as the enemy?`,
+ a:`Hit these points in a full paragraph:<ul><li><b>Audience:</b> he wrote for <b>ordinary colonists</b> (farmers, workers, not just lawyers and elites); plain language meant anyone could read it or hear it read aloud, so it spread fast and <b>persuaded the masses</b>.</li><li>Everyday <b>metaphors are emotional and easy to picture</b>, more convincing than technical tax law; it made independence feel like <b>common sense</b>.</li><li><b>Child / milk / meat:</b> America is a child that has <b>grown up</b> and outgrown Britain; needing Britain forever is as silly as saying a child can never eat meat.</li><li>"<b>Fallacious</b>" brands the Loyalist argument as false and foolish.</li><li>Paints Britain as a parent holding the colonies back (elsewhere he calls the king a "royal brute"), so readers see Britain as the enemy.</li></ul><b>Model:</b> <i>Paine used simple language because he wanted ordinary colonists, not just educated elites, to understand and act. By comparing America to a child who has "thrived upon milk" but must eventually have "meat," he argues America has outgrown Britain, and calling the opposite view "fallacious" makes loyalty look foolish. This everyday imagery turned independence into common sense and Britain into the thing holding America back.</i>`,
+ c:"Paine/Common Sense: plain words for ORDINARY colonists; child-milk-meat = America outgrew Britain; 'fallacious' = Loyalist argument false"},
+{id:"sa-recon",u:6,sa:1,t:"Practice Short Answer: Was Reconstruction a success or failure?",
+ p:"Explain whether Reconstruction was more of a success or a failure. Use at least two specific pieces of evidence.",
+ a:`Pick a side and back it:<ul><li>Success evidence: 13th/14th/15th Amendments, Freedmen's Bureau schools, Black officeholders, Union restored.</li><li>Failure evidence: no land for freedmen, sharecropping debt, Black Codes, KKK violence, Compromise of 1877 removed troops, Black men lost the vote.</li></ul>Strong answers say it <b>succeeded legally</b> (amendments became the base for later civil rights) but <b>failed in practice</b> once troops left in 1877.`,
+ c:""},
+{id:"sa-const",u:6,sa:1,t:"Practice Short Answer: From the Articles to the Constitution",
+ p:"Why did the Articles of Confederation fail, and how did the Constitution fix those problems?",
+ a:`<ul><li>Articles: weak national gov't, couldn't tax, regulate trade or enforce laws; Shays' Rebellion showed it couldn't keep order.</li><li>Constitution (Philadelphia, 1787): stronger national government that can tax and regulate trade; Great Compromise (Senate equal, House by population); 3/5 Compromise; Bill of Rights added to satisfy Anti-Federalists.</li></ul>`,
+ c:""},
+{id:"sa-1850s",u:6,sa:1,t:"Practice Short Answer: Road to the Civil War",
+ p:"Explain how two events of the 1850s increased tensions over slavery and led toward the Civil War.",
+ a:`Use any two with cause -> effect: Compromise of 1850 / Fugitive Slave Act (Northerners forced to return escapees), Uncle Tom's Cabin, Kansas-Nebraska Act & Bleeding Kansas, Sumner-Brooks caning, Dred Scott (Congress can't ban slavery in territories), John Brown's raid, Lincoln's 1860 election -> secession.`,
+ c:""},
+{id:"sa-west",u:6,sa:1,t:"Practice Short Answer: Westward expansion",
+ p:"How did Manifest Destiny shape U.S. expansion between 1803 and 1853? Give two specific examples.",
+ a:`Manifest Destiny = duty to spread across the continent. Examples: Louisiana Purchase (1803, France, $15M), Texas annexation (1845), Oregon (1846, Britain, 49th parallel), Mexican-American War and Mexican Cession (1848, $15M), Gadsden Purchase (1853, $10M for a railroad). Cost: Indian Removal/Trail of Tears, war with Mexico, fights over slavery in new land.`,
+ c:""}
+];
+
+/* ---- map regions (same lettered map as Wolf's Unit 3 study guide) ---- */
+const REG={
+ A:{name:"The Original Thirteen Colonies",from:"Great Britain",when:"1783",how:"Independence, recognized by the Treaty of Paris (1783)",why:"The original British colonies (New England, Middle, Southern)."},
+ B:{name:"The Ohio River Valley (land to the Mississippi)",from:"Great Britain",when:"1783",how:"Treaty of Paris (1783), ending the Revolution",why:"Britain gave up land between the Appalachians and the Mississippi."},
+ C:{name:"The Louisiana Purchase",from:"France",when:"1803",how:"Bought for $15 million (about 4 cents an acre)",why:"Control of the Mississippi River and New Orleans; doubled the country."},
+ D:{name:"Florida",from:"Spain",when:"1819",how:"Adams-Onís Treaty, $5 million",why:"Spain gave up Florida and set the western border of the Louisiana Purchase."},
+ E:{name:"Texas",from:"the Republic of Texas (broke away from Mexico in 1836)",when:"1845",how:"Annexation (Texas asked to join), not a purchase",why:"Manifest Destiny; the South wanted another slave state; led to war with Mexico."},
+ F:{name:"The Oregon Territory",from:"Great Britain",when:"1846",how:"Treaty splitting it at the 49th parallel",why:"Oregon Trail settlers wanted the fertile land and Pacific harbors."},
+ G:{name:"The Mexican Cession",from:"Mexico",when:"1848",how:"Won in the Mexican-American War; Treaty of Guadalupe-Hidalgo, US paid $15 million",why:"California and the Southwest; reached the Pacific."},
+ H:{name:"The Gadsden Purchase",from:"Mexico",when:"1853",how:"Bought for $10 million",why:"Flat land for a southern transcontinental railroad."}
+};
+const short={A:"13 Colonies",B:"Ohio R. Valley",C:"La. Purchase",D:"Florida",E:"Texas",F:"Oregon",G:"Mex. Cession",H:"Gadsden"};
+T.forEach(function(x){ if(!x.map)return; const r=REG[x.map];
+  x.t="Map Region "+x.map;
+  x.p="Identify Region "+x.map+", how it was acquired, and why it was significant.";
+  x.a="<b>"+r.name+"</b> - from <b>"+r.from+"</b>, <b>"+r.when+"</b>.<br><b>How:</b> "+r.how+".<br><b>Why it mattered:</b> "+r.why;
+  x.c="Map "+x.map+" = "+short[x.map]+" ("+r.from.replace(/^the /,"").replace(/ \(.*/,"")+", "+r.when+"): "+r.how.replace(/\s*\(.*?\)/g,"");
+});
+
+/* ---- multiple choice bank: [topic, question, right, [3 wrong], why] ---- */
+const MC=[
+["u1-staug","St. Augustine (1565) was founded by which country?","Spain",["France","England","The Netherlands"],"Spanish settlement in Florida."],
+["u1-staug","Why is St. Augustine significant?","It is the oldest surviving European settlement in the United States",["It was the first successful English colony","It was the capital of New France","It was where the Pilgrims landed in 1620"],"Oldest surviving settlement, 1565, Florida."],
+["u1-jame","What was the first successful English colony in North America?","Jamestown",["Roanoke","Plymouth","St. Augustine"],"Roanoke was the failed first attempt; Plymouth came in 1620."],
+["u1-jame","Which Native group helped Jamestown survive?","The Powhatan",["The Iroquois","The Aztec","The Cherokee"],"Wolf's slide: local Powhatan helped the settlement thrive."],
+["u1-puritans","Why did the Puritans primarily come to America?","To find religious freedom",["To search for gold and silver","To build up the fur trade","To escape debtors' prison"],"Religion was central to New England."],
+["u1-motives","Which of these was a major reason the English settled in America?","Overpopulation and few chances to own land at home",["A law forcing citizens to serve overseas","A Spanish invasion of England","The collapse of the fur trade in Europe"],"Also: religious freedom, wealth/trade, safe seas after the Armada."],
+["u1-french","The French colonial economy in Canada and the Great Lakes was based on the...","fur trade",["tobacco trade","gold and silver mines","rice plantations"],"Natives were valued trading partners."],
+["u1-french","How did French colonists generally treat Native Americans?","As valued trading partners",["As forced labor on sugar plantations","As enemies to be pushed off farmland","They had almost no contact with them"],"Unlike Spain, the French needed Natives for the fur trade."],
+["u1-merc","Under mercantilism, a nation has a favorable balance of trade when...","its exports are worth more than its imports",["its imports are worth more than its exports","its colonies trade freely with any country","its colonies pay no taxes"],"Colonies help by supplying raw materials and buying finished goods."],
+["u1-merc","Under mercantilism, what role did colonies play?","Send raw materials to the mother country and buy its finished goods",["Make finished goods to sell to other empires","Trade only with Native Americans","Pay off the mother country's debts with gold"],"Raw materials out, factory goods in."],
+["u1-ne","Why was farming difficult in New England?","Rocky soil and long, cold winters",["Swampy land that spread disease","Too little rain for crops","Constant raids by Spanish soldiers"],"So they turned to the sea."],
+["u1-ne","Which industries did the New England colonies rely on?","Fishing/whaling and shipbuilding/sea trade",["Tobacco and rice plantations","Wheat, barley and rye farming","Silver mining and ranching"],"Boston was the hub."],
+["u1-ne","How were local decisions made in New England towns?","Town meetings, a form of direct democracy",["The House of Burgesses","Orders from a Spanish viceroy","A proprietor's decree"],"House of Burgesses was Virginia (South)."],
+["u1-mid","Why were the Middle Colonies called the \"breadbasket\" colonies?","They grew large amounts of grain like wheat, barley and rye",["They imported most of their bread from England","They grew rice and indigo","Bakers were their main religious group"],"Fertile soil and a mild climate."],
+["u1-mid","Why were the Middle Colonies called a \"melting pot\"?","Settlers came from many countries and many religions were tolerated",["Almost every settler was a Puritan","Their economy was based on iron smelting","Enslaved people made up most of the population"],"Quakers, Lutherans, Jews, Dutch, Germans, Scots, Irish..."],
+["u1-south","What did Southern plantations mainly grow?","Cash crops like tobacco and rice",["Wheat and rye","Timber and fish","Furs for export"],"Plus indigo, later cotton."],
+["u1-south","What labor system did the Southern colonies rely on?","Plantations worked by enslaved Africans",["Family farms and town meetings","Native trading partners","Paid factory workers"],"The plantation system."],
+["u1-south","Which colonial region had a warm climate and long growing season, but diseases that killed many colonists?","Southern Colonies",["New England Colonies","Middle Colonies","New France"],"Warm, moist climate carried disease."],
+["u2-fiw","The French and Indian War was fought between...","Great Britain and France",["Great Britain and the colonies","France and Spain","The colonies and Native Americans only"],"Both sides had Native allies. Britain won."],
+["u2-fiw","What result of the French and Indian War pushed the colonies toward revolution?","Britain's huge war debt led it to tax the colonies",["France took control of the Ohio Valley","The colonies won independence from Britain","Spain took over Florida and Louisiana"],"Debt -> Sugar Act, Stamp Act, etc."],
+["u2-stamp","The Sons of Liberty formed in direct response to the...","Stamp Act",["Intolerable Acts","Declaration of Independence","Boston Tea Party"],"1765. They later carried out the Boston Tea Party."],
+["u2-stamp","The Stamp Act Congress said taxes could only be imposed \"by their respective legislatures.\" What were they claiming?","Only the colonists' own elected assemblies could tax them, not Parliament",["Only the King could tax the colonies","Parliament could tax them if rates stayed low","No government should ever collect taxes"],"No taxation without representation."],
+["u2-stamp","What did the Stamp Act tax?","Printed materials like newspapers and legal documents",["Tea","Sugar and molasses","Paint, glass, lead and paper"],"Tea = Tea Act; sugar = Sugar Act; paint/glass = Townshend Acts."],
+["u2-loypat","A Loyalist was a colonist who...","stayed loyal to the King and opposed independence",["wanted independence from Britain","fought for France in the French and Indian War","refused to take either side"],"Also called Tories."],
+["u2-loypat","What did Patriots believe?","The colonies should reject British rule and become independent",["The King should keep ruling the colonies","The colonies should join France","Parliament should be allowed to tax the colonies"],"Washington, Adams, Sons of Liberty."],
+["u2-massacre","What happened at the Boston Massacre?","British soldiers fired into a crowd throwing snowballs and sticks, killing five colonists",["Colonists dumped British tea into Boston Harbor","Minutemen fought the British at Lexington","The British closed Boston Harbor as punishment"],"March 5, 1770."],
+["u2-massacre","When was the Boston Massacre?","1770",["1765","1773","1775"],"March 5, 1770."],
+["u2-doi","In its opening paragraph, what does the Declaration of Independence announce?","The colonies are separating from Britain and will explain the causes",["The colonies want lower taxes but will stay British","A new Constitution for the United States","An alliance between the colonies and France"],"'dissolve the Political Bands... declare the Causes which impel them to the Separation.'"],
+["u2-doi","Who wrote the Declaration of Independence?","Thomas Jefferson",["Thomas Paine","James Madison","George Washington"],"Approved July 4, 1776."],
+["u2-lex","Which battle in April 1775 began the American Revolution?","Lexington and Concord",["Bunker Hill","Saratoga","Yorktown"],"Massachusetts."],
+["u2-york","At which battle in 1781 did Cornwallis surrender to Washington?","Yorktown",["Saratoga","Trenton","Bunker Hill"],"Yorktown, Virginia, October 1781."],
+["u2-york","Which battle was the turning point that convinced France to join the Americans?","Saratoga",["Yorktown","Lexington and Concord","Long Island"],"October 1777."],
+["u2-aoc","Which came first?","The Articles of Confederation",["The Constitution","The Bill of Rights","They were written the same year"],"Articles 1781, Constitution 1787."],
+["u2-aoc","What was the greatest weakness of the Articles of Confederation?","The national government couldn't collect taxes or regulate trade",["The President had too much power","Congress could overrule the states on everything","It gave large states too many votes"],"Weak central government."],
+["u2-aoc","Which event convinced many Americans the Articles were too weak?","Shays' Rebellion",["The Boston Tea Party","Bleeding Kansas","The Nullification Crisis"],"Massachusetts, 1786-87."],
+["u2-conv","Where and when was the Constitutional Convention held?","Philadelphia, 1787",["Boston, 1776","New York, 1789","Philadelphia, 1776"],"May to September 1787."],
+["u2-conv","What was the original goal of the Constitutional Convention, and what actually happened?","Revise the Articles; they wrote a new Constitution instead",["Write a Bill of Rights; they wrote the Articles","Declare independence; they signed a treaty","Elect a president; they formed a monarchy"],"They set the Articles aside."],
+["u2-great","What disagreement did the Great Compromise solve?","How states would be represented in Congress",["Whether enslaved people counted as population","Whether to add a Bill of Rights","Where to put the national capital"],"Senate equal, House by population. Proposed by Connecticut."],
+["u2-great","Under the Great Compromise, how is representation decided?","Senate: equal per state; House: by population",["Senate: by population; House: equal per state","Both houses by population","One house with one vote per state"],"Bicameral."],
+["u2-great","Which plan wanted representation based on population?","The Virginia Plan",["The New Jersey Plan","The Connecticut Plan","The Three-Fifths Compromise"],"Large-state plan by James Madison."],
+["u2-35","The Three-Fifths Compromise settled...","whether enslaved people counted toward a state's population",["how many senators each state gets","whether the President could be re-elected","how to pay off war debt"],"Each enslaved person counted as 3/5 of a person."],
+["u2-anti","Why did Anti-Federalists oppose the Constitution?","It made the national government too strong and had no bill of rights",["It made the national government too weak","It gave the states too much power","It abolished slavery"],"Patrick Henry, Sam Adams."],
+["u2-anti","What was added to the Constitution to win ratification?","The Bill of Rights",["The Three-Fifths Compromise","The Articles of Confederation","The Federalist Papers"],"First 10 amendments, 1791."],
+["u3-md","What is Manifest Destiny?","The belief that the US was destined to expand across the whole continent",["A policy warning Europe to stay out of the Americas","A plan to move Native Americans west of the Mississippi","A law dividing free and slave territory"],"Monroe Doctrine / Indian Removal / Missouri Compromise are the others."],
+["u3-monroe","What warning did the Monroe Doctrine give European powers?","No new colonies or interference in the Western Hemisphere",["Stay out of the Louisiana Territory until 1803","Stop trading with Native Americans","Pay the US for damages from the War of 1812"],"Interference = a hostile act against the US."],
+["u3-maw","What sparked the Mexican-American War?","Polk sent troops into land both nations claimed between the Nueces and Rio Grande",["Mexico refused to sell California","The Alamo was attacked by US troops","Texas declared independence from the US"],"Border dispute after Texas annexation."],
+["u3-maw","What did the Treaty of Guadalupe-Hidalgo do?","Mexico gave up California and the Southwest and accepted the Rio Grande border; the US paid $15 million",["Mexico sold the Gadsden Purchase for $10 million","Texas became an independent republic","The US and Britain split Oregon at the 49th parallel"],"1848, the Mexican Cession."],
+["u3-mc","Who created the Missouri Compromise?","Henry Clay",["John C. Calhoun","Andrew Jackson","Stephen Douglas"],"The Great Compromiser (Kentucky)."],
+["u3-mc","Which was NOT part of the Missouri Compromise (1820)?","California admitted as a free state",["Missouri admitted as a slave state","Maine admitted as a free state","A line at 36°30′ dividing free and slave land"],"California free = Compromise of 1850."],
+["u3-mc","Under the Missouri Compromise, the 36°30′ line meant...","North of the line free, south of the line slave",["North of the line slave, south free","The border between the US and Mexico","The border of the Oregon Territory"],"Across the Louisiana Purchase."],
+["u3-jackson","What was the end result of Jackson's policies toward the southeastern tribes?","Forced removal west of the Mississippi on the Trail of Tears",["They became US citizens and kept their land","They were paid to move to Canada","The Supreme Court made Jackson return their land"],"Indian Removal Act 1830."],
+["u3-jackson","Most of \"Indian Territory\" is which modern state?","Oklahoma",["Kansas","Arkansas","Texas"],"Indian colonization zone."],
+["u4-1619","What is significant about 1619?","The first enslaved Africans arrived in the English colony of Virginia",["The Atlantic slave trade was banned","Slavery was abolished in the North","The first slave state joined the Union"],"Near Jamestown."],
+["u4-popsov","What is popular sovereignty?","Letting settlers in a territory vote on whether to allow slavery",["Letting Congress decide slavery for every territory","Counting enslaved people as 3/5 of a person","Letting the Supreme Court decide slavery cases"],"Stephen Douglas's idea."],
+["u4-c1850","Which was part of the Compromise of 1850?","California admitted as a free state, plus a stricter Fugitive Slave Act",["Missouri admitted as a slave state","Kansas and Nebraska opened to popular sovereignty","Slavery banned in all western territories"],"Also popular sovereignty in NM/UT and no slave trade in DC."],
+["u4-c1850","The Fugitive Slave Act of 1850 required...","escaped enslaved people to be returned, with no jury trial",["the end of slavery in Washington, D.C.","all new states to be free states","Northern states to pay for slavery's end"],"Fines for anyone who helped."],
+["u4-bk","Why did \"Bleeding Kansas\" happen?","Popular sovereignty brought pro- and anti-slavery settlers into Kansas and they fought",["The Dred Scott decision freed all slaves in Kansas","Kansas tried to secede in 1855","Mexico invaded Kansas"],"Kansas-Nebraska Act, 1854."],
+["u4-sb","What was the Sumner-Brooks incident?","A South Carolina congressman beat an antislavery senator with a cane in the Senate",["Two senators fought a duel over the Missouri Compromise","An abolitionist raided an armory at Harpers Ferry","A senator resigned to join the Confederacy"],"1856, after Sumner's 'Crime Against Kansas' speech."],
+["u4-dred","What did the Dred Scott decision rule?","Enslaved people weren't citizens and Congress couldn't ban slavery in territories",["Enslaved people who reached free states were free","States could choose to leave the Union","Popular sovereignty was required everywhere"],"1857."],
+["u4-dred","Which earlier compromise did the Dred Scott decision call unconstitutional?","The Missouri Compromise",["The Great Compromise","The Compromise of 1850","The Three-Fifths Compromise"],"Because Congress couldn't ban slavery in territories."],
+["u4-1860","What is secession?","A state formally withdrawing from the Union",["Admitting a new state","Overriding a presidential veto","Ending slavery in one state"],""],
+["u4-1860","Why did Lincoln's election threaten pro-slavery Southerners?","He won without Southern votes and his party opposed slavery spreading west",["He promised to end slavery immediately everywhere","He was from South Carolina","He won the popular vote in every Southern state"],"Sectional map; 40% of the popular vote."],
+["u4-1860","Which state seceded first?","South Carolina",["Virginia","Mississippi","Texas"],"December 20, 1860."],
+["u4-causes","Which battle started the Civil War?","Fort Sumter",["First Bull Run","Antietam","Harpers Ferry"],"April 12, 1861, South Carolina."],
+["u4-causes","Which is NOT one of the long-term causes of the Civil War on Wolf's slides?","Britain's support for the Union",["Slavery and its spread into territories","States' rights vs. federal power","Economic differences like tariffs"],"Britain stayed out."],
+["u4-anaconda","What was the Anaconda Plan?","Blockade Southern ports and take the Mississippi to starve the Confederacy",["Invade Canada to cut off British supplies","Defend Washington and wait for the South to quit","Burn Atlanta and march to the sea"],"General Winfield Scott."],
+["u4-antietam","Why is the Battle of Antietam significant?","It was the bloodiest single day in American history",["It was the first battle of the war","It ended the war","It was the only major battle in the North"],"Sept 17, 1862. Also led to the Emancipation Proclamation."],
+["u4-ep","Where did the Emancipation Proclamation free enslaved people?","Only in Confederate states in rebellion",["In every state, North and South","Only in the loyal border states","Only in Washington, D.C."],"Not the border states."],
+["u4-battles","Which list is in the correct order?","Fort Sumter, Antietam, Gettysburg, Appomattox",["Antietam, Fort Sumter, Appomattox, Gettysburg","Gettysburg, Antietam, Fort Sumter, Appomattox","Fort Sumter, Gettysburg, Antietam, Appomattox"],"1861, 1862, 1863, 1865."],
+["u4-battles","Which battle was the turning point in the East and the only major battle in the North?","Gettysburg",["Antietam","Vicksburg","Shiloh"],"Pennsylvania, July 1-3, 1863."],
+["u4-battles","Which battle gave the Union control of the Mississippi and split the Confederacy?","Vicksburg",["Gettysburg","Shiloh","Bull Run"],"Grant, July 4, 1863."],
+["u4-battles","Where did Lee surrender to Grant on April 9, 1865?","Appomattox Court House",["Richmond","Yorktown","Gettysburg"],"End of the war."],
+["u4-battles","Who won the First Battle of Bull Run (1861)?","The Confederacy",["The Union","Neither, it was a draw","Britain stepped in"],"Showed the war would not be quick."],
+["u5-rebuild","Why did the South have to rebuild much more than the North?","Most fighting was on Southern soil, Southern investments became worthless, and its slave labor system ended",["The North refused to trade with the South","Southern factories were bigger and harder to fix","The South lost more battles at sea"],""],
+["u5-10","Under Lincoln's 10% Plan, how could a Confederate state rejoin?","Once 10% of its 1860 voters swore loyalty, it could write a new constitution",["It had to give land to 10% of freedmen","It paid 10% of its war debt","Congress had to approve with 10% more votes"],"Radicals said it was too lenient."],
+["u5-radicals","Who became president after Lincoln was assassinated?","Andrew Johnson",["Ulysses S. Grant","Rutherford B. Hayes","Jefferson Davis"],"1865."],
+["u5-radicals","Why were the Radical Republicans called \"radical\"?","They wanted full civil and voting rights for Black Americans and a harsh Reconstruction",["They wanted the South to become independent","They wanted to bring back slavery","They wanted Lincoln's lenient plan"],""],
+["u5-13","What did the 13th Amendment do?","Abolished slavery",["Granted citizenship and equal protection","Gave Black men the right to vote","Ended Reconstruction"],"1865."],
+["u5-14","What did the 14th Amendment do?","Granted citizenship and equal protection of the laws",["Abolished slavery","Gave Black men the right to vote","Created the Freedmen's Bureau"],"1868."],
+["u5-15","What did the 15th Amendment do?","Gave Black men the right to vote",["Abolished slavery","Granted citizenship","Gave women the right to vote"],"1870."],
+["u5-scal","Who were scalawags?","White Southerners who supported the Republicans",["Northerners who moved South after the war","Formerly enslaved people elected to Congress","Confederate soldiers who refused to surrender"],""],
+["u5-carp","Who were carpetbaggers?","Northerners who moved to the South after the war",["White Southern Republicans","Southern Democrats who opposed Reconstruction","Freedmen who moved North"],"Named for carpet-bag suitcases."],
+["u5-fb","What did the Freedmen's Bureau do?","Gave freedmen food, clothing, medical care and schools",["Gave every freed family 40 acres","Enforced the Black Codes","Ran Southern elections"],"No land."],
+["u5-kkk","What was the main goal of the Ku Klux Klan?","To restore white supremacy by terrorizing Black Southerners and Republicans",["To help freedmen find jobs","To rebuild Southern railroads","To protect Union soldiers in the South"],"Formed 1866, Tennessee."],
+["u5-bc","What were the Black Codes?","Southern laws restricting where freedmen could work, live and travel",["Northern laws protecting escaped slaves","Federal laws giving freedmen land","Secret signals on the Underground Railroad"],"1865-66."],
+["u5-share","Why did sharecropping trap people in debt?","Charges for seed, tools, housing and food were more than their share of the crop",["They had to pay the government a 50% land tax","They were not allowed to grow cash crops","The crops always failed in the South"],"Couldn't leave while in debt."],
+["u5-1877","What did the Compromise of 1877 do?","Made Hayes president in exchange for pulling federal troops from the South",["Made Tilden president and kept troops in the South","Passed the 15th Amendment","Impeached Andrew Johnson"],"Ended Reconstruction."],
+["u5-sf","Which was a FAILURE of Reconstruction?","Most freedmen never got land and were stuck in sharecropping",["The 13th Amendment ended slavery","The Freedmen's Bureau built schools","The Union was restored"],"Others are successes."],
+["u5-sf","Which was a SUCCESS of Reconstruction?","The 13th, 14th and 15th Amendments were passed",["The Compromise of 1877","The Black Codes","The rise of the KKK"],""]
+];
+return {T:T,MC:MC,REG:REG};
+})();
+
+</script>
+<script>
+(function(){
+const T=UF.T, MC=UF.MC, REG=UF.REG;
+const BY={};T.forEach(x=>BY[x.id]=x);
+const UNITS={1:"Unit 1 · Colonization",2:"Unit 2 · Revolution & Founding",3:"Unit 3 · Jackson & Westward Expansion",4:"Unit 4 · Slavery & Civil War",5:"Unit 5 · Reconstruction",6:"Short Answer"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strip=h=>{const d=document.createElement('div');d.innerHTML=h;return (d.textContent||'').replace(/\s+/g,' ').trim()};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const words=s=>(String(s).trim().match(/\S+/g)||[]).length;
+
+/* ===================== RECORDING =====================
+   Every answer becomes one row in DB.log and is written to localStorage immediately,
+   then read back to prove it stuck. Nothing is kept only in memory. */
+const KEY='ushfinal.v1';
+let DB, saveOK=true, saveErr='';
+function blank(){return {v:1,log:[],pins:{},drops:{},edits:{},custom:[],budget:'small',created:new Date().toISOString()}}
+function load(){
+  try{const s=localStorage.getItem(KEY);DB=s?JSON.parse(s):blank()}catch(e){DB=blank()}
+  const b=blank();for(const k in b)if(DB[k]==null)DB[k]=b[k];
+}
+function save(){
+  try{
+    const s=JSON.stringify(DB);
+    localStorage.setItem(KEY,s);
+    saveOK=(localStorage.getItem(KEY)===s);saveErr=saveOK?'':'write did not stick';
+  }catch(e){saveOK=false;saveErr=e&&e.name||'error'}
+  paintSave();
+  return saveOK;
+}
+function paintSave(){
+  const n=DB.log.length;
+  $('sdot').className='dot'+(saveOK?'':' bad');
+  $('stext').innerHTML=saveOK
+    ? 'Saved on this device &middot; <b style="color:var(--ink)">'+n+'</b> answer'+(n===1?'':'s')+' recorded'+(n?' &middot; last '+new Date(DB.log[n-1].t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):'')
+    : '<b style="color:var(--bad)">NOT saving ('+esc(saveErr)+')</b> &mdash; private browsing? Use Progress &rarr; Download backup.';
+}
+let uidN=0;
+function record(k,mode,q,ans,r){
+  const e={id:Date.now().toString(36)+'-'+(uidN++),t:Date.now(),k:k,m:mode,q:String(q).slice(0,220),a:String(ans||'').slice(0,600),r:r};
+  DB.log.push(e);save();return e.id;
+}
+function setRes(id,r){const e=DB.log.find(x=>x.id===id);if(e){e.r=r;e.edited=Date.now();save()}}
+function hist(k){return DB.log.filter(e=>e.k===k)}
+/* status of a topic, from its answer history */
+function status0(k){
+  const h=hist(k);if(!h.length)return 'new';
+  const last=h[h.length-1].r;
+  if(last==='miss')return 'miss';
+  if(last==='iffy')return 'iffy';
+  let streak=0;for(let i=h.length-1;i>=0&&h[i].r==='got';i--)streak++;
+  const bad=h.some(e=>e.r!=='got');
+  if(bad&&streak<2)return 'iffy';
+  return 'solid';
+}
+const SLBL={new:'not tried',solid:'solid',iffy:'iffy',miss:'missed',mastered:'mastered'};
+const badge=k=>{const s=status(k);return '<span class="badge '+s+'">'+SLBL[s]+'</span>'};
+function counts(k){const h=hist(k);return {n:h.length,got:h.filter(e=>e.r==='got').length,iffy:h.filter(e=>e.r==='iffy').length,miss:h.filter(e=>e.r==='miss').length,last:h.length?h[h.length-1].t:0}}
+/* on the notecard list? shaky topics + anything pinned, minus things removed (until missed again) */
+function onCard(k){
+  const d=DB.drops[k];
+  if(DB.pins[k])return true;
+  const s=status(k);if(s!=='miss'&&s!=='iffy'&&!rdFlagged().has(k))return false;
+  if(d){const h=hist(k);const lastBad=[...h].reverse().find(e=>e.r!=='got');if(!lastBad||lastBad.t<=d)return false}
+  return true;
+}
+function weight(k){return {new:3,miss:6,iffy:5,solid:.6,mastered:.15}[status(k)]}
+
+/* ===================== NAV ===================== */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));
+  ({sg:drawSG,rd:drawRD,qz:()=>{},nc:drawNC,fc:drawFC,pr:drawPR,key:drawKey})[b.dataset.v]();
+  window.scrollTo(0,0);
+});
+function mapFor(x,reveal){return x.map?'<div class="mapsm">'+U3Map.render(reveal?{mode:'highlight',hi:x.map,letters:'hi'}:{mode:'highlight',hi:x.map,letters:false})+'</div>':''}
+
+/* ===================== STUDY GUIDE (self-graded, in packet order) ===================== */
+let sgList=[],sgPos=0,sgRevealed=false,sgEntry=null;
+function sgBuild(){
+  const u=$('sgU').value, skip=$('sgSkip').checked;
+  sgList=T.filter(x=>u==='all'||String(x.u)===u);
+  if(u==='iffy')sgList=T.filter(x=>onCard(x.id));
+  if(skip)sgList=sgList.filter(x=>!['solid','mastered'].includes(status(x.id)));
+  sgPos=0;sgDraw();
+}
+function drawSG(){
+  const v=$('sg');
+  if(!v.dataset.built){
+    v.dataset.built=1;
+    v.innerHTML='<div class="bar"><select id="sgU"><option value="all">Whole study guide ('+T.length+')</option>'
+      +[1,2,3,4,5,6].map(u=>'<option value="'+u+'">'+UNITS[u]+' ('+T.filter(x=>x.u===u).length+')</option>').join('')
+      +'<option value="iffy">Just my iffy / missed</option></select>'
+      +'<label class="tiny"><input type="checkbox" id="sgSkip" style="width:auto;margin-right:5px">skip ones I have solid</label></div>'
+      +'<div class="prog"><i id="sgBar"></i></div><div id="sgCard"></div>'
+      +'<div class="row"><button class="btn" id="sgPrev">&larr; Back</button><button class="btn" id="sgNext">Skip &rarr;</button></div>'
+      +'<p class="tiny" style="margin-top:14px">Type what you remember (optional, but it gets saved with your grade so you can see what you wrote), reveal, then grade yourself honestly. <b>Iffy</b> = you got it but weren\'t sure or only got part. Anything iffy or missed goes on the Notecard list.</p>';
+    $('sgU').onchange=sgBuild;$('sgSkip').onchange=sgBuild;
+    $('sgPrev').onclick=()=>{if(sgPos>0){sgPos--;sgDraw()}};
+    $('sgNext').onclick=()=>{sgPos++;sgDraw()};
+    sgBuild();return;
+  }
+  sgDraw();
+}
+function sgDraw(){
+  const box=$('sgCard');sgRevealed=false;sgEntry=null;
+  $('sgBar').style.width=(sgList.length?Math.min(sgPos,sgList.length)/sgList.length*100:0)+'%';
+  if(!sgList.length){box.innerHTML='<div class="empty">Nothing here. '+($('sgU').value==='iffy'?'No iffy or missed items yet.':'Everything in this section is solid. Uncheck "skip" to review anyway.')+'</div>';return}
+  if(sgPos>=sgList.length){
+    const n=st=>sgList.filter(x=>status(x.id)===st).length;
+    box.innerHTML='<div class="gcard"><div class="term">Section done</div><p style="color:var(--dim)">Mastered '+n('mastered')+' &middot; Solid '+n('solid')+' &middot; Iffy '+n('iffy')+' &middot; Missed '+n('miss')+' &middot; Not graded '+n('new')+'</p><div class="row"><button class="btn primary" id="sgAgain">Go again</button><button class="btn" id="sgToNC">Open Notecard list</button></div></div>';
+    $('sgAgain').onclick=sgBuild;$('sgToNC').onclick=()=>document.querySelector('nav button[data-v=nc]').click();
+    return;
+  }
+  const x=sgList[sgPos],c=counts(x.id);
+  box.innerHTML='<div class="gcard">'+statBtn(x.id)+'<div class="tag">'+UNITS[x.u]+' &mdash; '+(sgPos+1)+' / '+sgList.length+' &nbsp;'+badge(x.id)
+    +(c.n?' <span class="tiny">&nbsp;'+c.got+' got &middot; '+c.iffy+' iffy &middot; '+c.miss+' missed</span>':'')+'</div>'
+    +'<div class="term">'+esc(x.t)+(x.x?'<span class="src">not in Wolf\'s slides</span>':'')+'</div>'
+    +mapFor(x,false)
+    +'<div class="gprompt">'+x.p+'</div>'
+    +'<textarea id="sgIn" rows="'+(x.sa?6:3)+'" placeholder="Type your answer from memory...">'+'</textarea>'
+    +'<div class="row"><button class="btn primary" id="sgRev">Reveal answer</button></div>'
+    +'<div id="sgAns"></div></div>';
+  $('sgRev').onclick=sgReveal;
+  $('sgIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey))sgReveal()});
+}
+function sgReveal(){
+  if(sgRevealed)return;sgRevealed=true;
+  const x=sgList[sgPos],mine=$('sgIn').value.trim();
+  $('sgRev').style.display='none';
+  if(x.map){const mb=document.querySelector('#sgCard .mapsm');if(mb)mb.outerHTML=mapFor(x,true)}
+  $('sgAns').innerHTML='<div class="ans">'+x.a+'</div>'+(mine?'<div class="yours"><b>You wrote:</b> '+esc(mine)+'</div>':'')
+   +'<div class="grade"><button class="btn g-got" data-r="got">Got it</button><button class="btn g-iffy" data-r="iffy">Iffy / partly</button><button class="btn g-miss" data-r="miss">Missed it</button></div>'
+   +'<div class="logged" id="sgLog"></div>';
+  $('sgAns').querySelectorAll('.grade .btn').forEach(b=>b.onclick=()=>{
+    const r=b.dataset.r;
+    if(sgEntry)setRes(sgEntry,r);else sgEntry=record(x.id,'guide',strip(x.p),mine,r);
+    $('sgAns').querySelectorAll('.grade .btn').forEach(o=>o.classList.toggle('on',o===b));
+    $('sgLog').innerHTML=(saveOK?'Recorded as <b>'+SLBL[r==='got'?'solid':r]+'</b>. ':'<span style="color:var(--bad)">Could not save!</span> ')+'<a href="#" id="sgGo">Next &rarr;</a> <span class="tiny">(tap another grade to change it)</span>';
+    $('sgGo').onclick=e=>{e.preventDefault();sgPos++;sgDraw()};
+  });
+}
+
+/* ===================== PRACTICE TEST (multiple choice) ===================== */
+function mapQs(){
+  const out=[];
+  Object.keys(REG).forEach(k=>{
+    const others=shuf(Object.keys(REG).filter(z=>z!==k)).slice(0,3);
+    out.push({k:'u3-'+k,q:'What is the highlighted region on the map?',fig:U3Map.render({mode:'highlight',hi:k,letters:false}),
+      right:REG[k].name,wrong:others.map(z=>REG[z].name),why:'Region '+k+': '+REG[k].name+', from '+REG[k].from+', '+REG[k].when+'. '+REG[k].how+'.'});
+    const hows=shuf(Object.keys(REG).filter(z=>z!==k&&REG[z].how!==REG[k].how)).slice(0,3);
+    out.push({k:'u3-'+k,q:'How did the US get <b>'+REG[k].name+'</b> (highlighted)?',fig:U3Map.render({mode:'highlight',hi:k,letters:'hi'}),
+      right:REG[k].how,wrong:hows.map(z=>REG[z].how),why:REG[k].why});
+  });
+  return out;
+}
+function allQs(){return MC.map(m=>({k:m[0],q:esc(m[1]),right:m[2],wrong:m[3],why:m[4]})).concat(mapQs())}
+let qzState=null;
+
+/* ===================== PER-QUESTION STATS + MASTERY ===================== */
+/* New -> iffy/missed -> solid -> mastered. Mastered = 5+ right in a row and 80%+ overall. Mastered ones are held back from practice tests. */
+function streakOf(k){const h=hist(k);let s=0;for(let i=h.length-1;i>=0&&h[i].r==='got';i--)s++;return s}
+function toMaster(k){const c=counts(k);return Math.max(5-streakOf(k),Math.ceil(4*c.n-5*c.got-1e-9),0)}
+function status(k){const s=status0(k);if(s!=='solid')return s;const c=counts(k);return streakOf(k)>=5&&c.got/c.n>=.8?'mastered':'solid'}
+function statBtn(k){return '<button class="qstatbtn" data-k="'+esc(k)+'" title="Stats for this question">&#9202;</button>'}
+function statPanel(k){
+  const h=hist(k),nm=BY[k]?BY[k].t:k;
+  if(!h.length)return '<div class="qsrow"><b>'+esc(nm)+'</b>'+badge(k)+'</div><div class="tiny">No attempts recorded yet. Get it right 5 times in a row to master it.</div>';
+  const c=counts(k),st=status(k),need=toMaster(k);
+  const dots=h.slice(-12).map(e=>'<i class="hd '+(e.r==='got'?'g':e.r==='iffy'?'y':'r')+'" title="'+(e.r==='got'?'right':e.r)+'"></i>').join('');
+  return '<div class="qsrow"><b>'+esc(nm)+'</b>'+badge(k)+'</div>'
+   +'<div class="qsgrid"><div><span>'+c.n+'</span>seen</div><div><span style="color:var(--good)">'+c.got+'</span>right</div>'
+   +'<div><span style="color:var(--warn)">'+c.iffy+'</span>iffy</div><div><span style="color:var(--bad)">'+c.miss+'</span>wrong</div>'
+   +'<div><span>'+Math.round(c.got/c.n*100)+'%</span>accuracy</div><div><span>'+streakOf(k)+'</span>streak</div></div>'
+   +'<div class="tiny" style="margin-top:8px">recent: '+dots+'</div>'
+   +'<div class="tiny">last seen '+new Date(h[h.length-1].t).toLocaleString([], {month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+'</div>'
+   +'<div class="tiny" style="margin-top:4px">'+(st==='mastered'?'<b style="color:var(--good)">Mastered.</b> Held back from practice tests unless you tick &ldquo;include mastered&rdquo;.':need+' more right in a row to master it.')+'</div>'
+   +'<div style="margin-top:8px"><button class="btn sm qsreset">Reset this question</button></div>';
+}
+function refreshPanels(){document.querySelectorAll('.qspanel.open').forEach(p=>{p.innerHTML=statPanel(p.dataset.k)})}
+{const _sv=save;save=function(){_sv.apply(this,arguments);try{refreshPanels()}catch(e){}}}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.qstatbtn');
+  if(b){const host=b.parentElement;let p=host.querySelector(':scope > .qspanel');
+    if(!p){p=document.createElement('div');p.className='qspanel';p.dataset.k=b.dataset.k;const tag=host.querySelector(':scope > .tag');if(tag)tag.after(p);else host.prepend(p)}
+    if(p.classList.toggle('open'))p.innerHTML=statPanel(p.dataset.k);b.classList.toggle('on',p.classList.contains('open'));return}
+  const r=e.target.closest('.qsreset');
+  if(r){const p=r.closest('.qspanel'),k=p.dataset.k;if(!confirm('Erase every recorded answer for this question?'))return;DB.log=DB.log.filter(x=>x.k!==k);save()}
+});
+
+function drawQZ(){
+  const v=$('qz');
+  v.innerHTML='<div class="bar"><button class="btn primary" id="qzNew">New test</button>'
+   +'<select id="qzN"><option value="20">20 questions</option><option value="40">40 questions</option><option value="60">60 (exam length)</option><option value="999">every question</option></select>'
+   +'<select id="qzU"><option value="all">All units</option>'+[1,2,3,4,5].map(u=>'<option value="'+u+'">'+UNITS[u]+'</option>').join('')+'<option value="iffy">Just my iffy / missed</option></select>'
+   +'<label class="tiny"><input type="checkbox" id="qzAll" style="width:auto;margin-right:5px">include mastered</label><span class="stat">Score <b id="qzSc">0 / 0</b></span></div>'
+   +'<div class="tiny" id="qzMeta" style="margin:-4px 0 10px"></div><div id="qzBody"></div>';
+  const sv=localStorage.getItem('ushfinal.qn');if(sv)$('qzN').value=sv;
+  $('qzN').onchange=()=>{localStorage.setItem('ushfinal.qn',$('qzN').value);qzBuild()};
+  $('qzU').onchange=qzBuild;$('qzNew').onclick=qzBuild;$('qzAll').onchange=qzBuild;
+  qzBuild();
+}
+function qzBuild(){
+  const n=+$('qzN').value,u=$('qzU').value;
+  let pool=allQs();
+  if(u==='iffy')pool=pool.filter(q=>onCard(q.k));else if(u!=='all')pool=pool.filter(q=>String(BY[q.k].u)===u);
+  /* weighted pick: missed/iffy/new topics come up more, solid ones less */
+  /* hold back mastered topics unless asked for; only fall back to them when nothing else is left, and say so */
+  const qzAllIn=$('qzAll').checked,mastQ=pool.filter(q=>status(q.k)==='mastered'),liveQ=pool.filter(q=>status(q.k)!=='mastered');
+  const mastN=new Set(mastQ.map(q=>q.k)).size;let mNote='';
+  if(qzAllIn)mNote=mastN?'Showing everything, mastered included ('+mastN+' mastered topic'+(mastN===1?'':'s')+'). ':'';
+  else if(liveQ.length){pool=liveQ;if(mastN)mNote=mastN+' mastered topic'+(mastN===1?'':'s')+' held back because you keep getting '+(mastN===1?'it':'them')+' right. Tick \u201cinclude mastered\u201d to see '+(mastN===1?'it':'them')+'. '}
+  else if(mastQ.length)mNote='You have mastered everything here, so it is showing it all again. ';
+  const pick=[],p=pool.slice();
+  while(pick.length<n&&p.length){
+    const ws=p.map(q=>qzAllIn?1:weight(q.k));let r=Math.random()*ws.reduce((a,b)=>a+b,0),i=0;
+    while(i<p.length-1&&(r-=ws[i])>0)i++;
+    pick.push(p.splice(i,1)[0]);
+  }
+  qzState={qs:pick,sc:0,dn:0};
+  $('qzSc').textContent='0 / '+pick.length;
+  $('qzMeta').textContent=pick.length?(pick.length<n&&n!==999?'Only '+pick.length+' questions match. ':'')+'Weighted toward topics you missed, marked iffy, or haven\'t tried yet. Every answer is recorded.':'';
+  if(pick.length&&qzAllIn)$('qzMeta').textContent=mNote+'Picked evenly so mastered ones actually show up.';
+  else if(pick.length&&mNote)$('qzMeta').textContent=mNote+$('qzMeta').textContent;
+  const body=$('qzBody');
+  if(!pick.length){body.innerHTML='<div class="empty">'+(u==='iffy'?'No iffy or missed topics yet. Nice.':'No questions.')+'</div>';return}
+  body.innerHTML=pick.map((q,i)=>{
+    const opts=shuf([{l:q.right,ok:1}].concat(q.wrong.map(w=>({l:w,ok:0}))));
+    q.opts=opts;
+    return '<div class="q" data-i="'+i+'">'+statBtn(q.k)+'<div class="tag">'+(i+1)+'. '+esc(BY[q.k].t)+' &nbsp;'+badge(q.k)+'</div><h4>'+q.q+'</h4>'+(q.fig?'<div class="mapsm">'+q.fig+'</div>':'')
+      +opts.map((o,j)=>'<button class="opt" data-j="'+j+'">'+esc(o.l)+'</button>').join('')+'<div class="qres"></div></div>';
+  }).join('')+'<div id="qzEnd"></div>';
+  body.querySelectorAll('.q').forEach(qd=>{
+    const q=pick[+qd.dataset.i];
+    qd.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(q.done)return;q.done=1;
+      const o=q.opts[+b.dataset.j],ok=!!o.ok;
+      qd.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(q.opts[j].ok)x.classList.add('right')});
+      if(!ok)b.classList.add('wrong');
+      q.entry=record(q.k,'test',strip(q.q),o.l,ok?'got':'miss');
+      qzState.dn++;if(ok)qzState.sc++;
+      $('qzSc').textContent=qzState.sc+' / '+qzState.qs.length;
+      const res=qd.querySelector('.qres');
+      res.innerHTML=(q.why?'<div class="why">'+esc(q.why)+'</div>':'')
+        +'<div class="qfoot">'+(ok?'<button class="btn sm qguess">I guessed &rarr; mark iffy</button>':'<span class="logged" style="color:var(--bad)">Logged as missed &middot; added to your notecard list</span>')
+        +'<span class="logged qlog">'+(saveOK?'saved':'<b style="color:var(--bad)">not saved</b>')+'</span></div>';
+      const g=res.querySelector('.qguess');
+      if(g)g.onclick=()=>{const now=g.dataset.on!=='1';g.dataset.on=now?'1':'';setRes(q.entry,now?'iffy':'got');
+        g.textContent=now?'Marked iffy (undo)':'I guessed \u2192 mark iffy';g.classList.toggle('primary',now)};
+      qd.querySelector('.tag').innerHTML=(+qd.dataset.i+1)+'. '+esc(BY[q.k].t)+' &nbsp;'+badge(q.k);
+      if(qzState.dn===qzState.qs.length){
+        const pct=Math.round(qzState.sc/qzState.qs.length*100);
+        $('qzEnd').innerHTML='<div class="card"><h3>'+qzState.sc+' / '+qzState.qs.length+' ('+pct+'%)</h3><p>All answers recorded. Missed ones are on the Notecard list; take another test and the weak topics will come up more.</p><button class="btn primary" id="qzAgain">New test</button></div>';
+        $('qzAgain').onclick=()=>{qzBuild();window.scrollTo(0,0)};
+      }
+    });
+  });
+}
+
+/* ===================== NOTECARD ===================== */
+/* 3x5 card, both sides, handwritten (Wolf's rules). Words per side by handwriting size. */
+const BUD={normal:{l:'Normal handwriting, on the printed lines',side:100},small:{l:'Small, neat handwriting',side:200},tiny:{l:'Tiny / cramming (hard to read under pressure)',side:400}};
+const lineOf=k=>DB.edits[k]!=null?DB.edits[k]:(BY[k]&&BY[k].c)||'';
+function ncItems(){
+  const items=T.filter(x=>x.c&&onCard(x.id)).map(x=>({k:x.id,txt:lineOf(x.id),inc:!DB.drops['x_'+x.id]}));
+  items.sort((a,b)=>{const A=counts(a.k),B=counts(b.k);return (B.miss*2+B.iffy)-(A.miss*2+A.iffy)||(BY[a.k].u-BY[b.k].u)});
+  DB.custom.forEach((c,i)=>items.push({k:'c'+i,txt:c.txt,inc:c.inc!==false,custom:i}));
+  return items;
+}
+function drawNC(){
+  const v=$('nc'),allItems=ncItems(),bud=BUD[DB.budget]||BUD.small;
+  const NCF={all:'Everything flagged',r2:'Wrong or iffy in 2+ rounds',r3:'Wrong or iffy in all 3 rounds',miss:'Actually missed (drop iffy-only)',miss2:'Missed 2+ times (any mode)'};
+  const fv=NCF[DB.ncF]?DB.ncF:'all';
+  const passF=it=>{if(it.custom!=null||fv==='all')return true;const c=counts(it.k);
+    if(fv==='r2')return rdBad(it.k)>=2;if(fv==='r3')return rdBad(it.k)>=3;if(fv==='miss')return c.miss>0;if(fv==='miss2')return c.miss>=2;return true};
+  const items=allItems.filter(passF),hidN=allItems.length-items.length;
+  const inc=items.filter(i=>i.inc&&i.txt.trim()),total=inc.reduce((s,i)=>s+words(i.txt),0)+2;
+  const cap=bud.side*2,pct=Math.min(100,total/cap*100);
+  v.innerHTML='<div class="note">Wolf\'s rules (Classroom post, Dec 9): <b>one 3in x 5in notecard</b>, <b>both sides OK</b>, <b>must be handwritten</b>, <b>your name on it</b>.</div>'
+   +'<div class="card"><h3>How much fits</h3><div class="bar" style="margin:0 0 6px"><select id="ncB">'+Object.keys(BUD).map(b=>'<option value="'+b+'"'+(b===DB.budget?' selected':'')+'>'+BUD[b].l+' &mdash; ~'+BUD[b].side+' words/side, ~'+BUD[b].side*2+' total</option>').join('')+'</select></div>'
+   +'<div class="meter"><i class="'+(total>cap?'bad':total>cap*.85?'warn':'')+'" style="width:'+pct+'%"></i></div>'
+   +'<div class="tiny"><b style="color:var(--ink);font-size:13px">'+total+'</b> of ~'+cap+' words used (incl. your name)'+(total>cap?' &mdash; <b style="color:var(--bad)">over; trim or uncheck some lines</b>':'')+'. Abbreviations (Comp., Const., &rarr;, w/, b/c) stretch this a lot.</div></div>'
+   +'<div class="card"><h3>Your iffy list ('+(hidN?items.length+' of '+allItems.length:items.length)+')</h3>'
+   +'<div class="bar" style="margin:0 0 6px"><label class="tiny" style="margin-right:6px">Show</label><select id="ncF">'+Object.keys(NCF).map(f=>'<option value="'+f+'"'+(f===fv?' selected':'')+'>'+NCF[f]+'</option>').join('')+'</select></div>'
+   +(hidN?'<p class="tiny" style="color:var(--warn)">Filter is hiding '+hidN+' line'+(hidN===1?'':'s')+' from the list and the card.'+((fv==='r2'||fv==='r3')&&DB.rounds&&DB.rounds.round<(fv==='r3'?3:2)?' (You haven\'t done enough rounds for this filter yet, so it will fill in as you go.)':'')+'</p>':'')
+   +'<p class="tiny">Fills in automatically from anything you missed or marked iffy. Edit the wording to how you\'d write it, uncheck to leave it off the card, or &times; to remove it (it comes back if you miss it again).</p>'
+   +(items.length?items.map((it,n)=>{const c=it.custom==null?counts(it.k):null;
+      return '<div class="ncrow" data-n="'+n+'"><input type="checkbox" class="ncInc"'+(it.inc?' checked':'')+'><div><textarea class="ncTx" rows="2">'+esc(it.txt)+'</textarea>'
+      +'<div class="ncmeta">'+(c?esc(UNITS[BY[it.k].u])+' &middot; '+esc(BY[it.k].t)+' &middot; missed '+c.miss+', iffy '+c.iffy+', got '+c.got+(rdFlagged().has(it.k)?' &middot; <span style="color:var(--warn)">3 Rounds: wrong/iffy in '+rdBad(it.k)+' of '+(DB.rounds?Math.min(DB.rounds.round,RDN):0)+'</span>':''):'your own line')+'</div></div>'
+      +'<div><div class="wc">'+words(it.txt)+' w</div><button class="btn sm ncDel" title="remove">&times;</button></div></div>'}).join('')
+     :'<div class="empty">Nothing yet. Do the Study Guide or a Practice Test; anything you miss or mark iffy shows up here.</div>')
+   +'<div class="row"><input type="text" id="ncAdd" placeholder="Add your own line (e.g. a date you keep forgetting)"><button class="btn" id="ncAddB">Add</button></div>'
+   +'<div class="row"><button class="btn" id="ncPinAll">Add every topic I haven\'t made solid yet</button></div></div>'
+   +'<div class="card noprint"><h3>Card preview (real 3x5 size when printed)</h3><p class="tiny">Text is shrunk until it fits, so the size tells you how small you\'d have to write. Print it to see it at actual size and copy it by hand (it has to be handwritten).</p>'
+   +'<div class="row"><button class="btn" id="ncCopy">Copy as text</button><button class="btn" id="ncPrint">Print at real size</button><span class="tiny" id="ncMsg"></span></div><div class="tiny" id="ncFit"></div></div>'
+   +'<div class="cards"><div class="ic" id="icF"><div class="nm">James Narkiewicz</div><div class="lns"></div><span class="lbl">FRONT</span></div><div class="ic" id="icB"><div class="lns"></div><span class="lbl">BACK</span></div></div>';
+  $('ncB').onchange=()=>{DB.budget=$('ncB').value;save();drawNC()};
+  $('ncF').onchange=()=>{DB.ncF=$('ncF').value;save();drawNC()};
+  v.querySelectorAll('.ncrow').forEach(r=>{
+    const it=items[+r.dataset.n];
+    r.querySelector('.ncInc').onchange=e=>{
+      if(it.custom!=null){DB.custom[it.custom].inc=e.target.checked}else{if(e.target.checked)delete DB.drops['x_'+it.k];else DB.drops['x_'+it.k]=1}
+      save();drawNC()};
+    const ta=r.querySelector('.ncTx');
+    ta.oninput=()=>{r.querySelector('.wc').textContent=words(ta.value)+' w'};
+    ta.onchange=()=>{if(it.custom!=null)DB.custom[it.custom].txt=ta.value;else DB.edits[it.k]=ta.value;save();drawNC()};
+    r.querySelector('.ncDel').onclick=()=>{if(it.custom!=null)DB.custom.splice(it.custom,1);else{DB.drops[it.k]=Date.now();delete DB.pins[it.k]}save();drawNC()};
+  });
+  $('ncAddB').onclick=()=>{const t=$('ncAdd').value.trim();if(!t)return;DB.custom.push({txt:t,inc:true});save();drawNC()};
+  $('ncPinAll').onclick=()=>{T.forEach(x=>{if(x.c&&!['solid','mastered'].includes(status(x.id))){DB.pins[x.id]=1;delete DB.drops[x.id]}});save();drawNC()};
+  /* split lines between front and back by word count, then shrink to fit */
+  const half=total/2;let acc=2;const F=[],B=[];
+  inc.forEach(i=>{const w=words(i.txt);if(acc+w/2<=half+1||!F.length)F.push(i.txt),acc+=w;else B.push(i.txt)});
+  const fill=(id,arr)=>{$(id).querySelector('.lns').innerHTML=arr.map(t=>'<div class="ln">'+esc(t)+'</div>').join('')};
+  fill('icF',F);fill('icB',B);
+  const fit=id=>{const el=$(id);let fs=16;el.style.fontSize=fs+'px';while(el.scrollHeight>el.clientHeight+1&&fs>3){fs-=.25;el.style.fontSize=fs+'px'}return fs};
+  const f1=fit('icF'),f2=fit('icB'),fs=Math.min(f1,f2);$('icF').style.fontSize=$('icB').style.fontSize=fs+'px';
+  const pt=fs*.75;
+  $('ncFit').innerHTML=inc.length?'Fits at about <b style="color:var(--ink)">'+pt.toFixed(1)+' pt</b> text. '+(pt>=9?'Comfortable, normal handwriting works.':pt>=6.5?'Small but doable if you write neatly.':pt>=5?'Very small; you\'ll need tiny handwriting. Trim if you can.':'Too dense to read on test day. Cut it down.'):'';
+  $('ncCopy').onclick=()=>{const txt='FRONT\nJames Narkiewicz\n'+F.join('\n')+'\n\nBACK\n'+B.join('\n');
+    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>$('ncMsg').textContent='copied',()=>{prompt('Copy this:',txt)})};
+  $('ncPrint').onclick=()=>window.print();
+}
+
+/* ===================== PROGRESS ===================== */
+function drawPR(){
+  const v=$('pr'),L=DB.log;
+  const per=[1,2,3,4,5,6].map(u=>{const ts=T.filter(x=>x.u===u);const c={new:0,solid:0,iffy:0,miss:0,mastered:0};ts.forEach(x=>c[status(x.id)]++);return {u,c,n:ts.length}});
+  const tot=L.length,got=L.filter(e=>e.r==='got').length;
+  v.innerHTML='<div class="card"><h3>'+tot+' answers recorded'+(tot?' &middot; '+Math.round(got/tot*100)+'% right':'')+'</h3>'
+   +'<p class="tiny">Saved in this browser on this device as you go. Studying on your phone and laptop? They don\'t share progress automatically; use Download backup on one and Restore on the other.</p>'
+   +'<div class="unitgrid">'+per.map(p=>'<div><b>'+esc(UNITS[p.u])+'</b><span style="color:var(--good)">'+p.c.mastered+' mastered &middot; '+p.c.solid+' solid</span> &middot; <span style="color:var(--warn)">'+p.c.iffy+' iffy</span> &middot; <span style="color:var(--bad)">'+p.c.miss+' missed</span> &middot; '+p.c.new+' new</div>').join('')+'</div></div>'
+   +'<div class="card"><h3>Topics</h3><table><tr><th>Topic</th><th>Status</th><th>Got / iffy / missed</th></tr>'
+   +T.map(x=>{const c=counts(x.id);return '<tr><td>'+esc(x.t)+'</td><td>'+badge(x.id)+'</td><td>'+(c.n?c.got+' / '+c.iffy+' / '+c.miss:'&ndash;')+'</td></tr>'}).join('')+'</table></div>'
+   +'<div class="card"><h3>Answer log (latest 60)</h3>'+(tot?'<table class="logt"><tr><th>When</th><th>Topic</th><th>Your answer</th><th>Result</th></tr>'
+   +L.slice(-60).reverse().map(e=>'<tr><td>'+new Date(e.t).toLocaleString([], {month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+'<br><span class="tiny">'+(e.m==='test'?'practice test':e.m==='round'?'3 rounds':'study guide')+'</span></td><td>'+esc(BY[e.k]?BY[e.k].t:e.k)+'</td><td>'+esc(e.a||'(nothing typed)')+'</td><td class="r-'+e.r+'">'+({got:'got it',iffy:'iffy',miss:'missed'})[e.r]+'</td></tr>').join('')+'</table>':'<div class="empty">No answers yet.</div>')+'</div>'
+   +'<div class="card"><h3>Backup / move to another device</h3><div class="row"><button class="btn" id="prDl">Download backup file</button><button class="btn" id="prCp">Copy backup code</button></div>'
+   +'<div class="row"><textarea id="prIn" rows="3" placeholder="Paste a backup code here to restore (merges with what\'s on this device)"></textarea></div>'
+   +'<div class="row"><button class="btn" id="prRs">Restore from pasted code</button><label class="btn">Restore from file<input type="file" id="prF" accept=".json,application/json" style="display:none"></label><span class="tiny" id="prMsg"></span></div>'
+   +'<div class="row" style="margin-top:22px"><button class="btn sm" id="prReset" style="color:var(--bad)">Erase all progress on this device</button></div></div>';
+  const code=()=>JSON.stringify(DB);
+  $('prDl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code()],{type:'application/json'}));a.download='ush-final-progress-'+new Date().toISOString().slice(0,10)+'.json';a.click()};
+  $('prCp').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(code()):Promise.reject()).then(()=>$('prMsg').textContent='copied',()=>prompt('Copy this:',code()))};
+  const merge=s=>{try{const o=JSON.parse(s);if(!o||!Array.isArray(o.log))throw 0;
+    const have=new Set(DB.log.map(e=>e.id));let add=0;o.log.forEach(e=>{if(!have.has(e.id)){DB.log.push(e);add++}else{const m=DB.log.find(x=>x.id===e.id);if((e.edited||0)>(m.edited||0))m.r=e.r}});
+    DB.log.sort((a,b)=>a.t-b.t);['pins','drops','edits'].forEach(k=>Object.assign(DB[k],o[k]||{}));
+    (o.custom||[]).forEach(c=>{if(!DB.custom.some(d=>d.txt===c.txt))DB.custom.push(c)});
+    save();drawPR();$('prMsg').textContent='Restored: '+add+' new answers merged.'}catch(e){$('prMsg').textContent='That doesn\'t look like a backup.'}};
+  $('prRs').onclick=()=>merge($('prIn').value);
+  $('prF').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(merge)};
+  $('prReset').onclick=()=>{if(confirm('Erase every recorded answer and your notecard list on this device?')){DB=blank();save();drawPR()}};
+}
+
+/* ===================== ANSWER KEY ===================== */
+function drawKey(){
+  const v=$('key');if(v.dataset.built)return;v.dataset.built=1;
+  v.innerHTML='<p class="tiny">The whole study guide filled in, in packet order. Items tagged "not in Wolf\'s slides" come from standard US history facts, since her slides don\'t cover them.</p>'
+   +[1,2,3,4,5,6].map(u=>'<div class="card"><h3>'+UNITS[u]+'</h3>'+(u===3?U3Map.render({mode:'color'}):'')+T.filter(x=>x.u===u).map(x=>'<div class="keyitem"><h4>'+esc(x.t)+(x.x?'<span class="src">not in Wolf\'s slides</span>':'')+'</h4><div class="tiny" style="margin-bottom:5px">'+(x.sa?'':x.p)+'</div><div class="ans" style="border:0;padding:0;margin:0">'+x.a+'</div></div>').join('')+'</div>').join('');
+}
+
+/* ===================== 3 ROUNDS ===================== */
+/* Every multiple-choice question from Units 1-5, in unit order (shuffled inside each unit), three times through.
+   Any topic missed or marked iffy in ANY round goes on the Notecard list, even if a later round gets it right. */
+const RQ=(function(){
+  const out=MC.map((m,i)=>({id:'mc'+i,k:m[0],q:esc(m[1]),right:m[2],wrong:m[3],why:m[4]}));
+  mapQs().forEach((q,i)=>{q.id='map-'+q.k+'-'+(i%2);out.push(q)});
+  return out.filter(q=>BY[q.k]&&BY[q.k].u>=1&&BY[q.k].u<=5);
+})();
+const RQBY={};RQ.forEach(q=>RQBY[q.id]=q);
+const RDN=3;
+let rdCur=null;
+function rdFlagged(){
+  const s=new Set(),R=DB&&DB.rounds;if(!R)return s;
+  for(const id in R.res){const q=RQBY[id];if(q&&R.res[id].some(r=>r==='miss'||r==='iffy'))s.add(q.k)}
+  return s;
+}
+/* how many rounds (0-3) had at least one miss/iffy on this topic */
+function rdBad(k){const R=DB.rounds;if(!R)return 0;let n=0;for(let r=0;r<RDN;r++){if(RQ.some(q=>q.k===k&&R.res[q.id]&&(R.res[q.id][r]==='miss'||R.res[q.id][r]==='iffy')))n++}return n}
+function rdOrder(){const byU={};RQ.forEach(q=>{const u=BY[q.k].u;(byU[u]=byU[u]||[]).push(q.id)});return [1,2,3,4,5].flatMap(u=>shuf(byU[u]||[]))}
+function rdStart(){
+  /* starting over: keep anything already flagged on the notecard by pinning it */
+  rdFlagged().forEach(k=>{DB.pins[k]=1;delete DB.drops[k]});
+  DB.rounds={round:1,pos:0,order:rdOrder(),res:{},ent:{},started:Date.now()};save();rdCur=null;drawRD();
+}
+function rdMarks(id){const a=(DB.rounds.res[id]||[]);let s='';for(let i=0;i<RDN;i++){const r=a[i];s+=r==='got'?'<span class="g">&#10003;</span>':r==='iffy'?'<span class="y">~</span>':r==='miss'?'<span class="r">&#10007;</span>':'<span class="n">&middot;</span>'}return '<span class="rdmk">'+s+'</span>'}
+function rdRoundScore(n){const R=DB.rounds;let got=0,iffy=0,miss=0;R.order.forEach(id=>{const r=(R.res[id]||[])[n-1];if(r==='got')got++;else if(r==='iffy')iffy++;else if(r==='miss')miss++});return {got,iffy,miss}}
+function drawRD(){
+  const v=$('rd'),R=DB.rounds,N=RQ.length;
+  const perU=[1,2,3,4,5].map(u=>RQ.filter(q=>BY[q.k].u===u).length);
+  if(!R){
+    v.innerHTML='<div class="card"><h3>3 Rounds: Units 1&ndash;5, three times through</h3>'
+     +'<p>Every practice question from Unit 1, then 2, 3, 4, 5 (<b>'+N+' questions</b> per round: '+perU.map((n,i)=>'U'+(i+1)+' '+n).join(', ')+'). Then the whole thing again, then a third time. Order is shuffled inside each unit every round.</p>'
+     +'<p>Anything you <b>miss</b> or mark <b>iffy</b> ("I guessed") in <b>any</b> round goes on your Notecard list and stays there, even if you get it right later. Only topics you get right all 3 times stay off the card.</p>'
+     +'<p class="tiny">Keys: 1&ndash;4 pick an answer, I marks iffy, Enter, 5, Tab or Space goes to the next one. Your spot is saved, so you can close the page and pick up where you left off.</p>'
+     +'<button class="btn primary" id="rdGo">Start round 1</button></div>';
+    $('rdGo').onclick=rdStart;return;
+  }
+  const fl=rdFlagged().size;
+  if(R.pos>=R.order.length){
+    const sc=rdRoundScore(R.round);
+    if(R.round<RDN){
+      v.innerHTML='<div class="card"><h3>Round '+R.round+' of '+RDN+' done: '+sc.got+' / '+N+' right</h3>'
+       +'<p>'+sc.miss+' missed &middot; '+sc.iffy+' iffy &middot; <b>'+fl+'</b> topic'+(fl===1?'':'s')+' on your notecard list from rounds so far.</p>'
+       +'<div class="row"><button class="btn primary" id="rdNext">Start round '+(R.round+1)+'</button><button class="btn" id="rdNC">Peek at Notecard list</button></div></div>';
+      $('rdNext').onclick=()=>{R.round++;R.pos=0;R.order=rdOrder();save();rdCur=null;drawRD();window.scrollTo(0,0)};
+    }else{
+      const bad=RQ.filter(q=>(R.res[q.id]||[]).some(r=>r!=='got'));
+      const perfect=N-bad.length;
+      v.innerHTML='<div class="card"><h3>All 3 rounds done</h3>'
+       +'<p><b style="color:var(--good)">'+perfect+' / '+N+'</b> questions right all 3 times. <b style="color:var(--warn)">'+fl+'</b> topic'+(fl===1?'':'s')+' went on your notecard list.</p>'
+       +'<p class="tiny">Round scores: '+[1,2,3].map(n=>{const s=rdRoundScore(n);return 'R'+n+' '+s.got+'/'+N}).join(' &middot; ')+'</p>'
+       +'<div class="row"><button class="btn primary" id="rdNC">Open Notecard</button><button class="btn" id="rdAgain">Start 3 new rounds</button></div></div>'
+       +(bad.length?'<div class="card"><h3>Questions that weren\'t right all 3 times ('+bad.length+')</h3><table class="rdlist"><tr><th>R1 R2 R3</th><th>Question</th><th>Answer</th></tr>'
+         +bad.map(q=>'<tr><td>'+rdMarks(q.id)+'</td><td><span class="tiny">'+esc(BY[q.k].t)+'</span><br>'+q.q+'</td><td>'+esc(q.right)+'</td></tr>').join('')+'</table></div>':'');
+      $('rdAgain').onclick=()=>{if(confirm('Start 3 fresh rounds? Topics already flagged stay on your notecard.'))rdStart()};
+    }
+    const nc=$('rdNC');if(nc)nc.onclick=()=>document.querySelector('nav button[data-v="nc"]').click();
+    return;
+  }
+  const id=R.order[R.pos],q=RQBY[id],u=BY[q.k].u;
+  if(!rdCur||rdCur.id!==id){rdCur={id,opts:shuf([{l:q.right,ok:1}].concat(q.wrong.map(w=>({l:w,ok:0})))),done:!!(R.res[id]||[])[R.round-1]}}
+  const opts=rdCur.opts,pct=R.pos/R.order.length*100;
+  v.innerHTML='<div class="card" style="padding-bottom:10px"><div class="rdhead"><span><b>Round '+R.round+' of '+RDN+'</b> &middot; '+esc(UNITS[u])+'</span><span>Question <b>'+(R.pos+1)+'</b> of '+N+' &middot; '+fl+' on notecard</span></div>'
+     +'<div class="meter"><i style="width:'+pct+'%"></i></div></div>'
+     +'<div class="q" id="rdQ">'+statBtn(q.k)+'<div class="tag">'+esc(BY[q.k].t)+' &nbsp;'+(R.round>1?'earlier rounds: '+rdMarks(id):'')+'</div><h4>'+q.q+'</h4>'+(q.fig?'<div class="mapsm">'+q.fig+'</div>':'')
+     +opts.map((o,j)=>'<button class="opt" data-j="'+j+'">'+(j+1)+'. '+esc(o.l)+'</button>').join('')+'<div class="qres" id="rdRes"></div></div>'
+     +'<div class="row" style="margin-top:18px"><button class="btn sm" id="rdReset">Restart 3 rounds</button></div>';
+  $('rdReset').onclick=()=>{if(confirm('Restart from round 1? Topics already flagged stay on your notecard.'))rdStart()};
+  const qd=$('rdQ');
+  const showRes=()=>{
+    const r=(R.res[id]||[])[R.round-1],ok=r!=='miss';
+    qd.querySelectorAll('.opt').forEach((x,j)=>{x.disabled=true;if(opts[j].ok)x.classList.add('right');if(rdCur.pick===j&&!opts[j].ok)x.classList.add('wrong')});
+    $('rdRes').innerHTML=(q.why?'<div class="why">'+esc(q.why)+'</div>':'')
+      +'<div class="qfoot">'+(ok?'<button class="btn sm'+(r==='iffy'?' primary':'')+'" id="rdIffy">'+(r==='iffy'?'Marked iffy (undo)':'I guessed &rarr; mark iffy')+'</button>':'<span class="logged" style="color:var(--bad)">Missed &middot; on your notecard list</span>')
+      +'<button class="btn primary" id="rdNextQ">Next (Enter, 5, Tab, Space)</button><span class="logged">'+(saveOK?'saved':'<b style="color:var(--bad)">not saved</b>')+'</span></div>';
+    const g=$('rdIffy');
+    if(g)g.onclick=()=>{const now=R.res[id][R.round-1]==='iffy'?'got':'iffy';R.res[id][R.round-1]=now;setRes(R.ent[id],now);showRes()};
+    $('rdNextQ').onclick=()=>{R.pos++;save();drawRD()};
+  };
+  qd.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(rdCur.done)return;rdCur.done=true;rdCur.pick=+b.dataset.j;
+    const ok=!!opts[rdCur.pick].ok,r=ok?'got':'miss';
+    R.res[id]=R.res[id]||[];R.res[id][R.round-1]=r;
+    R.ent[id]=record(q.k,'round',strip(q.q),opts[rdCur.pick].l,r);
+    showRes();
+  });
+  if(rdCur.done)showRes();
+}
+document.addEventListener('keydown',e=>{
+  if(!$('rd').classList.contains('on')||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||''))return;
+  if(e.key==='Enter'||e.key==='5'||e.key==='Tab'||e.key===' '){const b=$('rdNextQ')||$('rdNext')||$('rdGo');if(b){e.preventDefault();b.click()}return}
+  if(/^[1-4]$/.test(e.key)){const b=document.querySelectorAll('#rdQ .opt')[+e.key-1];if(b&&!b.disabled)b.click();return}
+  if(e.key==='i'||e.key==='I'){const b=$('rdIffy');if(b)b.click()}
+});
+
+/* ===================== FULL CARD ===================== */
+function drawFC(){
+  if($("fc").dataset.built)return;$("fc").dataset.built=1;
+  /* source = the hidden static lists; split into front/back so both sides come out the same size */
+  const seq=[];let unit="";
+  ["fcFront","fcBack"].forEach(src=>$(src).querySelectorAll("p,h4,li").forEach(n=>{
+    if(n.tagName==="P")seq.push({t:"nm",h:n.innerHTML});
+    else if(n.tagName==="H4"){unit=n.innerHTML;seq.push({t:"uh",h:unit})}
+    else seq.push({t:"ln",h:n.innerHTML,u:unit})}));
+  const groups=items=>{const g=[];items.forEach((it,i)=>{
+      if(it.t==="nm")g.push({nm:it.h});
+      else if(it.t==="uh")g.push({u:it.h,ls:[]});
+      else{let last=g[g.length-1];if(!last||last.nm!=null){last={u:it.u+" (cont.)",ls:[]};g.push(last)}last.ls.push(it.h)}});return g};
+  const cardHTML=items=>groups(items).map(x=>x.nm!=null?"<div class=\"nm\">"+x.nm+"</div>":"<div class=\"uh\">"+x.u+"</div><div class=\"up\">"+x.ls.join(" <b class=\"sep\">&middot;</b> ")+"</div>").join("");
+  const fitFs=el=>{let lo=2,hi=16;for(let i=0;i<9;i++){const m=(lo+hi)/2;el.style.fontSize=m+"px";if(el.scrollHeight>el.clientHeight+1)hi=m;else lo=m}el.style.fontSize=lo+"px";return lo};
+  const F=$("fcIcF"),B=$("fcIcB"),FL=F.querySelector(".lns"),BL=B.querySelector(".lns");
+  let best=null;
+  for(let k=Math.floor(seq.length*.35);k<Math.ceil(seq.length*.7);k++){
+    if(seq[k-1].t==="uh")continue;
+    FL.innerHTML=cardHTML(seq.slice(0,k));BL.innerHTML=cardHTML(seq.slice(k));
+    const m=Math.min(fitFs(F),fitFs(B));if(!best||m>best.m)best={k,m};
+  }
+  const front=seq.slice(0,best.k),back=seq.slice(best.k);
+  FL.innerHTML=cardHTML(front);BL.innerHTML=cardHTML(back);
+  F.style.fontSize=B.style.fontSize=best.m+"px";
+  const pt=best.m*.75;
+  $("fcFit").innerHTML="Fits at about <b style=\"color:var(--ink)\">"+pt.toFixed(1)+" pt</b> text. "+(pt>=6.5?"Small but doable if you write neatly.":pt>=5?"Very small; you'll need tiny handwriting.":"Tiny. Cut the lines you already know if it's too hard to write.");
+  /* full text, split the same way as the card */
+  const txt=(title,items,id)=>"<div class=\"card fc\" id=\""+id+"\"><h3>"+title+"</h3>"+groups(items).map(x=>x.nm!=null?"<p><b>"+x.nm+"</b></p>":"<h4>"+x.u+"</h4><ul>"+x.ls.map(l=>"<li>"+l+"</li>").join("")+"</ul>").join("")+"</div>";
+  $("fcTxt").innerHTML=txt("FRONT",front,"fcTF")+txt("BACK",back,"fcTB");
+  $("fcCopy").onclick=()=>{const t=["fcTF","fcTB"].map(id=>Array.from($(id).querySelectorAll("h3,p,h4,li")).map(n=>(n.tagName==="LI"?"- ":n.tagName==="H4"?"\n":"")+n.textContent.trim()).join("\n")).join("\n\n");
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>$("fcMsg").textContent="copied",()=>prompt("Copy this:",t))};
+  $("fcPrint").onclick=()=>{document.body.classList.add("pfc");window.print();setTimeout(()=>document.body.classList.remove("pfc"),500)};
+}
+
+/* ===================== BOOT ===================== */
+load();
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+save();
+drawSG();drawQZ();
+window.addEventListener('storage',e=>{if(e.key===KEY){load();paintSave()}});
+window.UFApp={DB:()=>DB,status,onCard,record,save,load,KEY};
+})();
+</script>
+</body>
+</html>
